@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0F1315; --teal: #2E6B72; --glow: #7FB8C0; --amber: #D98A2B; --bg: #0F1315; }
+    #aurora { position: absolute; inset: 0; overflow: hidden; container-type: size; isolation: isolate; }
+    .ad-base { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--glow) 7%, var(--bg)) 0%, var(--bg) 68%), var(--bg); }
+    .ad-blob { position: absolute; display: block; border-radius: 50%; mix-blend-mode: screen; filter: blur(12cqmin) saturate(.86) opacity(var(--ad-bo, 1)); opacity: .52; }
+    .ad-a { --cA: var(--teal); width: 76cqw; height: 72cqh; left: -18cqw; top: -22cqh;
+            background: radial-gradient(ellipse at center, color-mix(in srgb, var(--cA) 88%, white) 0%, color-mix(in srgb, var(--cA) 46%, transparent) 48%, transparent 76%); }
+    .ad-b { --cB: var(--glow); width: 84cqw; height: 78cqh; right: -28cqw; top: -2cqh; --ad-bo: .84;
+            background: radial-gradient(ellipse at center, color-mix(in srgb, var(--cB) 58%, white) 0%, color-mix(in srgb, var(--cB) 24%, transparent) 52%, transparent 78%); }
+    .ad-c { --cC: var(--amber); width: 72cqw; height: 74cqh; left: 18cqw; bottom: -34cqh; --ad-bo: .7;
+            background: radial-gradient(ellipse at center, color-mix(in srgb, var(--cC) 66%, white) 0%, color-mix(in srgb, var(--cC) 26%, transparent) 50%, transparent 76%); }
+    .ad-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 36%, rgb(0 0 0 / .5) 100%); }
+    #shapes { position: absolute; inset: 0; overflow: hidden; }
+    #shapes i { position: absolute; display: block; border: 1px solid currentColor; border-radius: 3px; }
+    #shapes b { position: absolute; display: block; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); background: rgba(242,241,238,.045);
+                -webkit-backdrop-filter: blur(7px) saturate(1.15); backdrop-filter: blur(7px) saturate(1.15); }
+    #grid { position: absolute; inset: 0; opacity: .055; background-size: 96px 96px;
+            background-image: linear-gradient(rgba(127,184,192,.8) 1px, transparent 1px), linear-gradient(90deg, rgba(127,184,192,.8) 1px, transparent 1px); }
+    #vig { position: absolute; inset: 0; background: radial-gradient(100% 92% at 50% 50%, transparent 46%, rgba(0,0,0,.72)); }
+    #grain { position: absolute; inset: 0; opacity: .05; mix-blend-mode: screen; background-size: 3px 3px;
+             background-image: radial-gradient(rgba(255,255,255,.6) .5px, transparent .5px); }
+</style>
+  <div id="root" data-composition-id="bg" data-start="0" data-duration="232.4002" data-width="1920" data-height="1080">
+    <div id="aurora" aria-hidden="true"><div class="ad-base"></div><div class="ad-blob ad-a"></div><div class="ad-blob ad-b"></div><div class="ad-blob ad-c"></div><div class="ad-vig"></div></div>
+    <div id="shapes" aria-hidden="true"></div>
+    <div id="grid"></div><div id="vig"></div><div id="grain"></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var TAU=Math.PI*2, CYC=264, D=232.4002;
+      var apaths=[{el:document.querySelector('.ad-a'),offset:0,x:4.6,y:3.2},{el:document.querySelector('.ad-b'),offset:TAU/3,x:4.1,y:3.8},{el:document.querySelector('.ad-c'),offset:TAU*2/3,x:3.6,y:3.0}];
+      var RING=[[0x2E,0x6B,0x72],[0x7F,0xB8,0xC0],[0xD9,0x8A,0x2B]], cprops=['--cA','--cB','--cC'];
+      function ringColor(u){u=u-Math.floor(u);var f=u*3,i=Math.floor(f),k=f-i,a=RING[i%3],b=RING[(i+1)%3],e=k*k*(3-2*k);
+        return 'rgb('+Math.round(a[0]+(b[0]-a[0])*e)+','+Math.round(a[1]+(b[1]-a[1])*e)+','+Math.round(a[2]+(b[2]-a[2])*e)+')';}
+      var rects=[];
+      (function(){
+        var host=document.getElementById('shapes'),seed=20260906,rnd=function(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
+        var TINT=['var(--teal)','var(--glow)','var(--amber)'],FREQ=[[1,2],[2,1],[1,3],[3,2],[2,3],[1,1]];
+        var SPEC=[{tag:'i',n:14,w:[120,300],h:[70,190],ax:[16,20],ay:[12,16],rot:14},{tag:'b',n:10,w:[44,72],h:[38,62],ax:[20,24],ay:[16,20],rot:34}],idx=0;
+        SPEC.forEach(function(sp){for(var k=0;k<sp.n;k++,idx++){
+          var el=document.createElement(sp.tag),w=sp.w[0]+rnd()*sp.w[1],h=sp.h[0]+rnd()*sp.h[1];
+          el.style.width=w+'px';el.style.height=h+'px';el.style.left=(-10+rnd()*120)+'%';el.style.top=(-10+rnd()*120)+'%';
+          if(sp.tag==='i'){el.style.color=TINT[idx%3];el.style.opacity=(0.05+rnd()*0.07).toFixed(3);}else{el.style.opacity=(0.30+rnd()*0.28).toFixed(3);}
+          host.appendChild(el);var f=FREQ[idx%FREQ.length];
+          rects.push({el:el,off:rnd()*TAU,fx:f[0],fy:f[1],ax:sp.ax[0]+rnd()*sp.ax[1],ay:sp.ay[0]+rnd()*sp.ay[1],rot:-sp.rot/2+rnd()*sp.rot});}});
+      })();
+      var bgs={t:0};
+      function bgpose(){
+        var g=bgs.t, p=TAU*g/CYC;
+        apaths.forEach(function(t,i){
+          gsap.set(t.el,{x:Math.sin(p+t.offset)*t.x+'cqw',y:Math.sin(p+t.offset+Math.PI/2)*t.y+'cqh'});
+          gsap.set(t.el,{[cprops[i]]:ringColor(2*g/CYC+i/3)});
+        });
+        rects.forEach(function(r){gsap.set(r.el,{x:Math.sin(p*r.fx+r.off)*r.ax+'vw',y:Math.cos(p*r.fy+r.off)*r.ay+'vh',rotation:Math.sin(p+r.off)*r.rot});});
+      }
+      tl.to(bgs,{t:D,duration:D,ease:'none',onUpdate:bgpose},0); bgpose();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bg"] = tl;
+    })();
+  </script>
+</template>

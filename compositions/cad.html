@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue-Regular.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #ECEFEF; font-family: "Lato", sans-serif; }
+    .t { position: absolute; white-space: nowrap; }
+    .big { font-family: "Bebas Neue"; line-height: 0.95; letter-spacing: 0.01em; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .kick { left: 64px; top: 40px; display: flex; gap: 18px; align-items: center; background: rgba(20,24,26,.88); padding: 14px 24px;
+            border-left: 5px solid #D98A2B; font-family: "Bebas Neue"; font-size: 40px; letter-spacing: .06em; }
+    .kick i { font-style: normal; font-family: "Lato", sans-serif; font-size: 28px; color: #9AA4A7; letter-spacing: 0; }
+    .low { left: 64px; bottom: 40px; background: rgba(20,24,26,.9); padding: 16px 28px; font-size: 36px; border-left: 5px solid #7FB8C0; }
+    .tag { font-size: 30px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7FB8C0; }
+    .box { position: absolute; border: 6px solid #ECEFEF; border-radius: 14px; box-shadow: 0 0 40px rgba(127,184,192,.7); }
+    .panel { background: rgba(16,20,22,.93); border: 1px solid rgba(127,184,192,.35); border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+    .chip { background: rgba(20,24,26,.94); border: 2px solid #D98A2B; border-radius: 8px; padding: 12px 26px; font-size: 36px; font-weight: 700; }
+    .corner { position: absolute; width: 54px; height: 54px; border-color: #D98A2B; border-style: solid; }
+</style>
+  <div id="root" data-composition-id="cad" data-start="0" data-duration="23.4667" data-width="1920" data-height="1080">
+    <div id="cad-kick" class="t kick">1 · GLB objects <i>made with text-to-cad by earthtojake</i></div>
+    <div id="cad-code" class="t mono panel" style="left:64px;top:170px;width:552px;height:684px;padding:34px 14px;font-size:28px;white-space:pre;overflow:hidden"><div class="cl" style="color:#ECEFEF;height:40px">def rook_body():</div><div class="cl" style="color:#ECEFEF;height:40px">    body = lathe(</div><div class="cl" style="color:#ECEFEF;height:40px">        foot(r) + [ ... ])</div><div class="cl" style="color:#ECEFEF;height:40px">&nbsp;</div><div class="cl" style="color:#8C9CA0;height:40px">    # hollow the top</div><div class="cl" style="color:#ECEFEF;height:40px">    body = body - cup</div><div class="cl" style="color:#ECEFEF;height:40px">&nbsp;</div><div class="cl" style="color:#8C9CA0;height:40px">    # six battlements</div><div class="cl" style="color:#ECEFEF;height:40px">    slots = [</div><div class="cl" style="color:#ECEFEF;height:40px">        bd.Rot(0, 0, 60 * i) *</div><div class="cl" style="color:#ECEFEF;height:40px">        (bd.Pos(11.0, 0, 48.5)</div><div class="cl" style="color:#ECEFEF;height:40px">         * bd.Box(8.0, 4.4, 6.0))</div><div class="cl" style="color:#ECEFEF;height:40px">        for i in range(6)]</div><div class="cl" style="color:#ECEFEF;height:40px">    body = body - slots</div></div>
+    <div id="cad-note" class="t" style="left:64px;top:880px;font-size:28px;color:#9AA4A7">From cad/src/chess_set.py (shortened)</div>
+    <div id="cad-glb" class="t chip mono" style="left:640px;top:890px;font-size:32px;opacity:0">chess_set.glb · glass_shards.glb</div>
+    <div id="cad-shards" class="t" style="left:430px;top:300px;opacity:0"><div class="big" style="font-size:300px;color:#D98A2B">47</div><div class="big" style="font-size:92px">shards</div>
+      <div style="font-size:36px;color:#9AA4A7;margin-top:24px">one solid ball,<br>until it breaks</div></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cad-kick", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.200);
+      tl.fromTo("#cad-code .cl", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: .25, stagger: .6 }, 7.820);
+      tl.fromTo("#cad-glb", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.610);
+      tl.to("#cad-code", { opacity: 0, duration: 0.35, ease: "power2.in" }, 14.064);
+      tl.to("#cad-note", { opacity: 0, duration: 0.35, ease: "power2.in" }, 14.064);
+      tl.to("#cad-glb", { opacity: 0, duration: 0.35, ease: "power2.in" }, 14.064);
+      tl.fromTo("#cad-shards", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 15.254);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["cad"] = tl;
+    })();
+  </script>
+</template>

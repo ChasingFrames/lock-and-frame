@@ -1,0 +1,29 @@
+<template>
+  <style>
+    @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue-Regular.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #ECEFEF; font-family: "Lato", sans-serif; }
+    .t { position: absolute; white-space: nowrap; }
+    .big { font-family: "Bebas Neue"; line-height: 0.95; letter-spacing: 0.01em; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .kick { left: 64px; top: 40px; display: flex; gap: 18px; align-items: center; background: rgba(20,24,26,.88); padding: 14px 24px;
+            border-left: 5px solid #D98A2B; font-family: "Bebas Neue"; font-size: 40px; letter-spacing: .06em; }
+    .kick i { font-style: normal; font-family: "Lato", sans-serif; font-size: 28px; color: #9AA4A7; letter-spacing: 0; }
+    .low { left: 64px; bottom: 40px; background: rgba(20,24,26,.9); padding: 16px 28px; font-size: 36px; border-left: 5px solid #7FB8C0; }
+    .tag { font-size: 30px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7FB8C0; }
+    .box { position: absolute; border: 6px solid #ECEFEF; border-radius: 14px; box-shadow: 0 0 40px rgba(127,184,192,.7); }
+    .panel { background: rgba(16,20,22,.93); border: 1px solid rgba(127,184,192,.35); border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+    .chip { background: rgba(20,24,26,.94); border: 2px solid #D98A2B; border-radius: 8px; padding: 12px 26px; font-size: 36px; font-weight: 700; }
+    .corner { position: absolute; width: 54px; height: 54px; border-color: #D98A2B; border-style: solid; }
+</style>
+  <div id="root" data-composition-id="open" data-start="0" data-duration="9.5" data-width="1920" data-height="1080">
+    <div id="open-q" class="t low">Can you move a camera around GLB objects in HyperFrames?</div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#open-q", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.500);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["open"] = tl;
+    })();
+  </script>
+</template>

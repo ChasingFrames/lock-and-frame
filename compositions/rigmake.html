@@ -1,0 +1,68 @@
+<template>
+  <style>
+    @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue-Regular.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #ECEFEF; font-family: "Lato", sans-serif; }
+    .t { position: absolute; white-space: nowrap; }
+    .big { font-family: "Bebas Neue"; line-height: 0.95; letter-spacing: 0.01em; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .kick { left: 64px; top: 40px; display: flex; gap: 18px; align-items: center; background: rgba(20,24,26,.88); padding: 14px 24px;
+            border-left: 5px solid #D98A2B; font-family: "Bebas Neue"; font-size: 40px; letter-spacing: .06em; }
+    .kick i { font-style: normal; font-family: "Lato", sans-serif; font-size: 28px; color: #9AA4A7; letter-spacing: 0; }
+    .low { left: 64px; bottom: 40px; background: rgba(20,24,26,.9); padding: 16px 28px; font-size: 36px; border-left: 5px solid #7FB8C0; }
+    .tag { font-size: 30px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7FB8C0; }
+    .box { position: absolute; border: 6px solid #ECEFEF; border-radius: 14px; box-shadow: 0 0 40px rgba(127,184,192,.7); }
+    .panel { background: rgba(16,20,22,.93); border: 1px solid rgba(127,184,192,.35); border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+    .chip { background: rgba(20,24,26,.94); border: 2px solid #D98A2B; border-radius: 8px; padding: 12px 26px; font-size: 36px; font-weight: 700; }
+    .corner { position: absolute; width: 54px; height: 54px; border-color: #D98A2B; border-style: solid; }
+</style>
+  <div id="root" data-composition-id="rigmake" data-start="0" data-duration="20.4667" data-width="1920" data-height="1080">
+    <div id="mk-kick" class="t kick">3 · The camera rig <i>how it gets made</i></div>
+    <div id="mk-a1" class="t big" style="left:64px;top:350px;font-size:110px;color:#9AA4A7">HyperFrames shows</div>
+    <div id="mk-a2" class="t big" style="left:64px;top:456px;font-size:110px;color:#9AA4A7">me the video.</div>
+    <div id="mk-a3" class="t big" style="left:64px;top:610px;font-size:110px;color:#D98A2B">I wanted the camera.</div>
+    <div id="mk-view" style="position:absolute;left:980px;top:260px;width:890px;height:527px">
+      <div class="corner" style="left:0;top:0;border-width:6px 0 0 6px"></div><div class="corner" style="right:0;top:0;border-width:6px 6px 0 0"></div>
+      <div class="corner" style="left:0;bottom:0;border-width:0 0 6px 6px"></div><div class="corner" style="right:0;bottom:0;border-width:0 6px 6px 0"></div></div>
+    <div id="mk-term" class="t mono panel" style="left:64px;top:170px;width:1190px;height:560px;padding:44px 40px;font-size:30px;white-space:pre;opacity:0"><div id="tm-0" class="tl" style="height:52px;color:#D98A2B">&gt; python add_camera_rig.py chess-title-open-v5</div><div id="tm-1" class="tl" style="height:52px;color:#ECEFEF">added   tools\camera-rig\server.mjs</div><div id="tm-2" class="tl" style="height:52px;color:#ECEFEF">added   tools\camera-rig\index.html</div><div id="tm-3" class="tl" style="height:52px;color:#ECEFEF">added   Camera Rig.cmd</div><div id="tm-4" class="tl" style="height:52px;color:#ECEFEF">added   assets\camera-track.js</div><div id="tm-5" class="tl" style="height:52px;color:#ECEFEF">kept    assets\camera.json  (not touched)</div><div id="tm-6" class="tl" style="height:52px;color:#7FB8C0">scene   scatter-scene.js exposes rig hooks</div><div id="tm-7" class="tl" style="height:52px;color:#ECEFEF">run     node tools/camera-rig/server.mjs</div><div id="tm-8" class="tl" style="height:52px;color:#ECEFEF">        http://localhost:4175/rig</div></div>
+    <div id="mk-note" class="t" style="left:64px;top:752px;font-size:28px;color:#9AA4A7;opacity:0">Real output from a throwaway copy of the project, shortened</div>
+    <div id="mk-s1" class="t chip" style="left:1304px;top:520px;opacity:0">Same GLB files</div>
+    <div id="mk-s2" class="t chip" style="left:1304px;top:612px;opacity:0">Same lights</div>
+    <div id="mk-s3" class="t chip" style="left:1304px;top:704px;opacity:0">Same lens</div>
+    <div id="mk-by" class="t chip" style="left:1304px;top:400px;opacity:0">Built with Claude Fable 5.1</div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#mk-kick", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.200);
+      tl.fromTo("#mk-a1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.150);
+      tl.fromTo("#mk-a2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.550);
+      tl.fromTo("#mk-a3", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.410);
+      tl.to("#mk-a1", { opacity: 0, duration: 0.3, ease: "power2.in" }, 6.900);
+      tl.to("#mk-a2", { opacity: 0, duration: 0.3, ease: "power2.in" }, 6.900);
+      tl.to("#mk-a3", { opacity: 0, duration: 0.3, ease: "power2.in" }, 6.900);
+      tl.to("#mk-view", { opacity: 0, duration: 0.3, ease: "power2.in" }, 6.900);
+      tl.fromTo("#mk-term", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 7.200);
+      tl.set(".tl", { opacity: 0 }, 0);
+      tl.set("#tm-0", { opacity: 1 }, 7.500);
+      tl.fromTo("#tm-0", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.260, ease: "none" }, 7.500);
+      tl.to("#tm-1", { opacity: 1, duration: .15 }, 8.960);
+      tl.to("#tm-2", { opacity: 1, duration: .15 }, 9.260);
+      tl.to("#tm-3", { opacity: 1, duration: .15 }, 9.560);
+      tl.to("#tm-4", { opacity: 1, duration: .15 }, 9.860);
+      tl.to("#tm-5", { opacity: 1, duration: .15 }, 10.160);
+      tl.to("#tm-6", { opacity: 1, duration: .15 }, 13.335);
+      tl.to("#tm-7", { opacity: 1, duration: .15 }, 13.895);
+      tl.to("#tm-8", { opacity: 1, duration: .15 }, 14.195);
+      tl.fromTo("#mk-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 10.160);
+      tl.fromTo("#mk-s1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 13.895);
+      tl.fromTo("#mk-s2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 15.815);
+      tl.fromTo("#mk-s3", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 17.505);
+      tl.to("#mk-term", { x: 1240, scale: 0.4639, transformOrigin: "left top", duration: 1.2, ease: "sine.inOut" }, 11.695);
+      tl.to("#mk-note", { x: 1240, y: -312, scale: .72, transformOrigin: "left top", duration: 1.2, ease: "sine.inOut" }, 11.695);
+      tl.fromTo("#mk-by", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 8.220);
+      tl.to("#mk-by", { opacity: 0, duration: 0.35, ease: "power2.in" }, 11.595);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["rigmake"] = tl;
+    })();
+  </script>
+</template>

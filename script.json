@@ -1,0 +1,30 @@
+{
+  "voice": { "profile_id": "e4f75bca", "name": "Waz 2 Better", "speed": 0.92, "sentence_pause": 0.65 },
+  "lines": [
+    { "id": "open", "scene": "open", "text": "Can you move a camera around 3D objects inside Hyperframes? That's what I wanted to find out." },
+    { "id": "map", "scene": "map", "text": "So here's how it works. Text to CAD builds the pieces. Blender figures out how they move. I frame the camera. And Hyperframes makes the video." },
+    { "id": "name", "scene": "map", "text": "I call it Lock and Frame." },
+    { "id": "cad1", "scene": "cad", "text": "First, I needed something to point a camera at. A GLB is just a 3D model saved in one file. These chess pieces started as code. I used text to CAD, an open source project by earth to Jake." },
+    { "id": "cad2", "scene": "cad", "text": "The ball is sliced into forty seven shards, so it looks solid, right up until it breaks." },
+    { "id": "sim0", "scene": "blender", "text": "I tried animating the physics myself. Then I figured, let Blender lock it in, and I'll just move the camera." },
+    { "id": "sim1", "scene": "blender", "text": "Then I needed them to move. Blender runs the physics in the background, and writes down where every piece is, moment by moment." },
+    { "id": "sim2", "scene": "blender", "text": "It did not work the first time. The pieces popped apart, and they kept on rolling. A tiny lift and some damping fixed it." },
+    { "id": "rig1", "scene": "rigmake", "text": "Now here's the part I care about. Hyperframes shows me the video, but I wanted to grab the camera." },
+    { "id": "rig3", "scene": "rigmake", "text": "I built this camera rig with Claude Fable five point one." },
+    { "id": "rig2", "scene": "rigmake", "text": "It's a little web page that loads the same GLB files as the film. Same pieces, same lights, same lens." },
+    { "id": "fly1", "scene": "rig", "text": "And this is the best part. I drag, and the camera swings around the board. I can keep going, all the way around to the other side." },
+    { "id": "fly2", "scene": "rig", "text": "Drag down, and now I'm looking from up top. Drag up, and I'm low again, right at the table." },
+    { "id": "fly3", "scene": "rig", "text": "Scroll, and I push in, right into the pieces. Right drag slides the frame over." },
+    { "id": "fly4", "scene": "rig", "text": "Then there's my lens, my blur, and my focus. Just like being on set." },
+    { "id": "key1", "scene": "rigkeys", "text": "Once I find a frame, I set a key. Then I jump ahead in time, move the camera somewhere new, and set another one. And one more." },
+    { "id": "key2", "scene": "rigkeys", "text": "Hit play, and the camera travels between them." },
+    { "id": "film1", "scene": "rigfilm", "text": "Now here's how it goes hand in hand. When I hit save, the rig writes those keys into one small file. Hyperframes reads that same file." },
+    { "id": "film2", "scene": "rigfilm", "text": "So this is Hyperframes playing my camera move. Same objects, new angles, and I never went back into Blender." },
+    { "id": "look0", "scene": "hf", "text": "If you saw my lighting video, this is the same look. The color, the light and the halation all come from a film I shot." },
+    { "id": "look", "scene": "hf", "text": "Hyperframes draws every frame in the browser. The teal tube, the amber window, the depth of field. If I want to change a light, I change it, and I see it right there." },
+    { "id": "speed1", "scene": "speed", "text": "So how much faster is it? On my machine, one Cycles test frame took about eight and a half seconds. For the whole shot, that's around forty minutes." },
+    { "id": "speed2", "scene": "speed", "text": "Eevee, the faster engine in Blender, would take about three. Hyperframes exported the finished shot in thirty three seconds. A quick disclaimer. The looks aren't matched, so take those as ballpark numbers." },
+    { "id": "end1", "scene": "close", "text": "So can you move a camera around GLB objects in Hyperframes? Yes. You need a rig to grab it with, but once you have one, it feels a lot like being on set." },
+    { "id": "end2", "scene": "close", "text": "The write up and the project are linked below. And let me know in the comments what I should smash next." }
+  ]
+}

@@ -1,0 +1,46 @@
+# Lock & Frame
+
+**Lock the physics in Blender. Frame the camera by hand. Let HyperFrames render.**
+No video model draws any frame. This is the project behind a Chasing Frames video, 1920x1080, about 3 min 52 s.
+
+## Preview
+
+Needs Node.js.
+
+```
+git clone https://github.com/Xpertfall/lock-and-frame.git
+cd lock-and-frame
+npx hyperframes preview
+```
+
+## What is left out
+
+This public copy is **silent**. The narration (a clone of my voice), the music and the two frames from my film are
+not included: silent files of the same length and two plain cards stand in for them, so the timing still works.
+
+## What is in it
+
+| Part | Where |
+|---|---|
+| Narration, line by line | `SCRIPT.md`, `script.json` |
+| Builds `index.html` and `compositions/` from the script and word times | `build.py`, `timing.py` |
+| Speaks and paces the lines (VoiceStudio) | `capture/vo.py`, `capture/quiet.py` |
+| Records the camera rig footage | `capture/record_rig.py` |
+| The four "how it works" machines, drawn as isometric figures | `map/` |
+| Wireframes of the GLB files and the glass ball breaking | `wire/` |
+
+`index.html` and `compositions/` are generated: change the script or `build.py`, not the HTML.
+
+## Building it again
+
+- `python build.py` needs FFmpeg.
+- `python wire/render.py` needs Playwright for Python and the headless Chrome HyperFrames downloads.
+- `python map/render.py` also needs the [anatomy](https://github.com/wheresryan22/anatomy) skill
+  (set `ANATOMY_SKILL` if it is not in `~/.claude/skills/anatomy`).
+- `capture/vo.py` has my VoiceStudio paths in it, and `capture/record_rig.py` needs the camera rig project, which is
+  not here.
+
+## Credits
+
+CAD models made with [text-to-cad](https://github.com/earthtojake/text-to-cad). Three.js (MIT) and Bebas Neue (OFL)
+licences are next to their files. Speed figures in the video are ballpark.
