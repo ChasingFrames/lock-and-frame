@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 930" width="1400" height="930" role="img" aria-label="Lock and Frame: lock the physics in Blender, frame the camera in the rig, render in HyperFrames">
+<!-- Source of map.png. Uses the title font from the chess pieces project. -->
+<style>@font-face{font-family:"Bebas Neue";src:url("../projects/chess-pieces/title-open/assets/fonts/BebasNeue-Regular.ttf")}
+text{font-family:"Segoe UI",Arial,sans-serif} .t{font-family:"Bebas Neue","Segoe UI",sans-serif;letter-spacing:.04em} .b{font-weight:600}</style>
+<defs><marker id="a" viewBox="0 0 12 12" refX="4" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#E09A3E"/></marker><marker id="t" viewBox="0 0 12 12" refX="4" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#6FC3CE"/></marker><marker id="m" viewBox="0 0 12 12" refX="4" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#A9B5B8"/></marker><marker id="w" viewBox="0 0 12 12" refX="4" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#EEF1F1"/></marker></defs>
+<rect width="1400" height="930" rx="16" fill="#0E1315"/>
+<text class="t" x="50" y="84" font-size="66" fill="#E09A3E">LOCK &amp; FRAME</text>
+<g transform="translate(0 90)">
+<path d="M190 360 V130 Q190 110 210 110 H514" fill="none" stroke="#A9B5B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M330 420 H514" fill="none" stroke="#A9B5B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M870 420 H1074" fill="none" stroke="#EEF1F1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#w)"/>
+<text class="b" x="352" y="94" font-size="25" fill="#EEF1F1" text-anchor="middle">GLB models</text><text class="b" x="424" y="404" font-size="25" fill="#EEF1F1" text-anchor="middle">GLB models</text><text class="b" x="972" y="404" font-size="25" fill="#EEF1F1" text-anchor="middle">export</text>
+<path d="M625 350 C588 305 588 228 616 184" fill="none" stroke="#E09A3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M775 170 C812 215 812 292 784 336" fill="none" stroke="#E09A3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M625 490 C588 535 588 612 616 656" fill="none" stroke="#6FC3CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<path d="M775 670 C812 625 812 548 784 504" fill="none" stroke="#6FC3CE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<text class="t" x="700" y="254" font-size="32" fill="#E09A3E" text-anchor="middle">LOCK<tspan x="700" dy="32">PHYSICS</tspan></text>
+<text class="t" x="700" y="574" font-size="32" fill="#6FC3CE" text-anchor="middle">FRAME<tspan x="700" dy="32">CAMERA</tspan></text>
+<text class="b" x="572" y="254" font-size="27" fill="#E09A3E" text-anchor="end">setup.json</text><text x="572" y="286" font-size="24" fill="#A9B5B8" text-anchor="end">where everything starts</text>
+<text class="b" x="828" y="254" font-size="27" fill="#E09A3E" text-anchor="start">bake-04.json</text><text x="828" y="286" font-size="24" fill="#A9B5B8" text-anchor="start">how everything moves</text>
+<text class="b" x="572" y="574" font-size="27" fill="#6FC3CE" text-anchor="end">live picture</text><text x="572" y="606" font-size="24" fill="#A9B5B8" text-anchor="end">what the film will look like</text>
+<text class="b" x="828" y="574" font-size="27" fill="#6FC3CE" text-anchor="start">camera.json</text><text x="828" y="606" font-size="24" fill="#A9B5B8" text-anchor="start">the saved camera keys</text>
+<rect x="50" y="360" width="280" height="120" rx="10" fill="#182023" stroke="#A9B5B8" stroke-width="2.5"/>
+<text class="t" x="76" y="423.0" font-size="46" fill="#A9B5B8" dominant-baseline="middle">1</text>
+<text class="t" x="124" y="416.0" font-size="38" fill="#EEF1F1">CAD models</text><text x="124" y="452.0" font-size="23" fill="#A9B5B8">text-to-cad</text>
+<rect x="530" y="50" width="340" height="120" rx="10" fill="#182023" stroke="#E09A3E" stroke-width="2.5"/>
+<text class="t" x="556" y="113.0" font-size="46" fill="#E09A3E" dominant-baseline="middle">2</text>
+<text class="t" x="604" y="106.0" font-size="38" fill="#EEF1F1">Blender</text><text x="604" y="142.0" font-size="23" fill="#A9B5B8">locks in the physics</text>
+<rect x="500" y="670" width="400" height="120" rx="10" fill="#182023" stroke="#6FC3CE" stroke-width="2.5"/>
+<text class="t" x="526" y="733.0" font-size="46" fill="#6FC3CE" dominant-baseline="middle">3</text>
+<text class="t" x="574" y="726.0" font-size="38" fill="#EEF1F1">Camera rig sandbox</text><text x="574" y="762.0" font-size="23" fill="#A9B5B8">a person frames it · Claude Fable 5.1</text>
+<rect x="530" y="350" width="340" height="140" rx="10" fill="#223035" stroke="#EEF1F1" stroke-width="2.5"/>
+<text class="t" x="556" y="423.0" font-size="46" fill="#EEF1F1" dominant-baseline="middle">4</text>
+<text class="t" x="604" y="416.0" font-size="38" fill="#EEF1F1">HyperFrames</text><text x="604" y="452.0" font-size="23" fill="#A9B5B8">renders that camera</text>
+<rect x="1090" y="360" width="260" height="120" rx="10" fill="#182023" stroke="#EEF1F1" stroke-width="2.5"/>
+<text class="t" x="1118" y="416.0" font-size="38" fill="#EEF1F1">Finished film</text><text x="1118" y="452.0" font-size="23" fill="#A9B5B8">MP4 video</text>
+<path d="M1215 648 V548 Q1215 522 1189 522 H962 Q936 522 918 504 L884 470" fill="none" stroke="#E09A3E" stroke-width="4" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M1060 715 H914" fill="none" stroke="#E09A3E" stroke-width="4" stroke-linecap="round" marker-end="url(#a)"/>
+<text class="b" x="1068" y="508" font-size="25" fill="#EEF1F1" text-anchor="middle">lights and colors</text>
+<rect x="1074" y="650" width="286" height="130" rx="10" fill="#182023" stroke="#E09A3E" stroke-width="2.5"/>
+<text class="t" x="1096" y="694" font-size="34" fill="#EEF1F1">Three.js scene file</text><text x="1096" y="728" font-size="23" fill="#A9B5B8">in the sandbox</text><text x="1096" y="758" font-size="23" fill="#A9B5B8">Claude Code edits it</text>
+</g>
+</svg>

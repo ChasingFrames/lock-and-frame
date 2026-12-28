@@ -3,7 +3,7 @@
 **Lock the physics in Blender. Frame the camera by hand. Let HyperFrames render.**
 No video model draws any frame. This is the project behind a Chasing Frames video, 1920x1080, about 3 min 52 s.
 
-![The map: CAD models go to Blender and HyperFrames, Blender and HyperFrames trade the physics, the camera rig and HyperFrames trade the camera, and HyperFrames exports the film.](../chess-pieces/images/workflow.png)
+![Lock and Frame: CAD models go to Blender and HyperFrames, Blender locks in the physics, a person frames the camera in the rig sandbox, lights and colors come from a Three.js scene file, and HyperFrames renders.](../../docs/map.png)
 
 ## Preview
 

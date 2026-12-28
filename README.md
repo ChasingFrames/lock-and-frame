@@ -6,7 +6,7 @@ A way to make 3D shots with an AI agent (Claude Code) where no video model draws
 code, Blender works out how things move, a person frames the camera in a small web page, and HyperFrames draws every
 frame the same way each time.
 
-![The map: CAD models go to Blender and HyperFrames, Blender and HyperFrames trade the physics, the camera rig and HyperFrames trade the camera, and HyperFrames exports the film.](projects/chess-pieces/images/workflow.png)
+![Lock and Frame: CAD models go to Blender and HyperFrames, Blender locks in the physics, a person frames the camera in the rig sandbox, lights and colors come from a Three.js scene file, and HyperFrames renders.](docs/map.png)
 
 ![The Lock & Frame heading in the video](docs/lock-and-frame.jpg)
 
@@ -18,6 +18,9 @@ frame the same way each time.
 | Blender 5.3 | Simulates the break and the falling pieces | A bake: every object's position and rotation over time |
 | Camera rig (a local web page) | A person frames the shot and sets camera keys | `camera.json` |
 | Three.js inside [HyperFrames](https://github.com/heygen-com/hyperframes) | Lights and draws each frame, adds the title, exports | The MP4 |
+
+The lights and colors are written in the sandbox's Three.js scene file, so changing a light means changing that
+file: Claude Code edits it and HyperFrames reloads the picture.
 
 Blender does not render the final picture and does not hold the final camera. That is the point: **lock** the physics
 once, then **frame** it as many times as you like without simulating again.
