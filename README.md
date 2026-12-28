@@ -39,6 +39,11 @@ npm run rig
 
 Then open `http://localhost:4175/rig`.
 
+## Start here
+
+Using an AI coding agent? Point it at this repository: [`AGENTS.md`](AGENTS.md) has the steps, what to install and
+what cannot be reproduced.
+
 ## Make your own
 
 The workflow is packaged as a Claude Code skill in [`skills/cad-motion/`](skills/cad-motion/SKILL.md), with a starter
@@ -70,3 +75,8 @@ checked its work by looking at still frames. A person chose the look, judged eac
 Models made with [text-to-cad](https://github.com/earthtojake/text-to-cad) by earthtojake. The figures in the video
 use the [anatomy](https://github.com/wheresryan22/anatomy) skill. Three.js (MIT) and Bebas Neue (SIL OFL) licences
 are next to their files.
+
+## Licence
+
+[MIT](LICENSE). Third-party files keep their own licences (Three.js, GSAP, Bebas Neue), and the character in the
+ending clip of the video is not covered.

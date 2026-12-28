@@ -32,6 +32,6 @@
     { "id": "ctl2", "scene": "control", "text": "I play with the camera in there, then I bring that move back into Hyperframes. It's kind of a dirty way to export, but it works." },
     { "id": "ctl3", "scene": "control", "text": "I move the camera, and that tells Hyperframes what to render. If I don't like the angle, I go back and move it again. The physics never changes, because I picture locked the physics with Blender." },
     { "id": "end1", "scene": "close", "text": "So can you move a camera around GLB objects in Hyperframes? The answer is yes. You need a rig to grab it with, but once you have one, it feels a lot like being on set." },
-    { "id": "end2", "scene": "close", "text": "The write up and the project are linked below. And let me know in the comments what I should smash next." }
+    { "id": "end2", "scene": "close", "text": "The skill and the whole workflow are in the repo on my GitHub, linked below. And if you know a better way to do this, let me know in the comments." }
   ]
 }

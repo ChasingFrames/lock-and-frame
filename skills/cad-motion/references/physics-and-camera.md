@@ -18,8 +18,9 @@ others. That template exists so the first bake shows a chain of hits; replace it
 real staging. Every key is documented in the docstring at the top of `simulate.py`. The
 essentials per body:
 
-- `model` + `part`: the same GLB part the scene draws. Matching is letters only, any case
-  (`pawn_3` matches `pawn`), and node transforms are ignored on both sides.
+- `model` + `part`: the same GLB part the scene draws. The whole name is matched in any case
+  (`shard_05` is that shard); a name with no digits also matches by letters (`pawn` finds `pawn_3`).
+  Node transforms are ignored on both sides.
 - `pos`: where the part's **bounding-box centre** starts. A part standing on the ground has
   `pos[1]` = half its height. `yaw` (radians about +Y) or `quat` [x, y, z, w].
 - `type`: `active` (simulated) or `passive` (a static collider: a board, a wall, a ramp).
@@ -30,6 +31,21 @@ essentials per body:
   height). Everything else is free from frame one and settles during `settle` seconds.
 - `density` g/cm^3 (0.45 is a hollow plastic chess piece, 2.5 glass) or `mass` in grams;
   `friction`, `bounce`, `damping` [linear, angular].
+
+### A shatter
+
+A broken object is one body per shard. Cut the object into shards in text-to-cad, each a named node
+(`shard_00`, `shard_01`, ...) with its vertices left where it sits in the whole object, then:
+
+```
+python <skill>/scripts/add_shatter.py <project> --model assets/models/glass_shards.glb --at 0 2.8 0 --velocity 0 -40 0 --burst 250
+```
+
+`--at` is the object's centre at the moment it breaks (cm, Y up), `--velocity` is how it was moving and
+`--burst` is how fast the shards fly out from that centre. It adds the shards to `blender/setup.json`
+(making the file if there is none) and leaves the other bodies alone. Bake as below. The chess title uses
+its own hand-aimed version, one shard per piece: `projects/chess-pieces/title-open/blender/simulate.py`
+in the repository.
 
 ### Baking
 

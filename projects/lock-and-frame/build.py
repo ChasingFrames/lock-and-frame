@@ -157,6 +157,16 @@ video("v-angles-3", retimed("angles.mp4", 0.3, 4.5, s["dur"] - again, "p-angles-
 s = SC["close"]
 second = cue("close", "end2") - 0.3
 video("v-close-1", retimed("film-move.mp4", 0.0, 9.5, second, "p-close"), s["start"], second)
+# the ending: the user's clip, silent, at its own speed in a letterbox; its empty floor (last 3.4 s) rocks back and
+# forth to carry the credits
+credits_len = s["dur"] - second
+ffmpeg("-i", VIDEO / "ending-raw.mp4", "-filter_complex",
+       "[0:v]split=3[a][b][c];[b]trim=6.65:10.05,setpts=PTS-STARTPTS,reverse[r];[c]trim=6.65:10.05,setpts=PTS-STARTPTS[f];"
+       "[a][r][f]concat=n=3,fps=30,scale=1920:-2:flags=lanczos,pad=1920:1080:0:(oh-ih)/2:black",
+       "-an", "-t", f"{credits_len:.3f}", "-c:v", "libx264", "-crf", "17", "-g", "30", "-pix_fmt", "yuv420p", VIDEO / "p-ending.mp4")
+video("v-ending", "assets/video/p-ending.mp4", s["start"] + second, credits_len, z=2)
+drifts.append(f'tl.fromTo("#v-ending", {{ opacity: 0 }}, {{ opacity: 1, duration: .5, immediateRender: false }}, {s["start"] + second:.3f});')
+card_at = second + 6.9  # the mouse has driven off: the floor is empty
 
 # ---- graphics ------------------------------------------------------------------------------
 CSS = """
@@ -470,17 +480,22 @@ composition("control", html, tw)
 
 composition("close", """    <div id="cl-q" class="t low">Can you move a camera around GLB objects in HyperFrames?</div>
     <div id="cl-a" class="t chip" style="right:64px;bottom:40px;opacity:0">Yes, with a rig to grab it.</div>
+    <div id="cl-repo" class="t mono chip" style="left:0;right:0;margin:auto;width:max-content;top:968px;font-size:34px;opacity:0">github.com/Xpertfall/lock-and-frame</div>
     <div id="end" data-hold style="position:absolute;inset:0;opacity:0">
-      <div class="t big" style="left:0;width:1920px;top:210px;text-align:center;font-size:190px">CHASING <span style="color:#7FB8C0">FRAMES.</span></div>
-      <div class="t tag" style="left:0;width:1920px;top:480px;text-align:center">Write-up and whole project</div>
-      <div class="t mono" style="left:0;width:1920px;top:540px;text-align:center;font-size:36px">github.com/Xpertfall/lock-and-frame</div>
-      <div class="t tag" style="left:0;width:1920px;top:670px;text-align:center">CAD models</div>
-      <div class="t mono" style="left:0;width:1920px;top:730px;text-align:center;font-size:36px">github.com/earthtojake/text-to-cad</div>
-      <div class="t" style="left:0;width:1920px;top:900px;text-align:center;font-size:42px;color:#D98A2B">What should I smash next?</div>
+      <div style="position:absolute;inset:0;background:rgba(5,9,11,.62)"></div>
+      <div class="t big" style="left:0;width:1920px;top:160px;text-align:center;font-size:170px">CHASING <span style="color:#7FB8C0">FRAMES.</span></div>
+      <div class="t tag" style="left:0;width:1920px;top:400px;text-align:center">The skill, the workflow and the project</div>
+      <div class="t mono" style="left:0;width:1920px;top:458px;text-align:center;font-size:44px">github.com/Xpertfall/lock-and-frame</div>
+      <div class="t tag" style="left:0;width:960px;top:590px;text-align:center">CAD models</div>
+      <div class="t mono" style="left:0;width:960px;top:648px;text-align:center;font-size:34px">github.com/earthtojake/text-to-cad</div>
+      <div class="t tag" style="left:960px;width:960px;top:590px;text-align:center">Animations</div>
+      <div class="t mono" style="left:960px;width:960px;top:648px;text-align:center;font-size:34px">github.com/wheresryan22/anatomy</div>
+      <div class="t big" style="left:0;width:1920px;top:790px;text-align:center;font-size:72px">Know a better way? <span style="color:#D98A2B">Tell me in the comments.</span></div>
     </div>""",
             [rise("#cl-q", cue("close", "end1", "move")), rise("#cl-a", cue("close", "end1", "Yes")),
              fade_out("#cl-q", second - 0.3, 0.25), fade_out("#cl-a", second - 0.3, 0.25),
-             f'tl.to("#end", {{ opacity: 1, duration: .6 }}, {cue("close", "end2", "The") - 0.2:.3f});'])
+             rise("#cl-repo", cue("close", "end2", "repo")), fade_out("#cl-repo", card_at - 0.3, 0.3),
+             f'tl.to("#end", {{ opacity: 1, duration: .9 }}, {card_at:.3f});'])
 
 # ---- the root ------------------------------------------------------------------------------
 hosts = (f'      <div id="bg" data-composition-id="bg" data-composition-src="compositions/bg.html" data-start="0" data-duration="{TOTAL}" '

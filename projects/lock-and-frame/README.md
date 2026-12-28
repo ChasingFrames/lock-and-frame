@@ -36,6 +36,20 @@ not included: silent files of the same length and two plain cards stand in for t
 
 ## Building it again
 
+The recorders work on a practice copy of the chess project that has to sit beside this folder:
+
+```
+cp -r ../chess-pieces/title-open ../agentic-chess-film-sandbox
+cd ../agentic-chess-film-sandbox && npx --yes hyperframes@0.8.190 preview --port 4211
+```
+
+Then, from this folder, in this order: `capture/record_rig.py`, `capture/record_angles.py`,
+`capture/record_colors.py`, `map/render.py`, `wire/render.py`, `build.py`. `capture/record.py studio` re-records
+Studio. The narration step (`capture/vo.py`) only runs on the author's PC, and the headless Chrome path in the
+recorders is the Windows one. `blender-sim.mp4`, `try-v1.mp4`, `try-v2.mp4` and `ending-raw.mp4` are used as they
+are: no script here makes them. This sequence was not run from a clean clone.
+
+
 - `python build.py` needs FFmpeg.
 - `python wire/render.py` needs Playwright for Python and the headless Chrome HyperFrames downloads.
 - `python map/render.py` also needs the [anatomy](https://github.com/wheresryan22/anatomy) skill

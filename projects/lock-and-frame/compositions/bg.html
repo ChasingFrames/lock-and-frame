@@ -21,7 +21,7 @@
     #grain { position: absolute; inset: 0; opacity: .05; mix-blend-mode: screen; background-size: 3px 3px;
              background-image: radial-gradient(rgba(255,255,255,.6) .5px, transparent .5px); }
 </style>
-  <div id="root" data-composition-id="bg" data-start="0" data-duration="283.4333" data-width="1920" data-height="1080">
+  <div id="root" data-composition-id="bg" data-start="0" data-duration="284.1667" data-width="1920" data-height="1080">
     <div id="aurora" aria-hidden="true"><div class="ad-base"></div><div class="ad-blob ad-a"></div><div class="ad-blob ad-b"></div><div class="ad-blob ad-c"></div><div class="ad-vig"></div></div>
     <div id="shapes" aria-hidden="true"></div>
     <div id="grid"></div><div id="vig"></div><div id="grain"></div>
@@ -29,7 +29,7 @@
   <script>
     (function () {
       var tl = gsap.timeline({ paused: true });
-      var TAU=Math.PI*2, CYC=264, D=283.4333;
+      var TAU=Math.PI*2, CYC=264, D=284.1667;
       var apaths=[{el:document.querySelector('.ad-a'),offset:0,x:4.6,y:3.2},{el:document.querySelector('.ad-b'),offset:TAU/3,x:4.1,y:3.8},{el:document.querySelector('.ad-c'),offset:TAU*2/3,x:3.6,y:3.0}];
       var RING=[[0x2E,0x6B,0x72],[0x7F,0xB8,0xC0],[0xD9,0x8A,0x2B]], cprops=['--cA','--cB','--cC'];
       function ringColor(u){u=u-Math.floor(u);var f=u*3,i=Math.floor(f),k=f-i,a=RING[i%3],b=RING[(i+1)%3],e=k*k*(3-2*k);

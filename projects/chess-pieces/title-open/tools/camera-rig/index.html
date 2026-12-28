@@ -361,6 +361,7 @@
         <div class="buttons">
           <button id="save" class="primary">Save to the project</button>
           <button id="clear" title="Remove every key and save: back to the original move">Use original move</button>
+          <button id="physics" title="Write blender/setup.json: where every piece and shard starts, for blender/simulate.py">Export physics setup</button>
         </div>
         <label class="check"><input id="title" type="checkbox" checked /> Show where the title sits</label>
         <div id="status"></div>
@@ -659,6 +660,13 @@
           paint();
         }
         $("save").onclick = save;
+
+        // the starting state Blender simulates from: written to blender/setup.json
+        $("physics").onclick = async () => {
+          const r = await fetch("/api/physics-setup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(view.physicsSetup()) });
+          const out = await r.json();
+          say(out.ok ? "Physics setup written to blender/setup.json: " + out.pieces + " pieces, " + out.shards + " shards." : "Not written: " + out.error);
+        };
         $("clear").onclick = () => {
           doc.keys = [];
           free = null;

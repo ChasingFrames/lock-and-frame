@@ -11,13 +11,13 @@ SCENES = [("open", ["open"], {"lead": 1.0, "at_least": 9.5}),
           ("map", ["map", "name", "three"], {"tail": 1.4}),
           ("cad", ["cad1", "cad2"], {"tail": 1.5}),
           ("blender", ["sim0", "sim1", "sim1b", "sim2"], {}),
-          ("rigmake", ["rig1", "rig0", "rig3", "rig2", "rig4"], {"tail": 0.7}),
+          ("rigmake", ["rig1", "rig0", "rig3", "rig2", "rig4"], {"tail": 1.7}),
           ("control", ["ctl1", "ctl2", "ctl3"], {"lead": 0.3, "tail": 1.8}),
           ("rig", ["fly1", "fly2", "fly3", "fly4"], {"lead": 0.9, "gap": 1.1, "tail": 1.8}),
           ("rigkeys", ["key1", "key2"], {"lead": 0.9, "tail": 3.6}),
           ("rigfilm", ["film1", "film2"], {"gap": 3.8, "tail": 3.2}),
           ("hf", ["look0", "look", "code1", "code2"], {"tail": 2.2}),
-          ("close", ["end1", "end2"], {"tail": 6.0})]
+          ("close", ["end1", "end2"], {"tail": 5.0})]
 
 
 def seconds(line_id):

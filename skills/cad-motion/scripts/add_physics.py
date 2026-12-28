@@ -28,8 +28,11 @@ def part_sizes(glb, parts):
     letters = lambda s: "".join(ch for ch in str(s).lower() if ch.isalpha())
     out = {}
     for want in parts:
-        for node in gl.get("nodes", []):
-            if "mesh" in node and letters(node.get("name", "")) == letters(want):
+        nodes = [n for n in gl.get("nodes", []) if "mesh" in n]
+        found = [n for n in nodes if n.get("name", "").lower() == want.lower()]
+        if not found and not any(ch.isdigit() for ch in want):
+            found = [n for n in nodes if letters(n.get("name", "")) == letters(want)]
+        for node in found[:1]:
                 acc = gl["accessors"][gl["meshes"][node["mesh"]]["primitives"][0]["attributes"]["POSITION"]]
                 lo, hi = acc["min"], acc["max"]
                 out[want] = {"height": (hi[2] - lo[2]) * 0.1, "width": max(hi[0] - lo[0], hi[1] - lo[1]) * 0.1}

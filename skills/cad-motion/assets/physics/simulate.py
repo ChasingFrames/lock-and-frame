@@ -101,7 +101,8 @@ def read_glb(rel):
 
 def read_part(rel, part):
     """One part's raw mesh: millimetres, Z up, node transforms ignored (as the scene does),
-    scaled to centimetres. Names match the way the scene matches them: letters only, any case."""
+    scaled to centimetres. Names match the way the scene matches them: the whole name in any case, so shard_05 is
+    shard_05; a name with no digits also matches by letters alone ("pawn" finds "pawn_3")."""
     gl, binary = read_glb(rel)
     sizes = {5120: "b", 5121: "B", 5122: "h", 5123: "H", 5125: "I", 5126: "f"}
     comps = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
@@ -115,13 +116,15 @@ def read_part(rel, part):
         stride = view.get("byteStride", struct.calcsize(fmt) * k)
         return [struct.unpack_from("<" + fmt * k, binary, start + j * stride) for j in range(a["count"])]
 
-    want = "".join(ch for ch in str(part).lower() if ch.isalpha()) if part else None
-    for node in gl.get("nodes", []):
-        if "mesh" not in node:
-            continue
-        name = "".join(ch for ch in node.get("name", "").lower() if ch.isalpha())
-        if want and name != want:
-            continue
+    nodes = [n for n in gl.get("nodes", []) if "mesh" in n]
+    if part:
+        want = str(part).lower()
+        found = [n for n in nodes if n.get("name", "").lower() == want]
+        if not found and not any(ch.isdigit() for ch in want):
+            letters = lambda s: "".join(ch for ch in s.lower() if ch.isalpha())
+            found = [n for n in nodes if letters(n.get("name", "")) == letters(want)]
+        nodes = found
+    for node in nodes[:1]:
         verts, tris = [], []
         for prim in gl["meshes"][node["mesh"]]["primitives"]:
             base = len(verts)

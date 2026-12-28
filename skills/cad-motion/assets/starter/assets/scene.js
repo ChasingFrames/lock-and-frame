@@ -78,13 +78,19 @@
           .catch(() => null)
       : Promise.resolve(null);
 
-  // A part's raw mesh from a GLB: matched by letters only, any case; node transforms ignored.
+  // A part's raw mesh from a GLB: the whole name in any case (shard_05 is shard_05); a name with no digits also
+  // matches by letters alone. Node transforms ignored.
   function findPart(gltf, part, url) {
-    let src = null;
-    gltf.scene.traverse((o) => {
-      if (!o.isMesh || src) return;
-      if (!part || (o.name || "").replace(/[^a-z]/gi, "").toLowerCase() === String(part).replace(/[^a-z]/gi, "").toLowerCase()) src = o.geometry;
-    });
+    const meshes = [];
+    gltf.scene.traverse((o) => o.isMesh && meshes.push(o));
+    let found = meshes[0];
+    if (part) {
+      const want = String(part).toLowerCase();
+      const letters = (s) => String(s).replace(/[^a-z]/gi, "").toLowerCase();
+      found = meshes.find((o) => (o.name || "").toLowerCase() === want);
+      if (!found && !/\d/.test(want)) found = meshes.find((o) => letters(o.name || "") === letters(want));
+    }
+    const src = found ? found.geometry : null;
     if (!src) throw new Error(url + " has no part named " + part);
     return src.clone();
   }

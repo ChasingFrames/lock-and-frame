@@ -44,46 +44,46 @@ Mark up anything that does not sound like you. The code at the end of each line 
 
 ## Camera rig: one simulation, any camera
 
-**2:08** And this is really about camera control. `ctl1`
+**2:09** And this is really about camera control. `ctl1`
 
-**2:12** I play with the camera in there, then I bring that move back into Hyperframes. It's kind of a dirty way to export, but it works. `ctl2`
+**2:13** I play with the camera in there, then I bring that move back into Hyperframes. It's kind of a dirty way to export, but it works. `ctl2`
 
-**2:20** I move the camera, and that tells Hyperframes what to render. If I don't like the angle, I go back and move it again. The physics never changes, because I picture locked the physics with Blender. `ctl3`
+**2:21** I move the camera, and that tells Hyperframes what to render. If I don't like the angle, I go back and move it again. The physics never changes, because I picture locked the physics with Blender. `ctl3`
 
 ## Camera rig: flying it
 
-**2:35** And this is the best part. I drag, and the camera swings around the board. I can keep going, all the way around to the other side. `fly1`
+**2:36** And this is the best part. I drag, and the camera swings around the board. I can keep going, all the way around to the other side. `fly1`
 
-**2:44** Drag down, and now I'm looking from up top. Drag up, and I'm low again, right at the table. `fly2`
+**2:45** Drag down, and now I'm looking from up top. Drag up, and I'm low again, right at the table. `fly2`
 
-**2:51** Scroll, and I push in, right into the pieces. Right drag slides the frame over. `fly3`
+**2:52** Scroll, and I push in, right into the pieces. Right drag slides the frame over. `fly3`
 
-**2:57** Then there's my lens, my blur, and my focus. Just like being on set. `fly4`
+**2:58** Then there's my lens, my blur, and my focus. Just like being on set. `fly4`
 
 ## Camera rig: keys and playback
 
-**3:04** Once I find a frame, I set a key. Then I jump ahead in time, move the camera somewhere new, and set another one. And one more. `key1`
+**3:05** Once I find a frame, I set a key. Then I jump ahead in time, move the camera somewhere new, and set another one. And one more. `key1`
 
-**3:14** Hit play, and the camera travels between them. `key2`
+**3:15** Hit play, and the camera travels between them. `key2`
 
 ## The move inside HyperFrames
 
-**3:21** Now here's how it goes hand in hand. When I hit save, the rig writes those keys into one small file. Hyperframes reads that same file. `film1`
+**3:22** Now here's how it goes hand in hand. When I hit save, the rig writes those keys into one small file. Hyperframes reads that same file. `film1`
 
-**3:32** So this is Hyperframes playing my camera move. Same objects, new angles, and I never went back into Blender. `film2`
+**3:33** So this is Hyperframes playing my camera move. Same objects, new angles, and I never went back into Blender. `film2`
 
 ## Same look, preview and live colors
 
-**3:43** If you saw my lighting video, this is the same look. The color, the light and the halation all come from a film I shot. `look0`
+**3:44** If you saw my lighting video, this is the same look. The color, the light and the halation all come from a film I shot. `look0`
 
-**3:51** Hyperframes draws every frame in the browser. The teal tube, the amber window, the depth of field. If I want to change a light, I change it, and I see it right there. `look`
+**3:52** Hyperframes draws every frame in the browser. The teal tube, the amber window, the depth of field. If I want to change a light, I change it, and I see it right there. `look`
 
-**4:02** What is really happening is that Claude Code changes the sandbox's three JS file, and Hyperframes reloads it. `code1`
+**4:03** What is really happening is that Claude Code changes the sandbox's three JS file, and Hyperframes reloads it. `code1`
 
-**4:10** So I can try any color. The tube, and the window in the back, as many times as I want. `code2`
+**4:11** So I can try any color. The tube, and the window in the back, as many times as I want. `code2`
 
-## Close
+## Close and credits
 
-**4:18** So can you move a camera around GLB objects in Hyperframes? The answer is yes. You need a rig to grab it with, but once you have one, it feels a lot like being on set. `end1`
+**4:19** So can you move a camera around GLB objects in Hyperframes? The answer is yes. You need a rig to grab it with, but once you have one, it feels a lot like being on set. `end1`
 
-**4:30** The write up and the project are linked below. And let me know in the comments what I should smash next. `end2`
+**4:31** The skill and the whole workflow are in the repo on my GitHub, linked below. And if you know a better way to do this, let me know in the comments. `end2`
