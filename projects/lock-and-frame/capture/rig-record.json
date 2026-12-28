@@ -1,0 +1,797 @@
+{
+ "about": "The wording and timing the rig footage was recorded to. build.py fits that footage to the current lines (rig-marks.json).",
+ "vo": {
+  "rig": {
+   "fly1": 0.9,
+   "fly2": 10.2626,
+   "fly3": 17.1608,
+   "fly4": 21.0158
+  },
+  "rigkeys": {
+   "key1": 0.9,
+   "key2": 9.981
+  },
+  "rigfilm": {
+   "film1": 0.7,
+   "film2": 12.356
+  }
+ },
+ "dur": {
+  "rig": 27.1,
+  "rigkeys": 16.2333,
+  "rigfilm": 22.1667
+ },
+ "seconds": {
+  "fly1": 8.2626,
+  "fly2": 5.7982,
+  "fly3": 2.755,
+  "fly4": 4.2738,
+  "key1": 8.231,
+  "key2": 2.6479,
+  "film1": 7.856,
+  "film2": 6.6194
+ },
+ "words": {
+  "fly1": [
+   {
+    "text": "And",
+    "start": 0.0,
+    "end": 0.12
+   },
+   {
+    "text": "this",
+    "start": 0.12,
+    "end": 0.22
+   },
+   {
+    "text": "is",
+    "start": 0.22,
+    "end": 0.34
+   },
+   {
+    "text": "the",
+    "start": 0.34,
+    "end": 0.44
+   },
+   {
+    "text": "best",
+    "start": 0.44,
+    "end": 0.64
+   },
+   {
+    "text": "part.",
+    "start": 0.64,
+    "end": 0.9
+   },
+   {
+    "text": "I",
+    "start": 1.55,
+    "end": 1.95
+   },
+   {
+    "text": "drag,",
+    "start": 1.95,
+    "end": 2.29
+   },
+   {
+    "text": "and",
+    "start": 2.55,
+    "end": 3.05
+   },
+   {
+    "text": "the",
+    "start": 3.05,
+    "end": 3.19
+   },
+   {
+    "text": "camera",
+    "start": 3.19,
+    "end": 3.45
+   },
+   {
+    "text": "swings",
+    "start": 3.45,
+    "end": 3.71
+   },
+   {
+    "text": "around",
+    "start": 3.71,
+    "end": 4.03
+   },
+   {
+    "text": "the",
+    "start": 4.03,
+    "end": 4.23
+   },
+   {
+    "text": "board.",
+    "start": 4.23,
+    "end": 4.45
+   },
+   {
+    "text": "I",
+    "start": 5.1,
+    "end": 5.5
+   },
+   {
+    "text": "can",
+    "start": 5.5,
+    "end": 5.64
+   },
+   {
+    "text": "keep",
+    "start": 5.64,
+    "end": 5.8
+   },
+   {
+    "text": "going",
+    "start": 5.8,
+    "end": 6.16
+   },
+   {
+    "text": "all",
+    "start": 6.16,
+    "end": 6.66
+   },
+   {
+    "text": "the",
+    "start": 6.66,
+    "end": 6.84
+   },
+   {
+    "text": "way",
+    "start": 6.84,
+    "end": 7.0
+   },
+   {
+    "text": "around",
+    "start": 7.0,
+    "end": 7.24
+   },
+   {
+    "text": "to",
+    "start": 7.24,
+    "end": 7.4
+   },
+   {
+    "text": "the",
+    "start": 7.4,
+    "end": 7.52
+   },
+   {
+    "text": "other",
+    "start": 7.52,
+    "end": 7.72
+   },
+   {
+    "text": "side.",
+    "start": 7.72,
+    "end": 7.98
+   }
+  ],
+  "fly2": [
+   {
+    "text": "Drag",
+    "start": 0.0,
+    "end": 0.3
+   },
+   {
+    "text": "down,",
+    "start": 0.3,
+    "end": 0.58
+   },
+   {
+    "text": "and",
+    "start": 0.76,
+    "end": 0.98
+   },
+   {
+    "text": "now",
+    "start": 0.98,
+    "end": 1.16
+   },
+   {
+    "text": "I'm",
+    "start": 1.16,
+    "end": 1.32
+   },
+   {
+    "text": "looking",
+    "start": 1.32,
+    "end": 1.5
+   },
+   {
+    "text": "from",
+    "start": 1.5,
+    "end": 1.76
+   },
+   {
+    "text": "up",
+    "start": 1.76,
+    "end": 1.94
+   },
+   {
+    "text": "top.",
+    "start": 1.94,
+    "end": 2.14
+   },
+   {
+    "text": "Drag",
+    "start": 2.46,
+    "end": 2.84
+   },
+   {
+    "text": "up,",
+    "start": 3.17,
+    "end": 3.57
+   },
+   {
+    "text": "and",
+    "start": 3.59,
+    "end": 3.89
+   },
+   {
+    "text": "I'm",
+    "start": 3.89,
+    "end": 4.05
+   },
+   {
+    "text": "low",
+    "start": 4.05,
+    "end": 4.19
+   },
+   {
+    "text": "again,",
+    "start": 4.19,
+    "end": 4.45
+   },
+   {
+    "text": "right",
+    "start": 4.61,
+    "end": 4.97
+   },
+   {
+    "text": "at",
+    "start": 4.97,
+    "end": 5.11
+   },
+   {
+    "text": "the",
+    "start": 5.11,
+    "end": 5.19
+   },
+   {
+    "text": "table.",
+    "start": 5.19,
+    "end": 5.49
+   }
+  ],
+  "fly3": [
+   {
+    "text": "Scroll",
+    "start": 0.0,
+    "end": 0.56
+   },
+   {
+    "text": "and",
+    "start": 0.56,
+    "end": 0.9
+   },
+   {
+    "text": "I",
+    "start": 0.9,
+    "end": 1.02
+   },
+   {
+    "text": "push",
+    "start": 1.02,
+    "end": 1.26
+   },
+   {
+    "text": "in,",
+    "start": 1.26,
+    "end": 1.54
+   },
+   {
+    "text": "right",
+    "start": 1.64,
+    "end": 1.94
+   },
+   {
+    "text": "into",
+    "start": 1.94,
+    "end": 2.18
+   },
+   {
+    "text": "the",
+    "start": 2.18,
+    "end": 2.3
+   },
+   {
+    "text": "pieces.",
+    "start": 2.3,
+    "end": 2.58
+   }
+  ],
+  "fly4": [
+   {
+    "text": "Then",
+    "start": 0.0,
+    "end": 0.12
+   },
+   {
+    "text": "there's",
+    "start": 0.12,
+    "end": 0.34
+   },
+   {
+    "text": "my",
+    "start": 0.34,
+    "end": 0.42
+   },
+   {
+    "text": "lens,",
+    "start": 0.42,
+    "end": 0.7
+   },
+   {
+    "text": "my",
+    "start": 0.84,
+    "end": 0.94
+   },
+   {
+    "text": "blur,",
+    "start": 0.94,
+    "end": 1.22
+   },
+   {
+    "text": "and",
+    "start": 1.3,
+    "end": 1.4
+   },
+   {
+    "text": "my",
+    "start": 1.4,
+    "end": 1.46
+   },
+   {
+    "text": "focus,",
+    "start": 1.46,
+    "end": 1.88
+   },
+   {
+    "text": "just",
+    "start": 2.06,
+    "end": 2.58
+   },
+   {
+    "text": "like",
+    "start": 3.05,
+    "end": 3.25
+   },
+   {
+    "text": "being",
+    "start": 3.25,
+    "end": 3.51
+   },
+   {
+    "text": "on",
+    "start": 3.51,
+    "end": 3.71
+   },
+   {
+    "text": "set.",
+    "start": 3.71,
+    "end": 3.97
+   }
+  ],
+  "key1": [
+   {
+    "text": "Once",
+    "start": 0.0,
+    "end": 0.14
+   },
+   {
+    "text": "I",
+    "start": 0.14,
+    "end": 0.24
+   },
+   {
+    "text": "find",
+    "start": 0.24,
+    "end": 0.46
+   },
+   {
+    "text": "a",
+    "start": 0.46,
+    "end": 0.54
+   },
+   {
+    "text": "frame,",
+    "start": 0.54,
+    "end": 0.8
+   },
+   {
+    "text": "I",
+    "start": 0.94,
+    "end": 1.22
+   },
+   {
+    "text": "set",
+    "start": 1.22,
+    "end": 1.44
+   },
+   {
+    "text": "a",
+    "start": 1.44,
+    "end": 1.54
+   },
+   {
+    "text": "key,",
+    "start": 1.54,
+    "end": 1.74
+   },
+   {
+    "text": "then",
+    "start": 2.39,
+    "end": 3.05
+   },
+   {
+    "text": "I",
+    "start": 3.05,
+    "end": 3.19
+   },
+   {
+    "text": "jump",
+    "start": 3.19,
+    "end": 3.39
+   },
+   {
+    "text": "ahead",
+    "start": 3.39,
+    "end": 3.57
+   },
+   {
+    "text": "in",
+    "start": 3.57,
+    "end": 3.71
+   },
+   {
+    "text": "time,",
+    "start": 3.71,
+    "end": 3.95
+   },
+   {
+    "text": "move",
+    "start": 4.05,
+    "end": 4.41
+   },
+   {
+    "text": "the",
+    "start": 4.41,
+    "end": 4.63
+   },
+   {
+    "text": "camera",
+    "start": 4.63,
+    "end": 4.91
+   },
+   {
+    "text": "somewhere",
+    "start": 4.91,
+    "end": 5.19
+   },
+   {
+    "text": "new,",
+    "start": 5.19,
+    "end": 5.47
+   },
+   {
+    "text": "and",
+    "start": 5.63,
+    "end": 5.91
+   },
+   {
+    "text": "set",
+    "start": 5.91,
+    "end": 6.11
+   },
+   {
+    "text": "another",
+    "start": 6.11,
+    "end": 6.33
+   },
+   {
+    "text": "one,",
+    "start": 6.33,
+    "end": 6.61
+   },
+   {
+    "text": "and",
+    "start": 6.69,
+    "end": 7.01
+   },
+   {
+    "text": "one",
+    "start": 7.58,
+    "end": 7.76
+   },
+   {
+    "text": "more.",
+    "start": 7.76,
+    "end": 7.96
+   }
+  ],
+  "key2": [
+   {
+    "text": "Hit",
+    "start": 0.0,
+    "end": 0.12
+   },
+   {
+    "text": "play",
+    "start": 0.12,
+    "end": 0.4
+   },
+   {
+    "text": "and",
+    "start": 0.4,
+    "end": 0.94
+   },
+   {
+    "text": "the",
+    "start": 0.94,
+    "end": 1.1
+   },
+   {
+    "text": "camera",
+    "start": 1.1,
+    "end": 1.42
+   },
+   {
+    "text": "travels",
+    "start": 1.42,
+    "end": 1.8
+   },
+   {
+    "text": "between",
+    "start": 1.8,
+    "end": 2.08
+   },
+   {
+    "text": "them.",
+    "start": 2.08,
+    "end": 2.42
+   }
+  ],
+  "film1": [
+   {
+    "text": "Now",
+    "start": 0.0,
+    "end": 0.14
+   },
+   {
+    "text": "here's",
+    "start": 0.14,
+    "end": 0.36
+   },
+   {
+    "text": "how",
+    "start": 0.36,
+    "end": 0.44
+   },
+   {
+    "text": "it",
+    "start": 0.44,
+    "end": 0.58
+   },
+   {
+    "text": "goes",
+    "start": 0.58,
+    "end": 0.78
+   },
+   {
+    "text": "hand",
+    "start": 0.78,
+    "end": 1.04
+   },
+   {
+    "text": "-in",
+    "start": 1.04,
+    "end": 1.22
+   },
+   {
+    "text": "-hand.",
+    "start": 1.22,
+    "end": 1.4
+   },
+   {
+    "text": "When",
+    "start": 2.02,
+    "end": 2.46
+   },
+   {
+    "text": "I",
+    "start": 2.49,
+    "end": 2.63
+   },
+   {
+    "text": "hit",
+    "start": 2.63,
+    "end": 2.79
+   },
+   {
+    "text": "save,",
+    "start": 2.79,
+    "end": 3.07
+   },
+   {
+    "text": "the",
+    "start": 3.13,
+    "end": 3.25
+   },
+   {
+    "text": "rig",
+    "start": 3.25,
+    "end": 3.45
+   },
+   {
+    "text": "writes",
+    "start": 3.45,
+    "end": 3.71
+   },
+   {
+    "text": "those",
+    "start": 3.71,
+    "end": 3.87
+   },
+   {
+    "text": "keys",
+    "start": 3.87,
+    "end": 4.17
+   },
+   {
+    "text": "into",
+    "start": 4.17,
+    "end": 4.41
+   },
+   {
+    "text": "one",
+    "start": 4.41,
+    "end": 4.63
+   },
+   {
+    "text": "small",
+    "start": 4.63,
+    "end": 4.83
+   },
+   {
+    "text": "file.",
+    "start": 4.83,
+    "end": 5.31
+   },
+   {
+    "text": "Hyperframes",
+    "start": 6.07,
+    "end": 6.51
+   },
+   {
+    "text": "reads",
+    "start": 6.51,
+    "end": 6.75
+   },
+   {
+    "text": "that",
+    "start": 6.75,
+    "end": 6.99
+   },
+   {
+    "text": "same",
+    "start": 6.99,
+    "end": 7.21
+   },
+   {
+    "text": "file.",
+    "start": 7.21,
+    "end": 7.55
+   }
+  ],
+  "film2": [
+   {
+    "text": "So",
+    "start": 0.0,
+    "end": 0.12
+   },
+   {
+    "text": "this",
+    "start": 0.12,
+    "end": 0.24
+   },
+   {
+    "text": "is",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "Hyperframes",
+    "start": 0.4,
+    "end": 0.96
+   },
+   {
+    "text": "playing",
+    "start": 0.96,
+    "end": 1.28
+   },
+   {
+    "text": "my",
+    "start": 1.28,
+    "end": 1.46
+   },
+   {
+    "text": "camera",
+    "start": 1.46,
+    "end": 1.76
+   },
+   {
+    "text": "move.",
+    "start": 1.76,
+    "end": 2.04
+   },
+   {
+    "text": "Same",
+    "start": 2.24,
+    "end": 2.66
+   },
+   {
+    "text": "objects,",
+    "start": 3.11,
+    "end": 3.59
+   },
+   {
+    "text": "new",
+    "start": 3.81,
+    "end": 4.03
+   },
+   {
+    "text": "angles,",
+    "start": 4.03,
+    "end": 4.47
+   },
+   {
+    "text": "and",
+    "start": 4.65,
+    "end": 4.87
+   },
+   {
+    "text": "I",
+    "start": 4.87,
+    "end": 4.97
+   },
+   {
+    "text": "never",
+    "start": 4.97,
+    "end": 5.27
+   },
+   {
+    "text": "went",
+    "start": 5.27,
+    "end": 5.47
+   },
+   {
+    "text": "back",
+    "start": 5.47,
+    "end": 5.73
+   },
+   {
+    "text": "into",
+    "start": 5.73,
+    "end": 5.99
+   },
+   {
+    "text": "Blender.",
+    "start": 5.99,
+    "end": 6.39
+   }
+  ]
+ }
+}

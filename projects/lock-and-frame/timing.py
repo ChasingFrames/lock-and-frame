@@ -12,11 +12,11 @@ SCENES = [("open", ["open"], {"lead": 1.0, "at_least": 9.5}),
           ("cad", ["cad1", "cad2"], {"tail": 1.5}),
           ("blender", ["sim0", "sim1", "sim1b", "sim2"], {}),
           ("rigmake", ["rig1", "rig0", "rig3", "rig2", "rig4"], {"tail": 1.7}),
-          ("control", ["ctl1", "ctl2", "ctl3"], {"lead": 0.3, "tail": 1.8}),
-          ("rig", ["fly1", "fly2", "fly3", "fly4"], {"lead": 0.9, "gap": 1.1, "tail": 1.8}),
-          ("rigkeys", ["key1", "key2"], {"lead": 0.9, "tail": 3.6}),
-          ("rigfilm", ["film1", "film2"], {"gap": 3.8, "tail": 3.2}),
-          ("hf", ["look0", "look", "code1", "code2"], {"tail": 2.2}),
+          ("control", ["ctl1", "ctl3"], {"lead": 0.3, "tail": 1.4}),
+          ("rig", ["fly1"], {"lead": 0.9, "tail": 0.4}),  # step 1, frame it
+          ("rigkeys", ["key1"], {"lead": 0.9, "tail": 3.0}),  # step 2, set keys
+          ("rigfilm", ["film1"], {"tail": 3.2}),  # step 3, save
+          ("hf", ["look0", "look", "code1", "code2", "code3"], {"tail": 2.2}),
           ("close", ["end1", "end2"], {"tail": 5.0})]
 
 
@@ -39,6 +39,7 @@ def layout():
     for sid, lines, extra in SCENES:
         t, starts = extra.get("lead", LEAD), {}
         for i in lines:
+            t += extra.get("hold", {}).get(i, 0)  # extra breath before this line
             starts[i] = t
             t += seconds(i) + extra.get("gap", GAP)
         dur = round(max(t - extra.get("gap", GAP) + extra.get("tail", TAIL), extra.get("at_least", 0)) * 30) / 30
@@ -58,9 +59,16 @@ def map_shots():
     return [[start, round(starts[i + 1] + PUSH, 3) if i < 3 else scene["dur"]] for i, start in enumerate(starts)]
 
 
+DISSOLVE = 1.0  # cross dissolve from the colour pass to the second angle, seconds
+
+
 def color_demo():
     """(start, length, switch times) of the colour-change shot, scene time of "hf"; switch times are from its start."""
     scene = layout()[0]["hf"]
     start = scene["vo"]["code2"] - 0.3
+    said = json.loads((ROOT / "capture" / "words" / "code3.json").read_text(encoding="utf-8"))
+    lights = scene["vo"]["code3"] - start  # seconds into the demo where the lighting line begins
+    # five colour changes on their words, then the original look, the window off, the tube off, and both back
     switches = [round(0.3 + word("code2", w), 3) for w in ("color", "tube", "window", "many", "want")]
+    switches += [round(lights + t, 3) for t in (DISSOLVE / 2 - 0.84, word("code3", "off"), word("code3", "kill"), said[-1]["end"] + 0.15)]  # the dissolve starts 0.84 s before the line
     return round(start, 3), round(scene["dur"] - start, 3), switches

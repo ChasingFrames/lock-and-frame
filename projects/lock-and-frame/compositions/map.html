@@ -15,9 +15,9 @@
     .chip { background: rgba(20,24,26,.94); border: 2px solid #D98A2B; border-radius: 8px; padding: 12px 26px; font-size: 36px; font-weight: 700; }
     .corner { position: absolute; width: 54px; height: 54px; border-color: #D98A2B; border-style: solid; }
 </style>
-  <div id="root" data-composition-id="map" data-start="0" data-duration="20.2" data-width="1920" data-height="1080">
+  <div id="root" data-composition-id="map" data-start="0" data-duration="22.1" data-width="1920" data-height="1080">
     <div id="map-title" class="t big" style="left:0;width:1920px;top:44px;text-align:center;font-size:88px">How it works</div>
-    <div id="map-three" class="t panel" style="left:64px;top:430px;padding:28px 34px;opacity:0"><div class="tag">Lights and colors</div><div style="font-size:34px;line-height:1.45;margin-top:12px">A Three.js scene file,<br>inside a sandbox</div></div>
+    <div id="map-three" class="t panel" style="left:64px;top:430px;padding:28px 34px;opacity:0"><div class="tag">Lights and colors</div><div style="font-size:34px;line-height:1.45;margin-top:12px">One Three.js scene file.<br>That file is my set.</div></div>
     <div id="map-name" class="t big" style="left:0;width:1920px;top:30px;text-align:center;font-size:116px;color:#D98A2B;opacity:0">Lock &amp; Frame</div>
     <div style="position:absolute;left:894px;top:1038px;width:12px;height:12px;border-radius:6px;background:#3e4a4e"></div>
     <div id="map-d0" style="position:absolute;left:894px;top:1038px;width:12px;height:12px;border-radius:6px;background:#D98A2B;opacity:0"></div>
@@ -32,26 +32,26 @@
   <script>
     (function () {
       var tl = gsap.timeline({ paused: true });
-      tl.fromTo("#map-three", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 13.919);
+      tl.fromTo("#map-three", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 14.506);
       tl.fromTo("#map-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.100);
-      tl.to("#map-title", { opacity: 0, duration: 0.35, ease: "power2.in" }, 11.617);
-      tl.fromTo("#map-name", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 11.917);
+      tl.to("#map-title", { opacity: 0, duration: 0.35, ease: "power2.in" }, 11.985);
+      tl.fromTo("#map-name", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 12.285);
       tl.set("#map-d0", { opacity: 1 }, 0.000);
       tl.set("#map-d1", { opacity: 0 }, 0.000);
       tl.set("#map-d2", { opacity: 0 }, 0.000);
       tl.set("#map-d3", { opacity: 0 }, 0.000);
-      tl.set("#map-d0", { opacity: 0 }, 4.230);
-      tl.set("#map-d1", { opacity: 1 }, 4.230);
-      tl.set("#map-d2", { opacity: 0 }, 4.230);
-      tl.set("#map-d3", { opacity: 0 }, 4.230);
-      tl.set("#map-d0", { opacity: 0 }, 6.680);
-      tl.set("#map-d1", { opacity: 0 }, 6.680);
-      tl.set("#map-d2", { opacity: 1 }, 6.680);
-      tl.set("#map-d3", { opacity: 0 }, 6.680);
-      tl.set("#map-d0", { opacity: 0 }, 8.950);
-      tl.set("#map-d1", { opacity: 0 }, 8.950);
-      tl.set("#map-d2", { opacity: 0 }, 8.950);
-      tl.set("#map-d3", { opacity: 1 }, 8.950);
+      tl.set("#map-d0", { opacity: 0 }, 4.200);
+      tl.set("#map-d1", { opacity: 1 }, 4.200);
+      tl.set("#map-d2", { opacity: 0 }, 4.200);
+      tl.set("#map-d3", { opacity: 0 }, 4.200);
+      tl.set("#map-d0", { opacity: 0 }, 6.860);
+      tl.set("#map-d1", { opacity: 0 }, 6.860);
+      tl.set("#map-d2", { opacity: 1 }, 6.860);
+      tl.set("#map-d3", { opacity: 0 }, 6.860);
+      tl.set("#map-d0", { opacity: 0 }, 9.210);
+      tl.set("#map-d1", { opacity: 0 }, 9.210);
+      tl.set("#map-d2", { opacity: 0 }, 9.210);
+      tl.set("#map-d3", { opacity: 1 }, 9.210);
       window.__timelines = window.__timelines || {};
       window.__timelines["map"] = tl;
     })();

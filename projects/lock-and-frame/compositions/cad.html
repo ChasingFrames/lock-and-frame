@@ -17,8 +17,8 @@
 </style>
   <div id="root" data-composition-id="cad" data-start="0" data-duration="20.9667" data-width="1920" data-height="1080">
     <div id="cad-kick" class="t kick">1 · GLB objects <i>made with text-to-cad by earthtojake</i></div>
-    <div id="cad-code" class="t mono panel" style="left:64px;top:170px;width:552px;height:684px;padding:34px 14px;font-size:28px;white-space:pre;overflow:hidden"><div class="cl" style="color:#ECEFEF;height:40px">def rook_body():</div><div class="cl" style="color:#ECEFEF;height:40px">    body = lathe(</div><div class="cl" style="color:#ECEFEF;height:40px">        foot(r) + [ ... ])</div><div class="cl" style="color:#ECEFEF;height:40px">&nbsp;</div><div class="cl" style="color:#8C9CA0;height:40px">    # hollow the top</div><div class="cl" style="color:#ECEFEF;height:40px">    body = body - cup</div><div class="cl" style="color:#ECEFEF;height:40px">&nbsp;</div><div class="cl" style="color:#8C9CA0;height:40px">    # six battlements</div><div class="cl" style="color:#ECEFEF;height:40px">    slots = [</div><div class="cl" style="color:#ECEFEF;height:40px">        bd.Rot(0, 0, 60 * i) *</div><div class="cl" style="color:#ECEFEF;height:40px">        (bd.Pos(11.0, 0, 48.5)</div><div class="cl" style="color:#ECEFEF;height:40px">         * bd.Box(8.0, 4.4, 6.0))</div><div class="cl" style="color:#ECEFEF;height:40px">        for i in range(6)]</div><div class="cl" style="color:#ECEFEF;height:40px">    body = body - slots</div></div>
-    <div id="cad-note" class="t" style="left:64px;top:880px;font-size:28px;color:#9AA4A7">From cad/src/chess_set.py (shortened)</div>
+    <div id="cad-code" class="t mono panel" style="opacity:0;left:64px;top:170px;width:552px;height:684px;padding:34px 14px;font-size:28px;white-space:pre;overflow:hidden"><div class="cl" style="color:#ECEFEF;height:40px">def rook_body():</div><div class="cl" style="color:#ECEFEF;height:40px">    body = lathe(</div><div class="cl" style="color:#ECEFEF;height:40px">        foot(r) + [ ... ])</div><div class="cl" style="color:#ECEFEF;height:40px">&nbsp;</div><div class="cl" style="color:#8C9CA0;height:40px">    # hollow the top</div><div class="cl" style="color:#ECEFEF;height:40px">    body = body - cup</div><div class="cl" style="color:#ECEFEF;height:40px">&nbsp;</div><div class="cl" style="color:#8C9CA0;height:40px">    # six battlements</div><div class="cl" style="color:#ECEFEF;height:40px">    slots = [</div><div class="cl" style="color:#ECEFEF;height:40px">        bd.Rot(0, 0, 60 * i) *</div><div class="cl" style="color:#ECEFEF;height:40px">        (bd.Pos(11.0, 0, 48.5)</div><div class="cl" style="color:#ECEFEF;height:40px">         * bd.Box(8.0, 4.4, 6.0))</div><div class="cl" style="color:#ECEFEF;height:40px">        for i in range(6)]</div><div class="cl" style="color:#ECEFEF;height:40px">    body = body - slots</div></div>
+    <div id="cad-note" class="t" style="opacity:0;left:64px;top:880px;font-size:28px;color:#9AA4A7">From cad/src/chess_set.py (shortened)</div>
     <div id="cad-glb" class="t chip mono" style="left:640px;top:890px;font-size:32px;opacity:0">chess_set.glb · glass_shards.glb</div>
     <div id="cad-shards" class="t" style="left:430px;top:300px;opacity:0"><div class="big" style="font-size:300px;color:#D98A2B">47</div><div class="big" style="font-size:92px">shards</div>
       <div style="font-size:36px;color:#9AA4A7;margin-top:24px">one solid ball,<br>until it breaks</div></div>
@@ -27,11 +27,13 @@
     (function () {
       var tl = gsap.timeline({ paused: true });
       tl.fromTo("#cad-kick", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.200);
+      tl.fromTo("#cad-code", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 7.720);
+      tl.fromTo("#cad-note", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 7.720);
       tl.fromTo("#cad-code .cl", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: .25, stagger: .6 }, 7.820);
       tl.fromTo("#cad-glb", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.610);
-      tl.to("#cad-code", { opacity: 0, duration: 0.35, ease: "power2.in" }, 14.064);
-      tl.to("#cad-note", { opacity: 0, duration: 0.35, ease: "power2.in" }, 14.064);
-      tl.to("#cad-glb", { opacity: 0, duration: 0.35, ease: "power2.in" }, 14.064);
+      tl.to("#cad-code", { opacity: 0, duration: 1.0, ease: "power2.in" }, 13.624);
+      tl.to("#cad-note", { opacity: 0, duration: 1.0, ease: "power2.in" }, 13.624);
+      tl.to("#cad-glb", { opacity: 0, duration: 1.0, ease: "power2.in" }, 13.624);
       tl.fromTo("#cad-shards", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 15.254);
       window.__timelines = window.__timelines || {};
       window.__timelines["cad"] = tl;

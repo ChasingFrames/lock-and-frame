@@ -39,10 +39,17 @@ const PLATES = [{ x: -92, y: -46, w: 184, d: 106, r: 8 }, { x: -76, y: -52, w: 1
 const TALL = [92, 182, 92, 92];
 function frameFor(i) {
   const B = PLATES[i];
+  if (i === 3) { // the round bench of the zoetrope, seen a little from above so the far wall shows
+    const rim = (r, z) => Array.from({ length: 24 }, (_, n) => [r * Math.cos((n / 24) * 2 * Math.PI), r * Math.sin((n / 24) * 2 * Math.PI), z]);
+    P = k.fitProjection([...rim(90, -20), ...rim(70, 66)], W, 750, { pad: 8, azimuth: 68, elevation: 36 });
+    P.origin = [P.origin[0], P.origin[1] + 148];
+    return;
+  }
   P = k.fitProjection([...k.boxCorners(B, -18, 3.4), [0, 0, TALL[i]], ...(i === 3 ? [[-59, -30, 95], [59, -30, 95]] : [])], W, 760, { pad: 20, azimuth: i === 3 ? 80 : 68, elevation: 30 });
   P.origin = [P.origin[0], P.origin[1] + 130];
 }
 function plate(i) {
+  if (i === 3) return ""; // the zoetrope draws its own round bench
   const B = PLATES[i];
   const out = [`<path class="iso-halo" d="${k.haloOf(B, -18, 6, P)}"/>`];
   for (const [x, y] of k.corners(B, 16).sort((a, b) => depth(...a) - depth(...b))) out.push(post(x, y, -18, 6.5, 5, "lo"), post(x, y, -13, 4.5, 4, "lo"));
@@ -205,73 +212,134 @@ function track(t) {
   return out.join("");
 }
 
-// ---- 4: the work of the first three steps plugs into a director's monitor, and it plays the film ----
-const SCREEN = { x: -52, w: 104, y: -14, z: 24, h: 58.5 }; // 16:9, the whole film frame with its bars
-const FILM_FROM = 1.1; // seconds into the finished shot, where the lights come on
-function pawnToken(x, y, z) {
-  return ivory(turned([[0, 9], [2.5, 9], [4, 6.4], [6, 4.8], [14, 3.2], [15.4, 5.6], [17.2, 5.6], [18, 3.2]], [x, y, z], [0, 0, 1]) + S(G.sphereOf([x, y, z + 22], 5.4, P, { steps: 32 }), "hi"));
-}
-function ballToken(x, y, z) {
-  const o = [x, y, z + 11];
-  const F = (a) => G.frameAlong(o, a);
-  return ivory(S(G.sphereOf(o, 11, P, { steps: 40 }), "hi") + L(G.circleOf(F([0, 0, 1]), 0, 11, P, 48), "mid") + L(G.circleOf(F([1, 0.35, 0.3]), 0, 11, P, 48), "mid") + L(G.circleOf(F([-0.5, 1, 0.45]), 0, 11, P, 48), "mid"));
-}
-function cameraToken(x, y, z) {
-  return ivory(post(x, y, z, 6, 3, "mid", 20) + post(x, y, z + 3, 2.6, 5, "mid", 16) + slab(x - 9, y - 5, z + 8, 15, 10, 10, "hi", 1.5, 0.6) +
-    turned([[0, 3.6], [5, 3.6], [5.4, 4.8], [9, 5]], [x + 6, y, z + 13], [1, 0, 0]) + circle([x + 6, y, z + 13], [1, 0, 0], 9, 3.4, "hi") +
-    [x - 6, x + 2].map((rx) => turned([[0, 4], [3, 4]], [rx, y - 1.5, z + 22], [0, 1, 0]) + circle([rx, y - 1.5, z + 22], [0, 1, 0], 3, 1.6, "hi")).join(""));
-}
-const PLUGS = [[-46, pawnToken], [0, ballToken], [46, cameraToken]];
-const landsAt = (n) => tHf + 0.3 + n * 0.2;
-const onAt = landsAt(2) + 0.22;
-function monitor(t) {
-  const out = [];
-  const lit = ease(span(t, onAt, onAt + 0.35));
-  const { x, w, y, z, h } = SCREEN;
-  // three sockets, each cabled to the monitor; the cable lights once its part is in
-  PLUGS.forEach(([px], n) => {
-    const run = [[px, 20], [px, px ? -16 : -10]];
-    out.push(L(k.onTop(run, 3.7, P), "mid"));
-    const go = span(t, landsAt(n), landsAt(n) + 0.25);
-    if (go > 0) out.push(`<path d="${k.onTop(run, 3.8, P)}" pathLength="1" stroke="${AMBER}" stroke-width="4" stroke-dasharray="1" stroke-dashoffset="${1 - go}" fill="none"/>`);
-  });
-  // stand, body, glass
-  out.push(slab(-30, -40, 3.4, 60, 30, 4, "mid", 4), post(-14, -24, 7.4, 4, 14, "mid"), post(14, -24, 7.4, 4, 14, "mid"));
-  out.push(slab(x - 7, y - 16, z - 9, w + 14, 16, h + 15, "mid", 3, 1.2));
-  const face = (u0, z0, u1, z1) => k.pathOf([[u0, z0], [u1, z0], [u1, z1], [u0, z1]].map(([a, b]) => at([a, y + 0.1, b])), true);
-  out.push(`<path d="${face(x - 1.4, z - 1.4, x + w + 1.4, z + h + 1.4)}" fill="#070b0d" stroke="#86a0a5" stroke-width="1.5"/>`);
-  out.push(D([[x - 4, z - 6], [x + w + 4, z - 6], [x - 4, z + h + 3.4], [x + w + 4, z + h + 3.4]].map(([a, b]) => at([a, y + 0.1, b])), 2));
-  for (const kx of [28, 37, 46]) out.push(turned([[0, 2.4], [2.4, 2.4]], [kx, y, z - 5.2], [0, 1, 0], "mid"), circle([kx, y, z - 5.2], [0, 1, 0], 2.4, 1.3, "hi"));
-  out.push(L([-1.6, 0, 1.6].map((v) => k.segment([-48, y + 0.1, z - 5.2 + v], [-28, y + 0.1, z - 5.2 + v], P)).join(""), "lo"));
-  // tally lamp: on while the film plays
-  out.push(slab(-6, y - 11, z + h + 6, 12, 6, 3.4, "mid", 1.5, 0.4));
-  if (lit > 0) {
-    const [cx, cy] = at([0, y - 5, z + h + 8]);
-    out.push(`<circle cx="${cx}" cy="${cy}" r="${20 * lit}" fill="${AMBER}" opacity=".25"/><circle cx="${cx}" cy="${cy}" r="8" fill="${AMBER}" opacity="${lit}"/>`);
-    // light from the picture falling on the plate
-    const pool = k.onTop([[x + 6, y + 6], [x + w - 6, y + 6], [x + w + 8, 44], [x - 8, 44]], 3.6, P, true);
-    out.push(`<path d="${pool}" fill="#7FB8C0" opacity="${0.26 * lit}" style="filter:blur(16px)"/>`);
+// ---- 4: a zoetrope: twelve drawn frames on a spinning drum become the moving shot ----------
+const COUNT = 12;
+// one moment of the shot, as flat shapes in picture space (u across, v up): the ball arrives, breaks, the king goes
+function picture(n) {
+  const s = n / (COUNT - 1);
+  const box = (u0, v0, u1, v1, fill) => ({ pts: [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], fill });
+  const round = (u, v, r, fill, sides = 14) => ({ pts: Array.from({ length: sides }, (_, i) => [u + r * 0.62 * Math.cos((i / sides) * 2 * Math.PI), v + r * Math.sin((i / sides) * 2 * Math.PI)]), fill });
+  const out = [box(0, 0, 1, 1, "#0b1215"), box(0, 0, 1, 0.26, "#1b272c")];
+  for (let i = 0; i < 6; i++) out.push(box(0.04 + i * 0.165, 0.03 + (i % 2) * 0.11, 0.04 + i * 0.165 + 0.082, 0.14 + (i % 2) * 0.11, "#33454c"));
+  out.push({ pts: [[0.56, 1], [0.6, 1], [0.79, 0.26], [0.75, 0.26]], fill: "#9fe0e8" }, box(0.07, 0.46, 0.19, 0.74, AMBER));
+  // the king tips over once the shards reach it
+  const tip = ease(span(s, 0.62, 1)) * 1.25;
+  const king = [[-0.09, 0], [0.09, 0], [0.06, 0.07], [0.035, 0.34], [0.065, 0.37], [0.045, 0.42], [0.012, 0.42], [0.012, 0.47], [0.04, 0.47], [0.04, 0.51], [0.012, 0.51], [0.012, 0.56], [-0.012, 0.56], [-0.012, 0.51], [-0.04, 0.51], [-0.04, 0.47], [-0.012, 0.47], [-0.012, 0.42], [-0.045, 0.42], [-0.065, 0.37], [-0.035, 0.34], [-0.06, 0.07]];
+  out.push({ pts: king.map(([u, v]) => [0.72 + (u * Math.cos(tip) + v * Math.sin(tip)) * 1.05, 0.2 + (v * Math.cos(tip) - u * Math.sin(tip))]), fill: "#e8f1f2" });
+  if (s < 0.3) out.push(round(0.16 + (s / 0.3) * 0.32, 0.78 - (s / 0.3) ** 2 * 0.4, 0.16, "#cfeef2"));
+  else {
+    const d = (s - 0.3) / 0.7;
+    for (let i = 0; i < 11; i++) {
+      const a = (i / 11) * 2 * Math.PI + seeded(i) * 0.6;
+      const r = 0.04 + d * (0.2 + seeded(i + 4) * 0.34);
+      const [u, v] = [0.48 + r * Math.cos(a) * 0.8, 0.38 + r * Math.sin(a) - d * d * 0.12];
+      const size = 0.075 + seeded(i + 9) * 0.05;
+      const turn = a + d * 4 * (seeded(i + 2) - 0.5);
+      out.push({ pts: [0, 2.3, 4.2].map((q) => [u + Math.cos(turn + q) * size * 0.62, Math.max(0.03, v + Math.sin(turn + q) * size)]), fill: i % 3 ? "#cfeef2" : "#7FB8C0" });
+    }
   }
-  PLUGS.forEach(([px, token], n) => {
-    const at0 = landsAt(n) - 0.36;
-    const fall = span(t, at0, landsAt(n));
-    const since = t - landsAt(n);
-    out.push(post(px, 34, 3.4, 16, 5, "mid", 40), L(k.knurl(px, 34, 16, 4.4, 7.6, 44, P), "lo"));
-    out.push(since < 0 ? L(k.ring(px, 34, 12.5, 8.4, P, 40), "mid") : `<path d="${k.ring(px, 34, 13.6, 8.5, P, 48)}" stroke="${AMBER}" stroke-width="4" fill="none"/>`);
-    if (since > 0 && since < 0.4) out.push(`<path d="${k.ring(px, 34, 16 + since * 34, 3.7, P, 48)}" stroke="${AMBER}" stroke-width="3" fill="none" opacity="${1 - since / 0.4}"/>`);
-    if (fall > 0) out.push(`<g opacity="${clamp(fall * 5)}">${token(px, 34, 8.4 + 62 * (1 - fall * fall))}</g>`);
-  });
-  // the real footage is laid on the glass by map/render.py: which film frame, and where the corners go
-  const [o, r, d] = [[x, z + h], [x + w, z + h], [x, z]].map(([a, b]) => at([a, y + 0.2, b]));
-  const film = lit > 0 ? { frame: Math.round((FILM_FROM + t - onAt) * 30), open: lit, origin: o, right: [r[0] - o[0], r[1] - o[1]], down: [d[0] - o[0], d[1] - o[1]] } : null;
-  return { svg: out.join(""), film };
+  return out;
+}
+const R = 70;          // drum radius
+const WALL = [10, 64];  // drum wall, from the turntable up
+const SLOT = (2 * Math.PI) / COUNT;
+const onCircle = (a, z, r = R) => [r * Math.cos(a), r * Math.sin(a), z];
+const arc = (a0, a1, z, r = R, n = 10) => Array.from({ length: n + 1 }, (_, i) => onCircle(a0 + ((a1 - a0) * i) / n, z, r));
+const path3 = (pts, closed = true) => k.pathOf(pts.map(at), closed);
+const fill = (d, colour, extra = "") => `<path d="${d}" fill="${colour}" ${extra}/>`;
+const stroke = (d, colour, width = 1.5) => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${width}"/>`;
+const mix = (a, b, v) => `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * v))})`;
+
+function zoetrope(t) {
+  const V = G.viewOf(P);
+  const facing = (a) => Math.cos(a) * V[0] + Math.sin(a) * V[1]; // above 0: that bit of wall is on the near side
+  const back = Math.atan2(-V[1], -V[0]);
+  const turnsRight = at(onCircle(back + 0.05, 20))[0] > at(onCircle(back - 0.05, 20))[0] ? 1 : -1;
+  // still, then spinning up, then one picture per step: the eye sees them move where they stand
+  const spinFrom = tHf - 0.1;
+  const RAMP = 1.6;
+  const rate = SLOT * 10; // one slot every tenth of a second
+  const since = t - spinFrom;
+  const running = since >= RAMP;
+  const step = running ? Math.floor((since - RAMP) * 10) : 0;
+  const turned8 = 0.5 * rate * RAMP; // eight slots by the end of the ramp
+  const angle = since <= 0 ? 0 : running ? turned8 + step * SLOT : 0.5 * (rate / RAMP) * since * since;
+  const smooth = since <= 0 ? 0 : running ? turned8 + (since - RAMP) * rate : angle;
+  const speed = clamp(since / RAMP);
+  const out = [];
+
+  // the base: a round bench on three feet, with a knurled edge and a degree scale
+  out.push(`<path class="iso-halo" d="${k.haloOf({ x: -96, y: -96, w: 192, d: 192, r: 90 }, -20, 8, P)}"/>`);
+  for (const a of [0.7, 2.8, 4.9]) out.push(post(75 * Math.cos(a), 75 * Math.sin(a), -20, 9, 7, "lo"), post(75 * Math.cos(a), 75 * Math.sin(a), -14, 6, 4, "lo"));
+  out.push(S(k.cylinder(0, 0, 90, -10, 10, P, 120, 1.4), "mid"), L(k.knurl(0, 0, 90, -8, -2, 220, P), "lo"), L(k.ring(0, 0, 85, 0, P, 120), "lo"));
+  const scale = k.radialTicks(0, 0, 84, 120, 10, 0, [2.4, 4.6], P);
+  out.push(L(scale.minor, "lo"), L(scale.major, "mid"));
+  // bearing and turntable
+  out.push(S(k.cylinder(0, 0, 40, 0, 4, P, 80, 0.8), "mid"), S(k.cylinder(0, 0, R + 3, 4, 6, P, 120, 1), "mid"), L(k.knurl(0, 0, R + 3, 5, 9, 180, P), "lo"));
+
+  // far wall, seen from inside
+  for (let i = 0; i < 72; i++) {
+    const a0 = (i / 72) * 2 * Math.PI, a1 = a0 + (2 * Math.PI) / 72 + 0.004;
+    if (facing((a0 + a1) / 2) >= 0) continue;
+    out.push(fill(path3([...arc(a0, a1, WALL[0], R, 2), ...arc(a1, a0, WALL[1], R, 2)]), mix([18, 25, 28], [40, 52, 58], -facing((a0 + a1) / 2))));
+  }
+  // the twelve pictures
+  let lit = null;
+  for (let n = 0; n < COUNT; n++) {
+    const a = back + n * SLOT - turnsRight * angle;
+    if (facing(a) > -0.2) continue;
+    const half = SLOT * 0.43;
+    const onWall = (u, v) => onCircle(a + turnsRight * (u - 0.5) * 2 * half, 16 + v * 43, R - 0.5);
+    const map = (q) => q.pts.flatMap(([u, v], m) => {
+      const [u1, v1] = q.pts[(m + 1) % q.pts.length];
+      return Array.from({ length: 6 }, (_, e) => onWall(u + ((u1 - u) * e) / 6, v + ((v1 - v) * e) / 6));
+    });
+    out.push(picture(n).map((q) => fill(path3(map(q)), q.fill)).join(""));
+    const border = path3(map({ pts: [[0, 0], [1, 0], [1, 1], [0, 1]] }));
+    out.push(stroke(border, "#86a0a5", 1.2));
+    if (Math.abs(Math.atan2(Math.sin(a - back), Math.cos(a - back))) < SLOT / 2) lit = border;
+  }
+  if (lit && running) out.push(stroke(lit, AMBER, 4));
+  // inside the drum: spindle, hub and four spokes
+  for (let s = 0; s < 4; s++) {
+    const a = smooth * -turnsRight + (s * Math.PI) / 2;
+    out.push(L(k.segment([10 * Math.cos(a), 10 * Math.sin(a), 11], [(R - 6) * Math.cos(a), (R - 6) * Math.sin(a), 11], P), "mid"));
+  }
+  out.push(post(0, 0, 10, 11, 5, "mid", 48), post(0, 0, 15, 4, 30, "mid", 32), L(k.sideArc(0, 0, 4, 34, P, 20), "lo"), post(0, 0, 45, 7, 4, "hi", 40), S(G.sphereOf([0, 0, 53], 4.5, P, { steps: 32 }), "hi"));
+  // rim, far half
+  const half = (r, z, near) => Array.from({ length: 120 }, (_, i) => (i / 120) * 2 * Math.PI).filter((a) => (facing(a + Math.PI / 120) >= 0) === near)
+    .map((a) => path3(arc(a, a + (2 * Math.PI) / 120, z, r, 2), false)).join("");
+  out.push(stroke(half(R, WALL[1], false), "#cfdcdf", 3));
+  // near wall, one continuous band with a narrow dark slot between each picture
+  for (let i = 0; i < 96; i++) {
+    const a0 = (i / 96) * 2 * Math.PI, a1 = a0 + (2 * Math.PI) / 96 + 0.004;
+    const f = facing((a0 + a1) / 2);
+    if (f < 0) continue;
+    out.push(fill(path3([...arc(a0, a1, WALL[0], R, 2), ...arc(a1, a0, WALL[1], R, 2)]), mix([20, 28, 32], [64, 82, 89], f ** 1.6)));
+  }
+  for (let n = 0; n < COUNT; n++) {
+    const mid = back + (n + 0.5) * SLOT - turnsRight * angle;
+    if (facing(mid) < 0.06) continue;
+    const slot = path3([...arc(mid - 0.028, mid + 0.028, 29, R + 0.2, 3), ...arc(mid + 0.028, mid - 0.028, 56, R + 0.2, 3)]);
+    out.push(fill(slot, "#05080a", 'stroke="#b9cbcf" stroke-width="1.4"'));
+    out.push(D([at(onCircle(mid, 17, R + 0.3)), at(onCircle(mid, 24, R + 0.3))], 1.6, "hi"));
+  }
+  out.push(stroke(half(R, WALL[1], true), "#e3eeef", 3), stroke(half(R, WALL[1] - 4, true), "#86a0a5", 1.2), stroke(half(R, WALL[0] + 1, true), "#86a0a5", 1.5));
+  // speed gauge at the front of the bench
+  const [gx, gy] = [80 * Math.cos(1.05), 80 * Math.sin(1.05)];
+  out.push(post(gx, gy, 0, 10, 6, "mid", 40), L(k.ring(gx, gy, 8.4, 6, P, 40), "hi"));
+  const dial = k.radialTicks(gx, gy, 8, 24, 6, 6, [1.2, 2.4], P, -2.4, 4.8);
+  out.push(L(dial.minor, "lo"), L(dial.major, "mid"));
+  const needle = -2.3 + 4 * ease(speed) + (running ? Math.sin(t * 23) * 0.04 : 0);
+  out.push(stroke(k.lineOnTop([gx, gy], [gx + 7 * Math.sin(needle), gy - 7 * Math.cos(needle)], 6.3, P), AMBER, 3), D([at([gx, gy, 6.4])], 2, "hi"));
+  return out.join("");
 }
 
 // ---- the name under each, and the frames ---------------------------------------------------
-const NAMES = [["CAD models", "text-to-cad builds the pieces"], ["Blender", "figures out how they move"], ["The camera", "I frame it"], ["HyperFrames", "makes the video"]];
+const NAMES = [["CAD models", "text-to-cad builds the pieces"], ["Blender", "figures out the physics"], ["The camera", "I frame it"], ["HyperFrames", "makes the video"]];
 const caption = (i) => `<text x="${W / 2}" y="946" text-anchor="middle" class="name" fill="#ecf0f0"><tspan fill="${AMBER}">${i + 1}</tspan> · ${NAMES[i][0]}</text>` +
   `<text x="${W / 2}" y="1000" text-anchor="middle" class="sub">${NAMES[i][1]}</text>`;
-const MACHINES = [lathe, drop, track, monitor];
+const MACHINES = [lathe, drop, track, zoetrope];
 const shots = C.shots.map(([from, to], i) => {
   frameFor(i);
   const base = plate(i);

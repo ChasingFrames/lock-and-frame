@@ -17,11 +17,13 @@
 </style>
   <div id="root" data-composition-id="open" data-start="0" data-duration="9.5" data-width="1920" data-height="1080">
     <div id="open-q" class="t low">Can you move a camera around GLB objects in HyperFrames?</div>
+    <div id="open-a" class="t chip" style="right:64px;bottom:40px;opacity:0">Yes, to a degree.</div>
   </div>
   <script>
     (function () {
       var tl = gsap.timeline({ paused: true });
-      tl.fromTo("#open-q", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.500);
+      tl.fromTo("#open-q", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 2.220);
+      tl.fromTo("#open-a", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.920);
       window.__timelines = window.__timelines || {};
       window.__timelines["open"] = tl;
     })();

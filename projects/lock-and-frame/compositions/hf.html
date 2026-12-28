@@ -15,15 +15,15 @@
     .chip { background: rgba(20,24,26,.94); border: 2px solid #D98A2B; border-radius: 8px; padding: 12px 26px; font-size: 36px; font-weight: 700; }
     .corner { position: absolute; width: 54px; height: 54px; border-color: #D98A2B; border-style: solid; }
 </style>
-  <div id="root" data-composition-id="hf" data-start="0" data-duration="35.5333" data-width="1920" data-height="1080">
+  <div id="root" data-composition-id="hf" data-start="0" data-duration="43.8" data-width="1920" data-height="1080">
     <div id="lk-title" class="t big" style="left:950px;top:130px;width:920px;text-align:center;font-size:110px;color:#D98A2B">Same look</div>
     <div id="lk-a" class="t chip" style="left:84px;top:450px">My film</div>
     <div id="lk-b" class="t chip" style="left:950px;top:830px">This video</div>
     <div id="lk-what" class="t" style="left:950px;top:920px;width:920px;text-align:center;font-size:40px;color:#C3CBCD;opacity:0">color · light · halation</div>
     <div id="hf-cap" class="t" style="left:0;width:1920px;top:975px;text-align:center;opacity:0"><span class="big" style="font-size:58px">4 · HyperFrames preview</span>
-      <span style="display:inline-grid;text-align:left;margin-left:24px;font-size:30px;color:#9AA4A7"><span id="hf-note" style="grid-area:1/1">tube light changed from teal to magenta, then reloaded</span><span id="hf-note2" style="grid-area:1/1;opacity:0;color:#D98A2B">Claude Code edits the sandbox's Three.js file</span></span></div>
+      <span style="display:inline-grid;text-align:left;margin-left:24px;font-size:30px;color:#9AA4A7"><span id="hf-note" style="grid-area:1/1">tube light changed from teal to magenta, then reloaded</span><span id="hf-note2" style="grid-area:1/1;opacity:0;color:#D98A2B">Claude Code edits the Three.js scene file</span></span></div>
 
-    <div id="cd-head" class="t kick" style="opacity:0">4 · Live colors <i>changing the sandbox's Three.js file</i></div>
+    <div id="cd-head" class="t kick" style="opacity:0">4 · Live lights and colors <i>changing the Three.js scene file</i></div>
     <div id="cd-file" class="t mono" style="left:64px;top:980px;font-size:28px;color:#D98A2B;opacity:0">assets/scatter-scene.js</div>
     <div id="cd-0" class="t mono" style="left:560px;top:956px;font-size:30px;opacity:0"><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#6fdfee"></span><span>teal: [0.16, 0.74, 0.86],</span><span style="color:#8C9CA0">// the tube</span></div><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#d98a2b"></span><span>amber: [1.00, 0.42, 0.06],</span><span style="color:#8C9CA0">// the window</span></div></div>
     <div id="cd-1" class="t mono" style="left:560px;top:956px;font-size:30px;opacity:0"><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#f24fce"></span><span>teal: [0.90, 0.10, 0.62],</span><span style="color:#8C9CA0">// the tube</span></div><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#d98a2b"></span><span>amber: [1.00, 0.42, 0.06],</span><span style="color:#8C9CA0">// the window</span></div></div>
@@ -31,6 +31,10 @@
     <div id="cd-3" class="t mono" style="left:560px;top:956px;font-size:30px;opacity:0"><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#4fee6e"></span><span>teal: [0.12, 0.85, 0.22],</span><span style="color:#8C9CA0">// the tube</span></div><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#2b7fe0"></span><span>amber: [0.05, 0.30, 1.00],</span><span style="color:#8C9CA0">// the window</span></div></div>
     <div id="cd-4" class="t mono" style="left:560px;top:956px;font-size:30px;opacity:0"><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#f24fce"></span><span>teal: [0.90, 0.10, 0.62],</span><span style="color:#8C9CA0">// the tube</span></div><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#2b7fe0"></span><span>amber: [0.05, 0.30, 1.00],</span><span style="color:#8C9CA0">// the window</span></div></div>
     <div id="cd-5" class="t mono" style="left:560px;top:956px;font-size:30px;opacity:0"><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#ffa23c"></span><span>teal: [1.00, 0.42, 0.06],</span><span style="color:#8C9CA0">// the tube</span></div><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#2bb7b0"></span><span>amber: [0.08, 0.75, 0.72],</span><span style="color:#8C9CA0">// the window</span></div></div>
+    <div id="cd-6" class="t mono" style="left:560px;top:956px;font-size:30px;opacity:0"><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#6fdfee"></span><span>teal: [0.16, 0.74, 0.86],</span><span style="color:#8C9CA0">// the tube</span></div><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#d98a2b"></span><span>amber: [1.00, 0.42, 0.06],</span><span style="color:#8C9CA0">// the window</span></div></div>
+    <div id="cd-7" class="t mono" style="left:560px;top:956px;font-size:30px;opacity:0"><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#6fdfee"></span><span>keyIntensity: 13000,</span><span style="color:#8C9CA0">// the tube</span></div><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#1a1d1f"></span><span>windowIntensity: 0,</span><span style="color:#8C9CA0">// the window, off</span></div></div>
+    <div id="cd-8" class="t mono" style="left:560px;top:956px;font-size:30px;opacity:0"><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#1a1d1f"></span><span>keyIntensity: 0,</span><span style="color:#8C9CA0">// the tube, off</span></div><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#d98a2b"></span><span>windowIntensity: 11,</span><span style="color:#8C9CA0">// the window</span></div></div>
+    <div id="cd-9" class="t mono" style="left:560px;top:956px;font-size:30px;opacity:0"><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#6fdfee"></span><span>teal: [0.16, 0.74, 0.86],</span><span style="color:#8C9CA0">// the tube</span></div><div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:#d98a2b"></span><span>amber: [1.00, 0.42, 0.06],</span><span style="color:#8C9CA0">// the window</span></div></div>
   </div>
   <script>
     (function () {
@@ -45,21 +49,29 @@
       tl.fromTo("#hf-note", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 16.581);
       tl.set("#hf-note", { opacity: 0 }, 20.131);
       tl.fromTo("#hf-note2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 20.131);
-      tl.set("#hf-cap", { opacity: 0 }, 27.660);
-      tl.fromTo("#cd-head", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 27.660);
-      tl.fromTo("#cd-file", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 27.660);
-      tl.set("#cd-0", { opacity: 1 }, 27.660);
-      tl.set("#cd-0", { opacity: 0 }, 28.820);
-      tl.set("#cd-1", { opacity: 1 }, 28.820);
-      tl.set("#cd-1", { opacity: 0 }, 30.290);
-      tl.set("#cd-2", { opacity: 1 }, 30.290);
-      tl.set("#cd-2", { opacity: 0 }, 30.950);
-      tl.set("#cd-3", { opacity: 1 }, 30.950);
-      tl.set("#cd-3", { opacity: 0 }, 32.010);
-      tl.set("#cd-4", { opacity: 1 }, 32.010);
-      tl.set("#cd-4", { opacity: 0 }, 32.830);
-      tl.set("#cd-5", { opacity: 1 }, 32.830);
-      tl.set("#cd-5", { opacity: 0 }, 36.534);
+      tl.set("#hf-cap", { opacity: 0 }, 27.417);
+      tl.fromTo("#cd-head", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 27.417);
+      tl.fromTo("#cd-file", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 27.417);
+      tl.set("#cd-0", { opacity: 1 }, 27.417);
+      tl.set("#cd-0", { opacity: 0 }, 28.577);
+      tl.set("#cd-1", { opacity: 1 }, 28.577);
+      tl.set("#cd-1", { opacity: 0 }, 30.047);
+      tl.set("#cd-2", { opacity: 1 }, 30.047);
+      tl.set("#cd-2", { opacity: 0 }, 30.707);
+      tl.set("#cd-3", { opacity: 1 }, 30.707);
+      tl.set("#cd-3", { opacity: 0 }, 31.767);
+      tl.set("#cd-4", { opacity: 1 }, 31.767);
+      tl.set("#cd-4", { opacity: 0 }, 32.587);
+      tl.set("#cd-5", { opacity: 1 }, 32.587);
+      tl.set("#cd-5", { opacity: 0 }, 33.615);
+      tl.set("#cd-6", { opacity: 1 }, 33.615);
+      tl.set("#cd-6", { opacity: 0 }, 36.605);
+      tl.set("#cd-7", { opacity: 1 }, 36.605);
+      tl.set("#cd-7", { opacity: 0 }, 39.125);
+      tl.set("#cd-8", { opacity: 1 }, 39.125);
+      tl.set("#cd-8", { opacity: 0 }, 41.415);
+      tl.set("#cd-9", { opacity: 1 }, 41.415);
+      tl.set("#cd-9", { opacity: 0 }, 44.800);
       window.__timelines = window.__timelines || {};
       window.__timelines["hf"] = tl;
     })();

@@ -1,6 +1,6 @@
-"""The camera footage, recorded frame by frame and timed to the narration.
+"""The camera footage, recorded frame by frame and timed to the narration it was made for (rig-record.json).
 
-python capture/record_rig.py          needs a Studio preview of ../agentic-chess-film-sandbox on port 4211
+python capture/record_rig.py [fly]    ("fly": only rig-fly.mp4) needs a Studio preview of ../agentic-chess-film-sandbox on port 4211
 
 Works on the sandbox copy only. It saves demo keys there, records, then puts the copy's
 camera.json back. Writes assets/video/rig-fly.mp4, rig-keys.mp4, rig-save.mp4, pair-rig.mp4,
@@ -25,17 +25,22 @@ CAMERA = SANDBOX / "assets" / "camera.json"
 SHELL = Path.home() / ".cache/hyperframes/chrome/chrome-headless-shell/win64-152.0.7977.30/chrome-headless-shell-win64/chrome-headless-shell.exe"
 FPS = 30
 SCALE = 1.25  # page pixels -> video pixels
-sys.path.insert(0, str(ROOT))
-from timing import layout, seconds, word
+# The footage is timed to the wording it was recorded to, kept in rig-record.json. The video's lines have changed since,
+# and build.py fits this footage to them, so recording it again reproduces the same clips and the same saved move.
+RECORDED = json.loads((CAPTURE / "rig-record.json").read_text(encoding="utf-8"))
+SC = {sid: {"vo": RECORDED["vo"][sid], "dur": RECORDED["dur"][sid]} for sid in RECORDED["vo"]}
 
-SC, _ = layout()
+
+def seconds(line_id):
+    return RECORDED["seconds"][line_id]
 
 
 def at(scene, line_id, text=None, nth=0):
     """Scene time of a word (or of the line's start)."""
-    return SC[scene]["vo"][line_id] + (word(line_id, text, nth) if text else 0.0)
-
-
+    if not text:
+        return SC[scene]["vo"][line_id]
+    hits = [w for w in RECORDED["words"][line_id] if w["text"].strip(".,?!-").lower() == text.lower()]
+    return SC[scene]["vo"][line_id] + hits[nth]["start"]
 
 
 class Recorder:
@@ -190,8 +195,7 @@ try:
         drag_from(rec, at("rig", "fly2", "drag"), at("rig", "fly2", "drag", 1) - 0.4, (0, 230))
         drag_from(rec, at("rig", "fly2", "drag", 1), at("rig", "fly2") + seconds("fly2") + 0.2, (0, -215))
         hand.go(rec, at("rig", "fly3", "scroll"), mid)
-        wheel_in(rec, at("rig", "fly3", "right", 1) - 0.2, 7, -70)
-        drag_from(rec, at("rig", "fly3", "right", 1) + 0.2, at("rig", "fly3") + seconds("fly3") + 0.4, (130, 20), button="right")
+        wheel_in(rec, at("rig", "fly3") + seconds("fly3") + 0.2, 7, -70)
         hand.go(rec, at("rig", "fly4", "lens") - 0.1, centre(page, "#lens"))
         slide(page, rec, hand, at("rig", "fly4", "blur") - 0.15, "#lens", 44)
         slide(page, rec, hand, at("rig", "fly4", "focus") - 0.15, "#blur", 9000)
@@ -202,6 +206,8 @@ try:
         rec.write()
         page.click("#auto")
         set_input(page, "#blur", 4200)
+        if "fly" in sys.argv[1:]:  # only the flying clip was asked for
+            raise SystemExit
 
         # ---- keys and playback (scene "rigkeys") ----
         set_input(page, "#lens", 36)

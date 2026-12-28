@@ -1,7 +1,7 @@
 # Lock & Frame
 
 **Lock the physics in Blender. Frame the camera by hand. Let HyperFrames render.**
-No video model draws any frame. This is the project behind a Chasing Frames video, 1920x1080, about 4 min 43 s.
+No video model draws any frame. This is the project behind a Chasing Frames video, 1920x1080, about 4 min 8 s.
 
 ![Lock and Frame: CAD models go to Blender and HyperFrames, Blender locks in the physics, a person frames the camera in the rig sandbox, lights and colors come from a Three.js scene file, and HyperFrames renders.](../../docs/map.png)
 
@@ -27,8 +27,10 @@ not included: silent files of the same length and two plain cards stand in for t
 | Narration, line by line | `SCRIPT.md`, `script.json` |
 | Builds `index.html` and `compositions/` from the script and word times | `build.py`, `timing.py` |
 | Speaks and paces the lines (VoiceStudio) | `capture/vo.py`, `capture/quiet.py` |
-| Records the camera rig footage | `capture/record_rig.py` |
-| Records the four-camera grid and the color changes | `capture/record_angles.py`, `capture/record_colors.py` |
+| Records the camera rig footage | `capture/record_rig.py`, `capture/rig-record.json` |
+| Records the two camera angles side by side | `capture/record_angles.py` |
+| Records the color changes, then the lights switching off from a second angle | `capture/record_colors.py`, `capture/palettes.json` |
+| Records the closing shot with the window and tube dimmed | `capture/record_close.py` |
 | The four "how it works" machines, drawn as isometric figures | `map/` |
 | Wireframes of the GLB files and the glass ball breaking | `wire/` |
 
@@ -44,10 +46,13 @@ cd ../agentic-chess-film-sandbox && npx --yes hyperframes@0.8.190 preview --port
 ```
 
 Then, from this folder, in this order: `capture/record_rig.py`, `capture/record_angles.py`,
-`capture/record_colors.py`, `map/render.py`, `wire/render.py`, `build.py`. `capture/record.py studio` re-records
+`capture/record_colors.py`, `capture/record_close.py`, `map/render.py`, `wire/render.py`, `build.py`. `capture/record.py studio` re-records
 Studio. The narration step (`capture/vo.py`) only runs on the author's PC, and the headless Chrome path in the
 recorders is the Windows one. `blender-sim.mp4`, `try-v1.mp4`, `try-v2.mp4` and `ending-raw.mp4` are used as they
-are: no script here makes them. This sequence was not run from a clean clone.
+are: no script here makes them.
+
+The rig footage was recorded to an earlier wording of the narration. `capture/rig-record.json` keeps that timing, so
+`record_rig.py` makes the same clips again, and `build.py` fits them to the current lines (`capture/rig-marks.json`). This sequence was not run from a clean clone.
 
 
 - `python build.py` needs FFmpeg.

@@ -47,33 +47,15 @@ svg{{display:block;width:{W}px;height:{H}px}}
 .title{{font:96px Bebas,sans-serif;fill:#ecf0f0;letter-spacing:.04em}}
 .name{{font:66px Bebas,sans-serif;letter-spacing:.04em}}
 .sub{{font:34px Lato,"Segoe UI",sans-serif;fill:#aab6b9}}</style>
-<body class="iso" data-theme="dark"><svg class="iso-svg" viewBox="0 0 {W} {H}" id="s"></svg>
-<canvas id="film" width="960" height="540" style="position:absolute;left:0;top:0;transform-origin:0 0"></canvas>"""
+<body class="iso" data-theme="dark"><svg class="iso-svg" viewBox="0 0 {W} {H}" id="s"></svg>"""
 
-# the finished shot, whole 16:9 frames, for the monitor in step 4
-with tempfile.TemporaryDirectory() as tmp:
-    subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / "assets/video/film.mp4"), "-vf", "scale=960:540",
-                    "-q:v", "2", str(Path(tmp) / "%04d.jpg")], check=True)
-    FILM = ["data:image/jpeg;base64," + base64.b64encode(f.read_bytes()).decode() for f in sorted(Path(tmp).glob("*.jpg"))]
-
-SHOW = """f => {
-  document.getElementById('s').innerHTML = f.svg;
-  const c = document.getElementById('film');
-  c.style.display = f.film ? 'block' : 'none';
-  if (!f.film) return;
-  const { frame, open, origin: o, right: r, down: d } = f.film;
-  c.getContext('2d').drawImage(window.film[Math.min(frame, window.film.length - 1)], 0, 0);
-  c.style.transform = `matrix(${r[0] / 960},${r[1] / 960},${d[0] / 540},${d[1] / 540},${o[0]},${o[1]})`;
-  c.style.clipPath = `inset(${50 * (1 - open)}% 0)`;
-  c.style.filter = `brightness(${1 + 1.6 * (1 - open)})`;
-}"""
+SHOW = "s => { document.getElementById('s').innerHTML = s.svg }"
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=str(SHELL))
     page = browser.new_page(viewport={"width": W, "height": H})
     page.set_content(PAGE)
     page.evaluate("document.fonts.load('66px Bebas')")
-    page.evaluate("""async list => { window.film = await Promise.all(list.map(async src => { const i = new Image(); i.src = src; await i.decode(); return i; })); }""", FILM)
 
     def shot(frame, **kw):
         page.evaluate(SHOW, frame)

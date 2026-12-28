@@ -15,8 +15,9 @@
     .chip { background: rgba(20,24,26,.94); border: 2px solid #D98A2B; border-radius: 8px; padding: 12px 26px; font-size: 36px; font-weight: 700; }
     .corner { position: absolute; width: 54px; height: 54px; border-color: #D98A2B; border-style: solid; }
 </style>
-  <div id="root" data-composition-id="rigfilm" data-start="0" data-duration="22.1667" data-width="1920" data-height="1080">
-    <div id="ln-save" class="t chip" style="left:48px;top:36px;opacity:0">Save to the project</div>
+  <div id="root" data-composition-id="rigfilm" data-start="0" data-duration="15.6" data-width="1920" data-height="1080">
+    <div id="ln-step" class="t kick" style="left:48px;top:36px">3 · Save</div>
+    <div id="ln-save" class="t chip" style="left:340px;top:36px;opacity:0">Save to the project</div>
     <div id="ln-file" class="t panel" style="left:560px;top:250px;width:800px;height:500px;opacity:0">
       <div class="big" style="position:absolute;left:44px;top:34px;font-size:58px;color:#D98A2B">assets/camera.json</div>
       <div class="mono" style="position:absolute;left:44px;top:146px;font-size:44px"><div style="display:flex;gap:60px;margin-bottom:22px"><span style="color:#7FB8C0">key 1</span><span>0.07 s</span><span>36 mm</span></div><div style="display:flex;gap:60px;margin-bottom:22px"><span style="color:#7FB8C0">key 2</span><span>3.00 s</span><span>36 mm</span></div><div style="display:flex;gap:60px;margin-bottom:22px"><span style="color:#7FB8C0">key 3</span><span>5.79 s</span><span>36 mm</span></div><div style="font-size:32px;color:#9AA4A7;margin-top:14px">position · aim · focus</div></div></div>
@@ -24,23 +25,23 @@
     <div id="ln-h2" class="t big" style="left:990px;width:880px;top:146px;text-align:center;font-size:72px;opacity:0">HyperFrames preview</div>
     <div id="ln-pill" class="t chip mono" style="left:0;right:0;margin:0 auto;width:max-content;top:850px;font-size:34px;opacity:0">both read assets/camera.json</div>
     <div id="ln-play" class="t low" style="opacity:0">HyperFrames playing the camera move saved in the rig</div>
-    <div id="ln-new" class="t chip" style="right:64px;bottom:40px;opacity:0">Same objects. New angles.</div>
   </div>
   <script>
     (function () {
       var tl = gsap.timeline({ paused: true });
-      tl.fromTo("#ln-save", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 3.490);
-      tl.fromTo("#ln-file", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.790);
-      tl.to("#ln-save", { opacity: 0, duration: 0.35, ease: "power2.in" }, 6.420);
-      tl.to("#ln-file", { opacity: 0, duration: 0.35, ease: "power2.in" }, 6.420);
-      tl.fromTo("#ln-h1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 6.870);
-      tl.fromTo("#ln-h2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 7.020);
-      tl.fromTo("#ln-pill", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 7.690);
-      tl.to("#ln-h1", { opacity: 0, duration: 0.25, ease: "power2.in" }, 11.856);
-      tl.to("#ln-h2", { opacity: 0, duration: 0.25, ease: "power2.in" }, 11.856);
-      tl.to("#ln-pill", { opacity: 0, duration: 0.25, ease: "power2.in" }, 11.856);
-      tl.fromTo("#ln-play", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 12.756);
-      tl.fromTo("#ln-new", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 14.596);
+      tl.fromTo("#ln-step", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.200);
+      tl.to("#ln-step", { opacity: 0, duration: 0.25, ease: "power2.in" }, 10.660);
+      tl.fromTo("#ln-save", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.140);
+      tl.fromTo("#ln-file", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 2.440);
+      tl.to("#ln-save", { opacity: 0, duration: 0.35, ease: "power2.in" }, 5.640);
+      tl.to("#ln-file", { opacity: 0, duration: 0.35, ease: "power2.in" }, 5.640);
+      tl.fromTo("#ln-h1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 6.090);
+      tl.fromTo("#ln-h2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 6.240);
+      tl.fromTo("#ln-pill", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 6.690);
+      tl.to("#ln-h1", { opacity: 0, duration: 0.25, ease: "power2.in" }, 10.660);
+      tl.to("#ln-h2", { opacity: 0, duration: 0.25, ease: "power2.in" }, 10.660);
+      tl.to("#ln-pill", { opacity: 0, duration: 0.25, ease: "power2.in" }, 10.660);
+      tl.fromTo("#ln-play", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 11.260);
       window.__timelines = window.__timelines || {};
       window.__timelines["rigfilm"] = tl;
     })();

@@ -15,29 +15,28 @@
     .chip { background: rgba(20,24,26,.94); border: 2px solid #D98A2B; border-radius: 8px; padding: 12px 26px; font-size: 36px; font-weight: 700; }
     .corner { position: absolute; width: 54px; height: 54px; border-color: #D98A2B; border-style: solid; }
 </style>
-  <div id="root" data-composition-id="rigkeys" data-start="0" data-duration="16.2333" data-width="1920" data-height="1080">
-    <div id="rigkeys-c0" class="t chip" style="left:48px;top:36px;opacity:0">Set a key</div>
-    <div id="rigkeys-c1" class="t chip" style="left:48px;top:36px;opacity:0">Jump ahead</div>
-    <div id="rigkeys-c2" class="t chip" style="left:48px;top:36px;opacity:0">Move somewhere new</div>
-    <div id="rigkeys-c3" class="t chip" style="left:48px;top:36px;opacity:0">Set another</div>
-    <div id="rigkeys-c4" class="t chip" style="left:48px;top:36px;opacity:0">And one more</div>
-    <div id="rigkeys-c5" class="t chip" style="left:48px;top:36px;opacity:0">Play: the camera travels between the keys</div>
+  <div id="root" data-composition-id="rigkeys" data-start="0" data-duration="10.7" data-width="1920" data-height="1080">
+    <div id="rigkeys-step" class="t kick" style="left:48px;top:36px">2 · Set keys</div>
+    <div id="rigkeys-c0" class="t chip" style="left:340px;top:36px;opacity:0">Set a key</div>
+    <div id="rigkeys-c1" class="t chip" style="left:340px;top:36px;opacity:0">Jump ahead</div>
+    <div id="rigkeys-c2" class="t chip" style="left:340px;top:36px;opacity:0">Move the camera</div>
+    <div id="rigkeys-c3" class="t chip" style="left:340px;top:36px;opacity:0">Set another</div>
+    <div id="rigkeys-c4" class="t chip" style="left:340px;top:36px;opacity:0">The camera travels between them</div>
 
   </div>
   <script>
     (function () {
       var tl = gsap.timeline({ paused: true });
-      tl.fromTo("#rigkeys-c0", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.120);
-      tl.set("#rigkeys-c0", { opacity: 0 }, 4.090);
-      tl.fromTo("#rigkeys-c1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.090);
-      tl.set("#rigkeys-c1", { opacity: 0 }, 4.950);
-      tl.fromTo("#rigkeys-c2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.950);
-      tl.set("#rigkeys-c2", { opacity: 0 }, 6.810);
-      tl.fromTo("#rigkeys-c3", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.810);
-      tl.set("#rigkeys-c3", { opacity: 0 }, 8.480);
-      tl.fromTo("#rigkeys-c4", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 8.480);
-      tl.set("#rigkeys-c4", { opacity: 0 }, 10.101);
-      tl.fromTo("#rigkeys-c5", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 10.101);
+      tl.fromTo("#rigkeys-step", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.200);
+      tl.fromTo("#rigkeys-c0", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.640);
+      tl.set("#rigkeys-c0", { opacity: 0 }, 3.290);
+      tl.fromTo("#rigkeys-c1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.290);
+      tl.set("#rigkeys-c1", { opacity: 0 }, 4.010);
+      tl.fromTo("#rigkeys-c2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.010);
+      tl.set("#rigkeys-c2", { opacity: 0 }, 5.010);
+      tl.fromTo("#rigkeys-c3", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 5.010);
+      tl.set("#rigkeys-c3", { opacity: 0 }, 6.450);
+      tl.fromTo("#rigkeys-c4", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.450);
       window.__timelines = window.__timelines || {};
       window.__timelines["rigkeys"] = tl;
     })();
