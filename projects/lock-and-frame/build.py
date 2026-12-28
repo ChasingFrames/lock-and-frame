@@ -510,12 +510,12 @@ composition("control", html, tw)
 
 composition("close", """    <div id="cl-q" class="t low">Can you move a camera around GLB objects in HyperFrames?</div>
     <div id="cl-a" class="t chip" style="right:64px;bottom:40px;opacity:0">Yes, with a rig to grab it.</div>
-    <div id="cl-repo" class="t mono chip" style="left:0;right:0;margin:auto;width:max-content;top:968px;font-size:34px;opacity:0">github.com/Xpertfall/lock-and-frame</div>
+    <div id="cl-repo" class="t mono chip" style="left:0;right:0;margin:auto;width:max-content;top:968px;font-size:34px;opacity:0">github.com/ChasingFrames/lock-and-frame</div>
     <div id="end" data-hold style="position:absolute;inset:0;opacity:0">
       <div style="position:absolute;inset:0;background:rgba(5,9,11,.62)"></div>
       <div class="t big" style="left:0;width:1920px;top:160px;text-align:center;font-size:170px">CHASING <span style="color:#7FB8C0">FRAMES.</span></div>
       <div class="t tag" style="left:0;width:1920px;top:400px;text-align:center">The skill, the workflow and the project</div>
-      <div class="t mono" style="left:0;width:1920px;top:458px;text-align:center;font-size:44px">github.com/Xpertfall/lock-and-frame</div>
+      <div class="t mono" style="left:0;width:1920px;top:458px;text-align:center;font-size:44px">github.com/ChasingFrames/lock-and-frame</div>
       <div class="t tag" style="left:0;width:960px;top:590px;text-align:center">CAD models</div>
       <div class="t mono" style="left:0;width:960px;top:648px;text-align:center;font-size:34px">github.com/earthtojake/text-to-cad</div>
       <div class="t tag" style="left:960px;width:960px;top:590px;text-align:center">Animations</div>

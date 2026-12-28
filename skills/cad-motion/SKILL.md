@@ -70,10 +70,10 @@ for physics.
 ## What exists to copy from
 
 One finished project is in this repository:
-[`projects/chess-pieces/title-open`](https://github.com/Xpertfall/lock-and-frame/tree/main/projects/chess-pieces/title-open). A glass ball
+[`projects/chess-pieces/title-open`](https://github.com/ChasingFrames/lock-and-frame/tree/main/projects/chess-pieces/title-open). A glass ball
 shatters on a chess board, simulated in Blender. Take from it the film post chain (depth of
 field, bloom, grade, letterbox titles), the shard-to-piece aiming, the slow-motion speed ramp
-and the automatic focus. [Its write-up](https://github.com/Xpertfall/lock-and-frame/tree/main/projects/chess-pieces) explains each step.
+and the automatic focus. [Its write-up](https://github.com/ChasingFrames/lock-and-frame/tree/main/projects/chess-pieces) explains each step.
 
 The notes also mention projects that are **not** in the repository. What they taught is written
 down in `references/looks.md`, but their code cannot be copied from here:

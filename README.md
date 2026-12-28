@@ -50,7 +50,7 @@ The workflow is packaged as a Claude Code skill in [`skills/cad-motion/`](skills
 project, a general Blender bake script, the camera rig and notes on the looks built so far. To install it:
 
 ```
-git clone https://github.com/Xpertfall/lock-and-frame.git
+git clone https://github.com/ChasingFrames/lock-and-frame.git
 ```
 
 Copy `skills/cad-motion` into `~/.claude/skills/`, then ask for a shot in plain words. It also reads fine as a guide.

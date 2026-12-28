@@ -10,7 +10,7 @@ No video model draws any frame. This is the project behind a Chasing Frames vide
 Needs Node.js.
 
 ```
-git clone https://github.com/Xpertfall/lock-and-frame.git
+git clone https://github.com/ChasingFrames/lock-and-frame.git
 cd lock-and-frame/projects/lock-and-frame
 npx hyperframes preview
 ```
