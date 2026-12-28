@@ -15,11 +15,14 @@
     .chip { background: rgba(20,24,26,.94); border: 2px solid #D98A2B; border-radius: 8px; padding: 12px 26px; font-size: 36px; font-weight: 700; }
     .corner { position: absolute; width: 54px; height: 54px; border-color: #D98A2B; border-style: solid; }
 </style>
-  <div id="root" data-composition-id="rigmake" data-start="0" data-duration="20.4667" data-width="1920" data-height="1080">
-    <div id="mk-kick" class="t kick">3 · The camera rig <i>how it gets made</i></div>
+  <div id="root" data-composition-id="rigmake" data-start="0" data-duration="37.2667" data-width="1920" data-height="1080">
+    <div id="mk-kick" class="t kick">3 · The camera rig <i>camera control</i></div>
     <div id="mk-a1" class="t big" style="left:64px;top:350px;font-size:110px;color:#9AA4A7">HyperFrames shows</div>
     <div id="mk-a2" class="t big" style="left:64px;top:456px;font-size:110px;color:#9AA4A7">me the video.</div>
     <div id="mk-a3" class="t big" style="left:64px;top:610px;font-size:110px;color:#D98A2B">I wanted the camera.</div>
+    <div id="mk-v1" class="t big" style="left:64px;top:330px;font-size:120px;opacity:0">I'm a visual person.</div>
+    <div id="mk-v2" class="t big" style="left:64px;top:500px;font-size:80px;color:#9AA4A7;opacity:0">Waiting on a Blender render<br>takes too long.</div>
+    <div id="mk-v3" class="t big" style="left:64px;top:730px;font-size:100px;color:#D98A2B;opacity:0">So I built it in Three.js.</div>
     <div id="mk-view" style="position:absolute;left:980px;top:260px;width:890px;height:527px">
       <div class="corner" style="left:0;top:0;border-width:6px 0 0 6px"></div><div class="corner" style="right:0;top:0;border-width:6px 6px 0 0"></div>
       <div class="corner" style="left:0;bottom:0;border-width:0 0 6px 6px"></div><div class="corner" style="right:0;bottom:0;border-width:0 6px 6px 0"></div></div>
@@ -28,6 +31,7 @@
     <div id="mk-s1" class="t chip" style="left:1304px;top:520px;opacity:0">Same GLB files</div>
     <div id="mk-s2" class="t chip" style="left:1304px;top:612px;opacity:0">Same lights</div>
     <div id="mk-s3" class="t chip" style="left:1304px;top:704px;opacity:0">Same lens</div>
+    <div id="mk-play" class="t low" style="opacity:0">My playground. Nothing changes in the video until I hit save.</div>
     <div id="mk-by" class="t chip" style="left:1304px;top:400px;opacity:0">Built with Claude Fable 5.1</div>
   </div>
   <script>
@@ -37,30 +41,43 @@
       tl.fromTo("#mk-a1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.150);
       tl.fromTo("#mk-a2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.550);
       tl.fromTo("#mk-a3", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.410);
-      tl.to("#mk-a1", { opacity: 0, duration: 0.3, ease: "power2.in" }, 6.900);
-      tl.to("#mk-a2", { opacity: 0, duration: 0.3, ease: "power2.in" }, 6.900);
-      tl.to("#mk-a3", { opacity: 0, duration: 0.3, ease: "power2.in" }, 6.900);
-      tl.to("#mk-view", { opacity: 0, duration: 0.3, ease: "power2.in" }, 6.900);
-      tl.fromTo("#mk-term", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 7.200);
+      tl.to("#mk-a1", { opacity: 0, duration: 0.25, ease: "power2.in" }, 7.400);
+      tl.to("#mk-a2", { opacity: 0, duration: 0.25, ease: "power2.in" }, 7.400);
+      tl.to("#mk-a3", { opacity: 0, duration: 0.25, ease: "power2.in" }, 7.400);
+      tl.to("#mk-view", { opacity: 0, duration: 0.3, ease: "power2.in" }, 16.504);
+      tl.fromTo("#mk-v1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 8.080);
+      tl.fromTo("#mk-v2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 9.800);
+      tl.fromTo("#mk-v3", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 13.710);
+      tl.to("#mk-v1", { opacity: 0, duration: 0.3, ease: "power2.in" }, 16.504);
+      tl.to("#mk-v2", { opacity: 0, duration: 0.3, ease: "power2.in" }, 16.504);
+      tl.to("#mk-v3", { opacity: 0, duration: 0.3, ease: "power2.in" }, 16.504);
+      tl.fromTo("#mk-term", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 16.804);
       tl.set(".tl", { opacity: 0 }, 0);
-      tl.set("#tm-0", { opacity: 1 }, 7.500);
-      tl.fromTo("#tm-0", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.260, ease: "none" }, 7.500);
-      tl.to("#tm-1", { opacity: 1, duration: .15 }, 8.960);
-      tl.to("#tm-2", { opacity: 1, duration: .15 }, 9.260);
-      tl.to("#tm-3", { opacity: 1, duration: .15 }, 9.560);
-      tl.to("#tm-4", { opacity: 1, duration: .15 }, 9.860);
-      tl.to("#tm-5", { opacity: 1, duration: .15 }, 10.160);
-      tl.to("#tm-6", { opacity: 1, duration: .15 }, 13.335);
-      tl.to("#tm-7", { opacity: 1, duration: .15 }, 13.895);
-      tl.to("#tm-8", { opacity: 1, duration: .15 }, 14.195);
-      tl.fromTo("#mk-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 10.160);
-      tl.fromTo("#mk-s1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 13.895);
-      tl.fromTo("#mk-s2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 15.815);
-      tl.fromTo("#mk-s3", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 17.505);
-      tl.to("#mk-term", { x: 1240, scale: 0.4639, transformOrigin: "left top", duration: 1.2, ease: "sine.inOut" }, 11.695);
-      tl.to("#mk-note", { x: 1240, y: -312, scale: .72, transformOrigin: "left top", duration: 1.2, ease: "sine.inOut" }, 11.695);
-      tl.fromTo("#mk-by", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 8.220);
-      tl.to("#mk-by", { opacity: 0, duration: 0.35, ease: "power2.in" }, 11.595);
+      tl.set("#tm-0", { opacity: 1 }, 17.104);
+      tl.fromTo("#tm-0", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.260, ease: "none" }, 17.104);
+      tl.to("#tm-1", { opacity: 1, duration: .15 }, 18.564);
+      tl.to("#tm-2", { opacity: 1, duration: .15 }, 18.864);
+      tl.to("#tm-3", { opacity: 1, duration: .15 }, 19.164);
+      tl.to("#tm-4", { opacity: 1, duration: .15 }, 19.464);
+      tl.to("#tm-5", { opacity: 1, duration: .15 }, 19.764);
+      tl.to("#tm-6", { opacity: 1, duration: .15 }, 22.939);
+      tl.to("#tm-7", { opacity: 1, duration: .15 }, 23.499);
+      tl.to("#tm-8", { opacity: 1, duration: .15 }, 23.799);
+      tl.fromTo("#mk-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 19.764);
+      tl.fromTo("#mk-s1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 23.499);
+      tl.fromTo("#mk-s2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 25.419);
+      tl.fromTo("#mk-s3", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 27.109);
+      tl.to("#mk-term", { x: 1240, scale: 0.4639, transformOrigin: "left top", duration: 1.2, ease: "sine.inOut" }, 21.299);
+      tl.to("#mk-note", { x: 1240, y: -312, scale: .72, transformOrigin: "left top", duration: 1.2, ease: "sine.inOut" }, 21.299);
+      tl.fromTo("#mk-play", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 30.267);
+      tl.fromTo("#mk-by", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 17.824);
+      tl.to("#mk-by", { opacity: 0, duration: 0.35, ease: "power2.in" }, 21.199);
+      tl.to("#mk-term", { opacity: 0, duration: 0.3, ease: "power2.in" }, 36.917);
+      tl.to("#mk-note", { opacity: 0, duration: 0.3, ease: "power2.in" }, 36.917);
+      tl.to("#mk-s1", { opacity: 0, duration: 0.3, ease: "power2.in" }, 36.917);
+      tl.to("#mk-s2", { opacity: 0, duration: 0.3, ease: "power2.in" }, 36.917);
+      tl.to("#mk-s3", { opacity: 0, duration: 0.3, ease: "power2.in" }, 36.917);
+      tl.to("#mk-play", { opacity: 0, duration: 0.3, ease: "power2.in" }, 36.917);
       window.__timelines = window.__timelines || {};
       window.__timelines["rigmake"] = tl;
     })();

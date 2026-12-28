@@ -10,7 +10,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from timing import layout, seconds, word, PUSH, map_shots
+from timing import layout, seconds, word, PUSH, map_shots, color_demo
 
 ROOT = Path(__file__).resolve().parent
 VIDEO = ROOT / "assets" / "video"
@@ -33,11 +33,20 @@ def cue(sid, line_id, text=None, nth=0):
     return SC[sid]["vo"][line_id] + (word(line_id, text, nth) if text else 0.0)
 
 
+MADE = ROOT / "capture" / "retimed.json"  # what each stretched clip was made from, so unchanged ones are kept
+made = json.loads(MADE.read_text(encoding="utf-8")) if MADE.exists() else {}
+
+
 def retimed(src, first, last, length, name):
     """The stretch first..last (seconds) of src, slowed or sped to run for `length` seconds."""
-    ffmpeg("-ss", first, "-t", last - first, "-i", VIDEO / src, "-an", "-vf",
-           f"setpts={length / (last - first):.4f}*(PTS-STARTPTS),fps=30,tpad=stop_mode=clone:stop_duration=0.5",
-           "-t", f"{length:.3f}", "-c:v", "libx264", "-crf", "17", "-g", "30", "-pix_fmt", "yuv420p", VIDEO / f"{name}.mp4")
+    out = VIDEO / f"{name}.mp4"
+    recipe = [src, first, last, round(length, 3), (VIDEO / src).stat().st_mtime]
+    if made.get(name) != recipe or not out.exists():
+        ffmpeg("-ss", first, "-t", last - first, "-i", VIDEO / src, "-an", "-vf",
+               f"setpts={length / (last - first):.4f}*(PTS-STARTPTS),fps=30,tpad=stop_mode=clone:stop_duration=0.5",
+               "-t", f"{length:.3f}", "-c:v", "libx264", "-crf", "17", "-g", "30", "-pix_fmt", "yuv420p", out)
+        made[name] = recipe
+        MADE.write_text(json.dumps(made, indent=1), encoding="utf-8")
     return f"assets/video/{name}.mp4"
 
 
@@ -82,7 +91,14 @@ video("v-wire-ball", "assets/video/wire-ball.webm", s["start"] + cad_a, s["dur"]
 # -- Blender
 s = SC["blender"]
 b1 = cue("blender", "sim2") - 0.3
-video("v-sim-1", retimed("blender-sim.mp4", 0.0, 7.9, b1, "p-sim-1"), s["start"], b1)
+mcp = cue("blender", "sim1b") - 0.25  # the crash plays again under the connector line, so neither pass crawls
+# first the two early renders, physics animated by hand in Three.js (chess-title-open v1 and v2), then the bake
+jello = cue("blender", "sim0", "jello") - 0.3
+locked = cue("blender", "sim0", "figured") - 0.3
+video("v-try-1", retimed("try-v1.mp4", 1.0, 7.0, jello, "p-try-1"), s["start"], jello)
+video("v-try-2", retimed("try-v2.mp4", 3.4, 8.0, locked - jello, "p-try-2"), s["start"] + jello, locked - jello)
+video("v-sim-1", retimed("blender-sim.mp4", 0.0, 7.9, mcp - locked, "p-sim-1"), s["start"] + locked, mcp - locked)
+video("v-sim-mcp", retimed("blender-sim.mp4", 0.0, 4.7, b1 - mcp, "p-sim-mcp"), s["start"] + mcp, b1 - mcp)
 video("v-sim-2", retimed("blender-sim.mp4", 0.8, 4.5, s["dur"] - b1, "p-sim-2"), s["start"] + b1, s["dur"] - b1)
 
 # -- the camera rig: made, flown, keyed, then played by HyperFrames
@@ -101,11 +117,17 @@ s = SC["rigfilm"]
 save_end = cue("rigfilm", "film1", "Hyperframes")
 pay = cue("rigfilm", "film2") - 0.2
 video("v-rig-save", "assets/video/rig-save.mp4", s["start"], save_end)
-video("v-pair-rig", "assets/video/pair-rig.mp4", s["start"] + save_end, pay - save_end, (40, 260, 920, 560), fit="contain")
-video("v-pair-studio", "assets/video/pair-studio.mp4", s["start"] + save_end, pay - save_end, (980, 260, 900, 510), z=2, fit="contain")
+# both players cut to the same shape: the 16:9 picture at 880x495 with its own scrub bar under it
+for name, picture, bar in (("pair-rig", "1466:826:7:8", "1482:54:0:922"), ("pair-studio", "984:554:48:9,format=rgb24,drawbox=x=880:y=0:w=104:h=34:color=black:t=fill", "1074:48:3:564")):
+    out, src = VIDEO / f"p-{name}.mp4", VIDEO / f"{name}.mp4"
+    if not out.exists() or out.stat().st_mtime < max(src.stat().st_mtime, Path(__file__).stat().st_mtime):
+        ffmpeg("-i", src, "-filter_complex", f"[0]split[a][b];[a]crop={picture},scale=880:495[p];[b]crop={bar},scale=880:-2,pad=880:48:0:(oh-ih)/2:0x14181A[r];[p][r]vstack,pad=880:544:0:0:0x14181A",
+               "-c:v", "libx264", "-crf", "16", "-g", "30", "-pix_fmt", "yuv420p", out)
+video("v-pair-rig", "assets/video/p-pair-rig.mp4", s["start"] + save_end, pay - save_end, (50, 250, 880, 544))
+video("v-pair-studio", "assets/video/p-pair-studio.mp4", s["start"] + save_end, pay - save_end, (990, 250, 880, 544), z=2)
 video("v-film-move", retimed("film-move.mp4", 0.0, 9.5, s["dur"] - pay, "p-payoff"), s["start"] + pay, s["dur"] - pay)
 
-# -- HyperFrames preview, speed, close
+# -- HyperFrames preview, camera control, close
 s = SC["hf"]
 change = cue("hf", "look", "change")
 look_at = cue("hf", "look") - 0.3
@@ -113,11 +135,24 @@ image("i-film-1", "assets/img/myfilm-1.jpg", s["start"], look_at, (60, 85, 860, 
 image("i-film-2", "assets/img/myfilm-2.jpg", s["start"], look_at, (60, 546, 860, 449), z=6, drift=0.03, lane=9)
 video("v-look", retimed("film-move.mp4", 0.0, 9.5, look_at, "p-look"), s["start"], look_at, (950, 282, 920, 518), z=2)
 video("v-studio-1", retimed("studio.mp4", 0.0, 3.4, change - look_at, "p-studio-1"), s["start"] + look_at, change - look_at, (160, 45, 1600, 900))
-video("v-studio-2", retimed("studio.mp4", 3.4, 10.7, s["dur"] - change, "p-studio-2"), s["start"] + change, s["dur"] - change, (160, 45, 1600, 900))
+demo_at, demo_len, demo_switch = color_demo()
+video("v-studio-2", retimed("studio.mp4", 3.4, 10.7, demo_at - change, "p-studio-2"), s["start"] + change, demo_at - change, (160, 45, 1600, 900))
+video("v-colors", "assets/video/colors.mp4", s["start"] + demo_at, demo_len)  # python capture/record_colors.py
 
-s = SC["speed"]
-image("i-cycles", "assets/img/cycles-test.png", s["start"], s["dur"], (1240, 190, 600, 338), drift=0.06)
-image("i-hero", "assets/img/hero.jpg", s["start"], s["dur"], (1240, 560, 600, 338), z=3, drift=0.06)
+# camera control: one simulation from four rig cameras (capture/record_angles.py), then the way the move travels
+s = SC["control"]
+GRID = (54, 150, 1812, 764)
+way = cue("control", "ctl2") - 0.35
+back = cue("control", "ctl3") - 0.35
+again = cue("control", "ctl3", "go") - 0.1
+land = cue("control", "ctl2", "bring") - 0.1
+video("v-angles-1", retimed("angles.mp4", 0.3, 4.5, way, "p-angles-1"), s["start"], way, GRID)
+drifts.append(f'tl.fromTo("#v-angles-1", {{ opacity: 0 }}, {{ opacity: 1, duration: .45, immediateRender: false }}, {s["start"]:.3f});')
+video("v-way-rig", retimed("rig-fly.mp4", 3.0, 14.0, back - way, "p-way-rig"), s["start"] + way, back - way, (64, 330, 540, 304))
+video("v-way-hf", retimed("film-move.mp4", 0.9, 7.5, back - land, "p-way-hf"), s["start"] + land, back - land, (1316, 330, 540, 304), z=2)
+drifts.append(f'tl.fromTo("#v-way-hf", {{ opacity: 0 }}, {{ opacity: 1, duration: .5, immediateRender: false }}, {s["start"] + land:.3f});')
+video("v-angles-2", retimed("angles.mp4", 0.3, 4.5, again - back, "p-angles-2"), s["start"] + back, again - back, GRID)
+video("v-angles-3", retimed("angles.mp4", 0.3, 4.5, s["dur"] - again, "p-angles-3"), s["start"] + again, s["dur"] - again, GRID)
 
 s = SC["close"]
 second = cue("close", "end2") - 0.3
@@ -253,8 +288,9 @@ steps = [0.0] + [t0 + PUSH / 2 for t0, _ in shots[1:]]
 dots = "".join(f'    <div style="position:absolute;left:{894 + n * 40}px;top:1038px;width:12px;height:12px;border-radius:6px;background:#3e4a4e"></div>\n'
                f'    <div id="map-d{n}" style="position:absolute;left:{894 + n * 40}px;top:1038px;width:12px;height:12px;border-radius:6px;background:#D98A2B;opacity:0"></div>\n' for n in range(4))
 composition("map", '    <div id="map-title" class="t big" style="left:0;width:1920px;top:44px;text-align:center;font-size:88px">How it works</div>\n'
+            '    <div id="map-three" class="t panel" style="left:64px;top:430px;padding:28px 34px;opacity:0"><div class="tag">Lights and colors</div><div style="font-size:34px;line-height:1.45;margin-top:12px">A Three.js scene file,<br>inside a sandbox</div></div>\n'
             '    <div id="map-name" class="t big" style="left:0;width:1920px;top:30px;text-align:center;font-size:116px;color:#D98A2B;opacity:0">Lock &amp; Frame</div>\n' + dots,
-            [rise("#map-title", 0.1), fade_out("#map-title", cue("map", "name", "lock") - 0.45), rise("#map-name", cue("map", "name", "lock") - 0.15)] + [f'tl.set("#map-d{n}", {{ opacity: {1 if n == m else 0} }}, {t:.3f});' for m, t in enumerate(steps) for n in range(4)])
+            [rise("#map-three", cue("map", "three", "lights") - 0.2), rise("#map-title", 0.1), fade_out("#map-title", cue("map", "name", "lock") - 0.45), rise("#map-name", cue("map", "name", "lock") - 0.15)] + [f'tl.set("#map-d{n}", {{ opacity: {1 if n == m else 0} }}, {t:.3f});' for m, t in enumerate(steps) for n in range(4)])
 
 # -- CAD
 code = [("def rook_body():", 0), ("    body = lathe(", 0), ("        foot(r) + [ ... ])", 0), ("", 0),
@@ -275,12 +311,18 @@ composition("cad", f"""{kicker("cad", "1 · GLB objects", "made with text-to-cad
              rise("#cad-shards", cue("cad", "cad2", "47"))])
 
 # -- Blender
-composition("blender", f"""{kicker("bl", "2 · Blender physics", "how the objects move")}
+composition("blender", f"""{kicker("try", "First tries", "physics animated by hand in Three.js")}
+    <div id="try-1" class="t chip" style="right:64px;top:40px">Version 1</div>
+    <div id="try-2" class="t chip" style="right:64px;top:40px;opacity:0">Version 2</div>
+    <div id="try-say" class="t big" style="left:0;width:1920px;top:955px;text-align:center;font-size:84px;opacity:0">Looked like jello. <span style="color:#D98A2B">No weight.</span></div>
+{kicker("bl", "2 · Blender physics", "how the objects move")}
     <div id="bl-stats" class="t low">24 pieces · 47 shards · simulated at 1,200 frames a second</div>
     <div id="bl-lock" class="t chip" style="left:64px;top:170px;opacity:0">Blender locks in the physics. I move the camera.</div>
+    <div id="bl-mcp" class="t" style="left:64px;top:170px;display:flex;align-items:center;gap:18px;opacity:0"><div class="chip">Claude Code</div><div style="font-size:44px;color:#D98A2B">&rarr;</div><div class="chip">Blender MCP</div><div style="font-size:44px;color:#D98A2B">&rarr;</div><div class="chip">Blender</div></div>
     <div id="bl-p1" class="t low" style="bottom:148px;opacity:0">Pieces popped apart → start them 0.03 cm up and let them settle</div>
     <div id="bl-p2" class="t low" style="opacity:0">Fallen pieces rolled forever → more damping</div>""",
-            [rise("#bl-kick", 0.2), rise("#bl-lock", cue("blender", "sim0", "Blender")), fade_out("#bl-lock", cue("blender", "sim1") - 0.3), rise("#bl-stats", cue("blender", "sim1", "writes")), fade_out("#bl-stats", b1 - 0.35),
+            [rise("#try-kick", 0.2), f'tl.set("#try-1", {{ opacity: 0 }}, {jello:.3f});', f'tl.set("#try-2", {{ opacity: 1 }}, {jello:.3f});', rise("#try-say", jello + 0.3),
+             f'tl.set(["#try-kick", "#try-2", "#try-say"], {{ opacity: 0 }}, {locked:.3f});', f'tl.set("#bl-kick", {{ opacity: 0 }}, 0);', rise("#bl-kick", locked + 0.1), rise("#bl-mcp", cue("blender", "sim1b", "connected") - 0.2), fade_out("#bl-mcp", b1 - 0.3), rise("#bl-lock", cue("blender", "sim0", "Blender")), fade_out("#bl-lock", cue("blender", "sim1") - 0.3), rise("#bl-stats", cue("blender", "sim1", "writes")), fade_out("#bl-stats", b1 - 0.35),
              rise("#bl-p1", cue("blender", "sim2", "popped")), rise("#bl-p2", cue("blender", "sim2", "rolling"))])
 
 # -- rig: how it is made
@@ -297,10 +339,13 @@ term = "".join(f'<div id="tm-{n}" class="tl" style="height:52px;color:{"#D98A2B"
                for n, t in enumerate(TERM))
 type_at = make_b + 0.3
 out_at = cue("rigmake", "rig3", "rig")
-html = f"""{kicker("mk", "3 · The camera rig", "how it gets made")}
+html = f"""{kicker("mk", "3 · The camera rig", "camera control")}
     <div id="mk-a1" class="t big" style="left:64px;top:350px;font-size:110px;color:#9AA4A7">HyperFrames shows</div>
     <div id="mk-a2" class="t big" style="left:64px;top:456px;font-size:110px;color:#9AA4A7">me the video.</div>
     <div id="mk-a3" class="t big" style="left:64px;top:610px;font-size:110px;color:#D98A2B">I wanted the camera.</div>
+    <div id="mk-v1" class="t big" style="left:64px;top:330px;font-size:120px;opacity:0">I'm a visual person.</div>
+    <div id="mk-v2" class="t big" style="left:64px;top:500px;font-size:80px;color:#9AA4A7;opacity:0">Waiting on a Blender render<br>takes too long.</div>
+    <div id="mk-v3" class="t big" style="left:64px;top:730px;font-size:100px;color:#D98A2B;opacity:0">So I built it in Three.js.</div>
     <div id="mk-view" style="position:absolute;left:980px;top:260px;width:890px;height:527px">
       <div class="corner" style="left:0;top:0;border-width:6px 0 0 6px"></div><div class="corner" style="right:0;top:0;border-width:6px 6px 0 0"></div>
       <div class="corner" style="left:0;bottom:0;border-width:0 0 6px 6px"></div><div class="corner" style="right:0;bottom:0;border-width:0 6px 6px 0"></div></div>
@@ -309,10 +354,14 @@ html = f"""{kicker("mk", "3 · The camera rig", "how it gets made")}
     <div id="mk-s1" class="t chip" style="left:1304px;top:520px;opacity:0">Same GLB files</div>
     <div id="mk-s2" class="t chip" style="left:1304px;top:612px;opacity:0">Same lights</div>
     <div id="mk-s3" class="t chip" style="left:1304px;top:704px;opacity:0">Same lens</div>
+    <div id="mk-play" class="t low" style="opacity:0">My playground. Nothing changes in the video until I hit save.</div>
     <div id="mk-by" class="t chip" style="left:1304px;top:400px;opacity:0">Built with Claude Fable 5.1</div>"""
 tw = [rise("#mk-kick", 0.2), rise("#mk-a1", cue("rigmake", "rig1", "Hyperframe")), rise("#mk-a2", cue("rigmake", "rig1", "shows")),
       rise("#mk-a3", cue("rigmake", "rig1", "wanted"))]
-tw += [fade_out(f"#mk-{k}", make_b - 0.3, 0.3) for k in ("a1", "a2", "a3", "view")]
+why = SC["rigmake"]["vo"]["rig0"]
+tw += [fade_out(f"#mk-{k}", why - 0.3, 0.25) for k in ("a1", "a2", "a3")] + [fade_out("#mk-view", make_b - 0.3, 0.3)]
+tw += [rise("#mk-v1", cue("rigmake", "rig0", "visual") - 0.3), rise("#mk-v2", cue("rigmake", "rig0", "waiting")),
+       rise("#mk-v3", cue("rigmake", "rig0", "why"))] + [fade_out(f"#mk-v{n}", make_b - 0.3, 0.3) for n in (1, 2, 3)]
 tw += [rise("#mk-term", make_b), 'tl.set(".tl", { opacity: 0 }, 0);',
        f'tl.set("#tm-0", {{ opacity: 1 }}, {type_at:.3f});',
        f'tl.fromTo("#tm-0", {{ clipPath: "inset(0 100% 0 0)" }}, {{ clipPath: "inset(0 0% 0 0)", duration: {max(out_at - type_at - 0.2, 0.6):.3f}, ease: "none" }}, {type_at:.3f});']
@@ -322,7 +371,9 @@ tw += [hidden("#mk-note", out_at + 1.2), rise("#mk-s1", cue("rigmake", "rig2", "
        rise("#mk-s3", cue("rigmake", "rig2", "same", 2))]
 tw += [f'tl.to("#mk-term", {{ x: 1240, scale: {552 / 1190:.4f}, transformOrigin: "left top", duration: 1.2, ease: "sine.inOut" }}, {page_at - 0.8:.3f});',
        f'tl.to("#mk-note", {{ x: 1240, y: -312, scale: .72, transformOrigin: "left top", duration: 1.2, ease: "sine.inOut" }}, {page_at - 0.8:.3f});']
-tw += [rise("#mk-by", cue("rigmake", "rig3", "built")), fade_out("#mk-by", page_at - 0.9)]
+tw += [rise("#mk-play", cue("rigmake", "rig4", "playground")), rise("#mk-by", cue("rigmake", "rig3", "built")), fade_out("#mk-by", page_at - 0.9)]
+tw += [fade_out(f"#mk-{k}", SC["rigmake"]["dur"] - 0.35, 0.3) for k in ("term", "note", "s1", "s2", "s3", "play")]
+drifts.append(f'tl.to("#i-rigpage", {{ opacity: 0, duration: .3 }}, {SC["control"]["start"] - 0.35:.3f});')
 composition("rigmake", html, tw)
 
 # -- rig: flying it, then keys
@@ -347,8 +398,8 @@ composition("rigfilm", f"""    <div id="ln-save" class="t chip" style="left:48px
     <div id="ln-file" class="t panel" style="left:560px;top:250px;width:800px;height:500px;opacity:0">
       <div class="big" style="position:absolute;left:44px;top:34px;font-size:58px;color:#D98A2B">assets/camera.json</div>
       <div class="mono" style="position:absolute;left:44px;top:146px;font-size:44px">{doc}<div style="font-size:32px;color:#9AA4A7;margin-top:14px">position · aim · focus</div></div></div>
-    <div id="ln-h1" class="t big" style="left:40px;width:920px;top:150px;text-align:center;font-size:72px;opacity:0">Camera rig</div>
-    <div id="ln-h2" class="t big" style="left:980px;width:900px;top:150px;text-align:center;font-size:72px;opacity:0">HyperFrames preview</div>
+    <div id="ln-h1" class="t big" style="left:50px;width:880px;top:146px;text-align:center;font-size:72px;opacity:0">Camera rig</div>
+    <div id="ln-h2" class="t big" style="left:990px;width:880px;top:146px;text-align:center;font-size:72px;opacity:0">HyperFrames preview</div>
     <div id="ln-pill" class="t chip mono" style="left:0;right:0;margin:0 auto;width:max-content;top:850px;font-size:34px;opacity:0">both read assets/camera.json</div>
     <div id="ln-play" class="t low" style="opacity:0">HyperFrames playing the camera move saved in the rig</div>
     <div id="ln-new" class="t chip" style="right:64px;bottom:40px;opacity:0">Same objects. New angles.</div>""",
@@ -358,40 +409,71 @@ composition("rigfilm", f"""    <div id="ln-save" class="t chip" style="left:48px
              fade_out("#ln-h1", pay - 0.3, 0.25), fade_out("#ln-h2", pay - 0.3, 0.25), fade_out("#ln-pill", pay - 0.3, 0.25),
              rise("#ln-play", cue("rigfilm", "film2", "Hyperframes")), rise("#ln-new", cue("rigfilm", "film2", "Same"))])
 
-# -- HyperFrames, speed, end
+# -- HyperFrames, camera control, end
+# the colour demo's code strip: the two values as they are written in the sandbox's scene file
+demo_at, demo_len, demo_switch = color_demo()
+PALETTES = json.loads((ROOT / "capture" / "palettes.json").read_text(encoding="utf-8"))
+demo_html = """
+    <div id="cd-head" class="t kick" style="opacity:0">4 · Live colors <i>changing the sandbox's Three.js file</i></div>
+    <div id="cd-file" class="t mono" style="left:64px;top:980px;font-size:28px;color:#D98A2B;opacity:0">assets/scatter-scene.js</div>"""
+demo_tw = [hidden("#cd-head", demo_at, 0.3), hidden("#cd-file", demo_at, 0.3)]
+for n, p in enumerate(PALETTES):
+    rows = "".join(f'<div style="display:flex;align-items:center;gap:18px;height:46px"><span style="width:34px;height:34px;border-radius:6px;background:{p[k + "_css"]}"></span>'
+                   f'<span>{k}: [{", ".join(f"{v:.2f}" for v in p[k])}],</span><span style="color:#8C9CA0">// {what}</span></div>' for k, what in (("teal", "the tube"), ("amber", "the window")))
+    demo_html += f'\n    <div id="cd-{n}" class="t mono" style="left:560px;top:956px;font-size:30px;opacity:0">{rows}</div>'
+    on = demo_at + (demo_switch[n - 1] if n else 0.0)
+    off = demo_at + (demo_switch[n] if n < len(demo_switch) else demo_len + 1)
+    demo_tw += [f'tl.set("#cd-{n}", {{ opacity: 1 }}, {on:.3f});', f'tl.set("#cd-{n}", {{ opacity: 0 }}, {off:.3f});']
+
 composition("hf", """    <div id="lk-title" class="t big" style="left:950px;top:130px;width:920px;text-align:center;font-size:110px;color:#D98A2B">Same look</div>
     <div id="lk-a" class="t chip" style="left:84px;top:450px">My film</div>
     <div id="lk-b" class="t chip" style="left:950px;top:830px">This video</div>
     <div id="lk-what" class="t" style="left:950px;top:920px;width:920px;text-align:center;font-size:40px;color:#C3CBCD;opacity:0">color · light · halation</div>
     <div id="hf-cap" class="t" style="left:0;width:1920px;top:975px;text-align:center;opacity:0"><span class="big" style="font-size:58px">4 · HyperFrames preview</span>
-      <span id="hf-note" style="font-size:30px;color:#9AA4A7;margin-left:24px">tube light changed from teal to magenta, then reloaded</span></div>""",
+      <span style="display:inline-grid;text-align:left;margin-left:24px;font-size:30px;color:#9AA4A7"><span id="hf-note" style="grid-area:1/1">tube light changed from teal to magenta, then reloaded</span><span id="hf-note2" style="grid-area:1/1;opacity:0;color:#D98A2B">Claude Code edits the sandbox\'s Three.js file</span></span></div>
+""" + demo_html,
             [rise("#lk-title", cue("hf", "look0", "same")), rise("#lk-what", cue("hf", "look0", "color"))] +
             [f'tl.set("#lk-{k}", {{ opacity: 0 }}, {look_at:.3f});' for k in ("title", "a", "b", "what")] +
-            [rise("#hf-cap", look_at + 0.2), rise("#hf-note", change)])
+            [rise("#hf-cap", look_at + 0.2), rise("#hf-note", change),
+             f'tl.set("#hf-note", {{ opacity: 0 }}, {cue("hf", "code1"):.3f});', hidden("#hf-note2", cue("hf", "code1")),
+             f'tl.set("#hf-cap", {{ opacity: 0 }}, {demo_at:.3f});'] + demo_tw)
 
-bars = [("cy", "Blender Cycles", "about 40 min", 1000, "#9AA4A7", cue("speed", "speed1", "cycle's")),
-        ("ee", "Blender EEVEE", "about 3 min", 75, "#7FB8C0", cue("speed", "speed2", "Eevee")),
-        ("hf", "HyperFrames", "33 s", 14, "#D98A2B", cue("speed", "speed2", "Hyperframes"))]
-html = '    <div id="sp-title" class="t big" style="left:80px;top:70px;font-size:96px">Time to get the 9.5 second shot out</div>\n'
-tw = [rise("#sp-title", 0.3)]
-for i, (bid, name, val, width, colour, at) in enumerate(bars):
-    y = 260 + i * 190
-    html += (f'    <div id="sp-{bid}" class="t" style="left:80px;top:{y}px"><div class="tag" style="color:#ECEFEF">{name}</div>'
-             f'<div style="display:flex;align-items:center;gap:26px;margin-top:16px"><div id="sp-{bid}-bar" style="width:{width * .78:.0f}px;height:64px;background:{colour};transform-origin:left center"></div>'
-             f'<div class="big" style="font-size:76px;color:{colour}">{val}</div></div></div>\n')
-    tw += [rise(f"#sp-{bid}", at), f'tl.fromTo("#sp-{bid}-bar", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 1.1, ease: "power3.out" }}, {at:.3f});']
-html += """    <div class="t" style="left:1240px;top:150px;font-size:28px;color:#9AA4A7">my Blender test scene (Cycles)</div>
-    <div class="t" style="left:1240px;top:908px;font-size:28px;color:#9AA4A7">the finished shot (HyperFrames)</div>
-    <div id="sp-foot" class="t" style="left:80px;top:880px;font-size:28px;line-height:1.6;color:#C3CBCD">285 frames at 1080p on an RTX 4080 SUPER. Blender: 3 frames timed, then multiplied out<br>(Cycles 512 samples with denoise). HyperFrames: the whole export, measured.<br>The two looks are not matched. Ballpark only.</div>"""
-tw.append(rise("#sp-foot", cue("speed", "speed1", "machine")))
-composition("speed", html, tw)
+TILES = [("wide", "Wide", 0, 0), ("behind", "Behind", 912, 0), ("above", "Overhead", 0, 388), ("close", "Close", 912, 388)]
+html = kicker("ct", "3 · The camera rig", "camera control") + "\n"
+for k, name, x, y in TILES:
+    html += (f'    <div id="ct-{k}" class="t ct-name" style="left:{GRID[0] + x + 18}px;top:{GRID[1] + y + 16}px;background:rgba(20,24,26,.88);padding:8px 18px;font-size:28px;font-weight:700">{name}</div>\n'
+             f'    <div id="ct-{k}-on" style="position:absolute;left:{GRID[0] + x}px;top:{GRID[1] + y}px;width:900px;height:376px;border:6px solid #D98A2B;opacity:0"></div>\n')
+arrow = lambda i, x: (f'    <svg id="{i}" style="position:absolute;left:{x}px;top:458px;opacity:0" width="86" height="48" viewBox="0 0 86 48">'
+                      '<path d="M8 24 H68 M52 8 L70 24 L52 40" fill="none" stroke="#D98A2B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>\n')
+card = lambda i, x, title, note: (f'    <div id="{i}" class="t" style="left:{x}px;top:250px;width:540px;opacity:0"><div class="big" style="font-size:66px">{title}</div>'
+                                  f'<div style="font-size:34px;color:#C3CBCD;margin-top:340px">{note}</div></div>\n')
+html += ('    <div id="ct-one" class="t big" style="left:0;width:1920px;top:946px;text-align:center;font-size:92px;opacity:0">One simulation. <span style="color:#D98A2B">Any camera.</span></div>\n'
+         '    <div id="ct-same" class="t big" style="left:0;width:1920px;top:946px;text-align:center;font-size:92px;opacity:0">The camera moves. <span style="color:#7FB8C0">The physics is picture locked.</span></div>\n'
+         + card("ct-rig", 64, "The rig", "My sandbox, from Claude Fable 5.1") + arrow("ct-a1", 604)
+         + card("ct-file", 690, "camera.json", "The move I saved")
+         + f'    <div id="ct-doc" class="mono panel" style="position:absolute;left:690px;top:330px;width:540px;height:304px;padding:56px 44px;font-size:30px;white-space:nowrap;opacity:0">{doc}</div>\n'
+         + arrow("ct-a2", 1230) + card("ct-hf", 1316, "HyperFrames", "Renders that camera")
+         + '    <div id="ct-dirty" class="t chip" style="left:0;right:0;margin:auto;width:max-content;top:850px;font-size:44px;opacity:0">A dirty way to export. But it works.</div>')
+steps = [("wide", back + 0.3), ("behind", cue("control", "ctl3", "tells")), ("above", again), ("close", cue("control", "ctl3", "again"))]
+stop = cue("control", "ctl3", "physics") - 0.2
+bring = cue("control", "ctl2", "bring")
+tw = [rise("#ct-one", cue("control", "ctl1", "camera")),
+      f'tl.set([".ct-name", "#ct-one"], {{ opacity: 0 }}, {way:.3f});', f'tl.set(".ct-name", {{ opacity: 1 }}, {back:.3f});',
+      rise("#ct-rig", way + 0.05), hidden("#ct-a1", bring - 0.7), rise("#ct-file", bring - 0.5), rise("#ct-doc", bring - 0.5),
+      hidden("#ct-a2", bring + 0.1), rise("#ct-hf", land), rise("#ct-dirty", cue("control", "ctl2", "dirty")),
+      f'tl.set(["#ct-rig", "#ct-a1", "#ct-file", "#ct-doc", "#ct-a2", "#ct-hf", "#ct-dirty"], {{ opacity: 0 }}, {back:.3f});']
+for n, (k, t) in enumerate(steps):
+    until = steps[n + 1][1] if n + 1 < len(steps) else stop
+    tw += [f'tl.set("#ct-{k}-on", {{ opacity: 1 }}, {t:.3f});', f'tl.set("#ct-{k}-on", {{ opacity: 0 }}, {until:.3f});']
+tw.append(rise("#ct-same", stop))
+composition("control", html, tw)
 
 composition("close", """    <div id="cl-q" class="t low">Can you move a camera around GLB objects in HyperFrames?</div>
     <div id="cl-a" class="t chip" style="right:64px;bottom:40px;opacity:0">Yes, with a rig to grab it.</div>
     <div id="end" data-hold style="position:absolute;inset:0;opacity:0">
       <div class="t big" style="left:0;width:1920px;top:210px;text-align:center;font-size:190px">CHASING <span style="color:#7FB8C0">FRAMES.</span></div>
       <div class="t tag" style="left:0;width:1920px;top:480px;text-align:center">Write-up and whole project</div>
-      <div class="t mono" style="left:0;width:1920px;top:540px;text-align:center;font-size:36px">git.york.cuny.edu/yorktv/blender-agentic-modeling-animation</div>
+      <div class="t mono" style="left:0;width:1920px;top:540px;text-align:center;font-size:36px">github.com/Xpertfall/lock-and-frame</div>
       <div class="t tag" style="left:0;width:1920px;top:670px;text-align:center">CAD models</div>
       <div class="t mono" style="left:0;width:1920px;top:730px;text-align:center;font-size:36px">github.com/earthtojake/text-to-cad</div>
       <div class="t" style="left:0;width:1920px;top:900px;text-align:center;font-size:42px;color:#D98A2B">What should I smash next?</div>
@@ -422,7 +504,7 @@ audio += (f'      <audio id="music" class="clip" src="assets/music/bed.flac" dat
 
 # a short dip through the ground colour at every scene change, and at the rig's two handovers
 rf = SC["rigfilm"]["start"]
-cuts = [s["start"] for s in scenes[1:]] + [rf + save_end, rf + pay]
+cuts = [s["start"] for s in scenes[1:] if s["id"] != "control"] + [rf + save_end, rf + pay]
 dips = "".join(
     f'      tl.fromTo("#dip", {{ opacity: 0 }}, {{ opacity: 1, duration: .3, ease: "power1.in", immediateRender: false }}, {t - .3:.3f});\n'
     f'      tl.to("#dip", {{ opacity: 0, duration: .35, ease: "power1.out" }}, {t:.3f});\n'

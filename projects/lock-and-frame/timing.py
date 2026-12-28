@@ -8,15 +8,15 @@ LEAD, GAP, TAIL = 0.7, 0.85, 1.0
 
 #        scene       lines                              extra
 SCENES = [("open", ["open"], {"lead": 1.0, "at_least": 9.5}),
-          ("map", ["map", "name"], {"tail": 1.6}),
-          ("cad", ["cad1", "cad2"], {"tail": 4.0}),
-          ("blender", ["sim0", "sim1", "sim2"], {}),
-          ("rigmake", ["rig1", "rig3", "rig2"], {"tail": 1.4}),
+          ("map", ["map", "name", "three"], {"tail": 1.4}),
+          ("cad", ["cad1", "cad2"], {"tail": 1.5}),
+          ("blender", ["sim0", "sim1", "sim1b", "sim2"], {}),
+          ("rigmake", ["rig1", "rig0", "rig3", "rig2", "rig4"], {"tail": 0.7}),
+          ("control", ["ctl1", "ctl2", "ctl3"], {"lead": 0.3, "tail": 1.8}),
           ("rig", ["fly1", "fly2", "fly3", "fly4"], {"lead": 0.9, "gap": 1.1, "tail": 1.8}),
           ("rigkeys", ["key1", "key2"], {"lead": 0.9, "tail": 3.6}),
           ("rigfilm", ["film1", "film2"], {"gap": 3.8, "tail": 3.2}),
-          ("hf", ["look0", "look"], {}),
-          ("speed", ["speed1", "speed2"], {"tail": 1.6}),
+          ("hf", ["look0", "look", "code1", "code2"], {"tail": 2.2}),
           ("close", ["end1", "end2"], {"tail": 6.0})]
 
 
@@ -56,3 +56,11 @@ def map_shots():
     at = lambda text: scene["vo"]["map"] + word("map", text)
     starts = [0.0] + [round(x - 0.6, 3) for x in (at("Blender"), at("frame") - 0.3, at("Hyperframes"))]
     return [[start, round(starts[i + 1] + PUSH, 3) if i < 3 else scene["dur"]] for i, start in enumerate(starts)]
+
+
+def color_demo():
+    """(start, length, switch times) of the colour-change shot, scene time of "hf"; switch times are from its start."""
+    scene = layout()[0]["hf"]
+    start = scene["vo"]["code2"] - 0.3
+    switches = [round(0.3 + word("code2", w), 3) for w in ("color", "tube", "window", "many", "want")]
+    return round(start, 3), round(scene["dur"] - start, 3), switches

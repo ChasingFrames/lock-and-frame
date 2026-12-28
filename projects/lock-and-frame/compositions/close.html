@@ -15,13 +15,13 @@
     .chip { background: rgba(20,24,26,.94); border: 2px solid #D98A2B; border-radius: 8px; padding: 12px 26px; font-size: 36px; font-weight: 700; }
     .corner { position: absolute; width: 54px; height: 54px; border-color: #D98A2B; border-style: solid; }
 </style>
-  <div id="root" data-composition-id="close" data-start="0" data-duration="24.1667" data-width="1920" data-height="1080">
+  <div id="root" data-composition-id="close" data-start="0" data-duration="25.4333" data-width="1920" data-height="1080">
     <div id="cl-q" class="t low">Can you move a camera around GLB objects in HyperFrames?</div>
     <div id="cl-a" class="t chip" style="right:64px;bottom:40px;opacity:0">Yes, with a rig to grab it.</div>
     <div id="end" data-hold style="position:absolute;inset:0;opacity:0">
       <div class="t big" style="left:0;width:1920px;top:210px;text-align:center;font-size:190px">CHASING <span style="color:#7FB8C0">FRAMES.</span></div>
       <div class="t tag" style="left:0;width:1920px;top:480px;text-align:center">Write-up and whole project</div>
-      <div class="t mono" style="left:0;width:1920px;top:540px;text-align:center;font-size:36px">git.york.cuny.edu/yorktv/blender-agentic-modeling-animation</div>
+      <div class="t mono" style="left:0;width:1920px;top:540px;text-align:center;font-size:36px">github.com/Xpertfall/lock-and-frame</div>
       <div class="t tag" style="left:0;width:1920px;top:670px;text-align:center">CAD models</div>
       <div class="t mono" style="left:0;width:1920px;top:730px;text-align:center;font-size:36px">github.com/earthtojake/text-to-cad</div>
       <div class="t" style="left:0;width:1920px;top:900px;text-align:center;font-size:42px;color:#D98A2B">What should I smash next?</div>
@@ -30,11 +30,11 @@
   <script>
     (function () {
       var tl = gsap.timeline({ paused: true });
-      tl.fromTo("#cl-q", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.080);
-      tl.fromTo("#cl-a", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.220);
-      tl.to("#cl-q", { opacity: 0, duration: 0.25, ease: "power2.in" }, 10.645);
-      tl.to("#cl-a", { opacity: 0, duration: 0.25, ease: "power2.in" }, 10.645);
-      tl.to("#end", { opacity: 1, duration: .6 }, 11.045);
+      tl.fromTo("#cl-q", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.240);
+      tl.fromTo("#cl-a", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.690);
+      tl.to("#cl-q", { opacity: 0, duration: 0.25, ease: "power2.in" }, 11.897);
+      tl.to("#cl-a", { opacity: 0, duration: 0.25, ease: "power2.in" }, 11.897);
+      tl.to("#end", { opacity: 1, duration: .6 }, 12.297);
       window.__timelines = window.__timelines || {};
       window.__timelines["close"] = tl;
     })();

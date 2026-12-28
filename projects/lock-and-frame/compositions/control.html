@@ -1,0 +1,65 @@
+<template>
+  <style>
+    @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue-Regular.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #ECEFEF; font-family: "Lato", sans-serif; }
+    .t { position: absolute; white-space: nowrap; }
+    .big { font-family: "Bebas Neue"; line-height: 0.95; letter-spacing: 0.01em; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .kick { left: 64px; top: 40px; display: flex; gap: 18px; align-items: center; background: rgba(20,24,26,.88); padding: 14px 24px;
+            border-left: 5px solid #D98A2B; font-family: "Bebas Neue"; font-size: 40px; letter-spacing: .06em; }
+    .kick i { font-style: normal; font-family: "Lato", sans-serif; font-size: 28px; color: #9AA4A7; letter-spacing: 0; }
+    .low { left: 64px; bottom: 40px; background: rgba(20,24,26,.9); padding: 16px 28px; font-size: 36px; border-left: 5px solid #7FB8C0; }
+    .tag { font-size: 30px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7FB8C0; }
+    .box { position: absolute; border: 6px solid #ECEFEF; border-radius: 14px; box-shadow: 0 0 40px rgba(127,184,192,.7); }
+    .panel { background: rgba(16,20,22,.93); border: 1px solid rgba(127,184,192,.35); border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+    .chip { background: rgba(20,24,26,.94); border: 2px solid #D98A2B; border-radius: 8px; padding: 12px 26px; font-size: 36px; font-weight: 700; }
+    .corner { position: absolute; width: 54px; height: 54px; border-color: #D98A2B; border-style: solid; }
+</style>
+  <div id="root" data-composition-id="control" data-start="0" data-duration="25.9333" data-width="1920" data-height="1080">
+    <div id="ct-kick" class="t kick">3 · The camera rig <i>camera control</i></div>
+    <div id="ct-wide" class="t ct-name" style="left:72px;top:166px;background:rgba(20,24,26,.88);padding:8px 18px;font-size:28px;font-weight:700">Wide</div>
+    <div id="ct-wide-on" style="position:absolute;left:54px;top:150px;width:900px;height:376px;border:6px solid #D98A2B;opacity:0"></div>
+    <div id="ct-behind" class="t ct-name" style="left:984px;top:166px;background:rgba(20,24,26,.88);padding:8px 18px;font-size:28px;font-weight:700">Behind</div>
+    <div id="ct-behind-on" style="position:absolute;left:966px;top:150px;width:900px;height:376px;border:6px solid #D98A2B;opacity:0"></div>
+    <div id="ct-above" class="t ct-name" style="left:72px;top:554px;background:rgba(20,24,26,.88);padding:8px 18px;font-size:28px;font-weight:700">Overhead</div>
+    <div id="ct-above-on" style="position:absolute;left:54px;top:538px;width:900px;height:376px;border:6px solid #D98A2B;opacity:0"></div>
+    <div id="ct-close" class="t ct-name" style="left:984px;top:554px;background:rgba(20,24,26,.88);padding:8px 18px;font-size:28px;font-weight:700">Close</div>
+    <div id="ct-close-on" style="position:absolute;left:966px;top:538px;width:900px;height:376px;border:6px solid #D98A2B;opacity:0"></div>
+    <div id="ct-one" class="t big" style="left:0;width:1920px;top:946px;text-align:center;font-size:92px;opacity:0">One simulation. <span style="color:#D98A2B">Any camera.</span></div>
+    <div id="ct-same" class="t big" style="left:0;width:1920px;top:946px;text-align:center;font-size:92px;opacity:0">The camera moves. <span style="color:#7FB8C0">The physics is picture locked.</span></div>
+    <div id="ct-rig" class="t" style="left:64px;top:250px;width:540px;opacity:0"><div class="big" style="font-size:66px">The rig</div><div style="font-size:34px;color:#C3CBCD;margin-top:340px">My sandbox, from Claude Fable 5.1</div></div>
+    <svg id="ct-a1" style="position:absolute;left:604px;top:458px;opacity:0" width="86" height="48" viewBox="0 0 86 48"><path d="M8 24 H68 M52 8 L70 24 L52 40" fill="none" stroke="#D98A2B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div id="ct-file" class="t" style="left:690px;top:250px;width:540px;opacity:0"><div class="big" style="font-size:66px">camera.json</div><div style="font-size:34px;color:#C3CBCD;margin-top:340px">The move I saved</div></div>
+    <div id="ct-doc" class="mono panel" style="position:absolute;left:690px;top:330px;width:540px;height:304px;padding:56px 44px;font-size:30px;white-space:nowrap;opacity:0"><div style="display:flex;gap:60px;margin-bottom:22px"><span style="color:#7FB8C0">key 1</span><span>0.07 s</span><span>36 mm</span></div><div style="display:flex;gap:60px;margin-bottom:22px"><span style="color:#7FB8C0">key 2</span><span>3.00 s</span><span>36 mm</span></div><div style="display:flex;gap:60px;margin-bottom:22px"><span style="color:#7FB8C0">key 3</span><span>5.79 s</span><span>36 mm</span></div></div>
+    <svg id="ct-a2" style="position:absolute;left:1230px;top:458px;opacity:0" width="86" height="48" viewBox="0 0 86 48"><path d="M8 24 H68 M52 8 L70 24 L52 40" fill="none" stroke="#D98A2B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div id="ct-hf" class="t" style="left:1316px;top:250px;width:540px;opacity:0"><div class="big" style="font-size:66px">HyperFrames</div><div style="font-size:34px;color:#C3CBCD;margin-top:340px">Renders that camera</div></div>
+    <div id="ct-dirty" class="t chip" style="left:0;right:0;margin:auto;width:max-content;top:850px;font-size:44px;opacity:0">A dirty way to export. But it works.</div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ct-one", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.660);
+      tl.set([".ct-name", "#ct-one"], { opacity: 0 }, 3.467);
+      tl.set(".ct-name", { opacity: 1 }, 11.726);
+      tl.fromTo("#ct-rig", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.517);
+      tl.fromTo("#ct-a1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.162);
+      tl.fromTo("#ct-file", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.362);
+      tl.fromTo("#ct-doc", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.362);
+      tl.fromTo("#ct-a2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.962);
+      tl.fromTo("#ct-hf", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.762);
+      tl.fromTo("#ct-dirty", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 8.882);
+      tl.set(["#ct-rig", "#ct-a1", "#ct-file", "#ct-doc", "#ct-a2", "#ct-hf", "#ct-dirty"], { opacity: 0 }, 11.726);
+      tl.set("#ct-wide-on", { opacity: 1 }, 12.026);
+      tl.set("#ct-wide-on", { opacity: 0 }, 13.536);
+      tl.set("#ct-behind-on", { opacity: 1 }, 13.536);
+      tl.set("#ct-behind-on", { opacity: 0 }, 17.606);
+      tl.set("#ct-above-on", { opacity: 1 }, 17.606);
+      tl.set("#ct-above-on", { opacity: 0 }, 18.606);
+      tl.set("#ct-close-on", { opacity: 1 }, 18.606);
+      tl.set("#ct-close-on", { opacity: 0 }, 19.556);
+      tl.fromTo("#ct-same", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 19.556);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["control"] = tl;
+    })();
+  </script>
+</template>

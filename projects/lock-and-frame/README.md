@@ -1,7 +1,7 @@
 # Lock & Frame
 
 **Lock the physics in Blender. Frame the camera by hand. Let HyperFrames render.**
-No video model draws any frame. This is the project behind a Chasing Frames video, 1920x1080, about 3 min 52 s.
+No video model draws any frame. This is the project behind a Chasing Frames video, 1920x1080, about 4 min 43 s.
 
 ![Lock and Frame: CAD models go to Blender and HyperFrames, Blender locks in the physics, a person frames the camera in the rig sandbox, lights and colors come from a Three.js scene file, and HyperFrames renders.](../../docs/map.png)
 
@@ -28,6 +28,7 @@ not included: silent files of the same length and two plain cards stand in for t
 | Builds `index.html` and `compositions/` from the script and word times | `build.py`, `timing.py` |
 | Speaks and paces the lines (VoiceStudio) | `capture/vo.py`, `capture/quiet.py` |
 | Records the camera rig footage | `capture/record_rig.py` |
+| Records the four-camera grid and the color changes | `capture/record_angles.py`, `capture/record_colors.py` |
 | The four "how it works" machines, drawn as isometric figures | `map/` |
 | Wireframes of the GLB files and the glass ball breaking | `wire/` |
 

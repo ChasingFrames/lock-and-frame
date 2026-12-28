@@ -21,7 +21,7 @@ SIX = [["pawn", -122, 12, 0], ["rook", -76, -8, 0], ["knight", -28, 10, -0.6], [
 SHOTS = {
     "cad": {"W": 1216, "H": 684, "seconds": 19.1, "out": "wire-cad.webm", "pieces": SIX, "ball": False, "x": 0, "look": [0, 48], "near": 450, "far": 410, "height": 155, "swing": [-0.36, 0.36], "every": 1.3, "start": 0, "settle": 0, "spread": 0},
     "intro": {"W": 880, "H": 495, "seconds": 4.5, "out": "wire.webm", "pieces": THREE_UP, "ball": True, "swing": [-0.3, 0.25], "every": 0, "x": 68, "look": [8, 46], "near": 415, "far": 415, "height": 148, "start": 0.5, "settle": 0, "spread": 0.9},
-    "ball": {"W": 1200, "H": 900, "seconds": 9.1, "out": "wire-ball.webm", "pieces": [], "ball": True, "swing": [-0.3, 0.25], "every": 0, "x": 0, "look": [0, 42], "near": 370, "far": 610, "spread": 2.6, "height": 140, "start": 1.2, "settle": 2.0},
+    "ball": {"W": 1200, "H": 900, "seconds": 6.55, "out": "wire-ball.webm", "pieces": [], "ball": True, "swing": [-0.3, 0.25], "every": 0, "x": 0, "look": [0, 42], "near": 370, "far": 610, "spread": 2.6, "height": 140, "start": 0.8, "settle": 0.9},
 }
 
 SCENE = r"""async ([chess, glass, O]) => {
