@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Camera rig</title>
+    <base href="/" />
+    <style>
+      @font-face {
+        font-family: "Bebas Neue";
+        src: url("assets/fonts/BebasNeue-Regular.ttf") format("truetype");
+      }
+      :root {
+        --ink: #14181a;
+        --panel: #1b2124;
+        --line: #2c3539;
+        --paper: #eceff0;
+        --quiet: #93a0a4;
+        --glow: #7fb8c0;
+        --teal: #2e6b72;
+        --amber: #d98a2b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--ink);
+        color: var(--paper);
+        font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+      }
+      #app {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 330px;
+        grid-template-rows: minmax(0, 1fr) auto;
+        height: 100%;
+      }
+      #stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        min-width: 0;
+        min-height: 0;
+      }
+      #frame {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        max-height: 100%;
+        max-width: calc((100vh - 150px) * 16 / 9);
+        background: #000;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+      }
+      #frame.dragging {
+        cursor: grabbing;
+      }
+      #view {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #guides {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #guides i {
+        position: absolute;
+        background: rgba(127, 184, 192, 0.35);
+      }
+      #guides .safe {
+        position: absolute;
+        left: 10%;
+        top: 10%;
+        right: 10%;
+        bottom: 10%;
+        border: 1px dashed rgba(217, 138, 43, 0.5);
+      }
+      #badge {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        padding: 4px 10px;
+        border-radius: 3px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(20, 24, 26, 0.8);
+        color: var(--glow);
+        pointer-events: none;
+      }
+      #badge.free {
+        color: var(--amber);
+      }
+      #loading {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+        color: var(--quiet);
+        pointer-events: none;
+      }
+      #panel {
+        grid-row: 1 / 3;
+        grid-column: 2;
+        background: var(--panel);
+        border-left: 1px solid var(--line);
+        padding: 16px;
+        overflow-y: auto;
+      }
+      h1 {
+        margin: 0 0 2px;
+        font: 400 30px/1 "Bebas Neue", sans-serif;
+        letter-spacing: 0.02em;
+      }
+      h2 {
+        margin: 20px 0 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--quiet);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      p.note {
+        margin: 4px 0 0;
+        color: var(--quiet);
+        font-size: 12.5px;
+      }
+      label.row {
+        display: grid;
+        grid-template-columns: 78px minmax(0, 1fr) 62px;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+      }
+      label.row output {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: var(--glow);
+      }
+      label.check {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin: 8px 0;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--glow);
+      }
+      input[type="checkbox"] {
+        accent-color: var(--glow);
+        width: 16px;
+        height: 16px;
+      }
+      button {
+        font: inherit;
+        color: var(--paper);
+        background: #263034;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 7px 10px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--glow);
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--glow);
+        outline-offset: 2px;
+      }
+      button.primary {
+        background: var(--teal);
+        border-color: var(--teal);
+      }
+      button.primary.dirty {
+        background: var(--amber);
+        border-color: var(--amber);
+        color: #14181a;
+        font-weight: 600;
+      }
+      button.small {
+        padding: 3px 8px;
+        font-size: 12.5px;
+      }
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0;
+      }
+      #keys {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      #keys li {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr) auto auto;
+        gap: 6px;
+        align-items: center;
+        padding: 5px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      #keys li.current .when {
+        color: var(--amber);
+      }
+      #keys .when {
+        font-variant-numeric: tabular-nums;
+        color: var(--glow);
+      }
+      #keys .what {
+        color: var(--quiet);
+        font-size: 12.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #empty,
+      #status {
+        color: var(--quiet);
+        font-size: 12.5px;
+      }
+      #status {
+        margin-top: 8px;
+        min-height: 18px;
+      }
+      kbd {
+        font: 11.5px ui-monospace, Consolas, monospace;
+        background: #263034;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 0 4px;
+      }
+      #transport {
+        grid-column: 1;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 16px 14px;
+        border-top: 1px solid var(--line);
+      }
+      #scrubWrap {
+        position: relative;
+        height: 30px;
+      }
+      #scrub {
+        position: absolute;
+        left: 0;
+        top: 4px;
+        width: 100%;
+        margin: 0;
+      }
+      #marks {
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        bottom: 0;
+        height: 8px;
+        pointer-events: none;
+      }
+      #marks i {
+        position: absolute;
+        bottom: 0;
+        width: 8px;
+        height: 8px;
+        margin-left: -4px;
+        background: var(--amber);
+        transform: rotate(45deg);
+      }
+      #clock {
+        font-variant-numeric: tabular-nums;
+        color: var(--glow);
+        min-width: 110px;
+        text-align: right;
+      }
+      .dof-only.off {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage">
+        <div id="frame">
+          <canvas id="view" width="1920" height="1080"></canvas>
+          <div id="guides">
+            <i style="left: 33.333%; top: 0; width: 1px; height: 100%"></i>
+            <i style="left: 66.667%; top: 0; width: 1px; height: 100%"></i>
+            <i style="top: 33.333%; left: 0; height: 1px; width: 100%"></i>
+            <i style="top: 66.667%; left: 0; height: 1px; width: 100%"></i>
+            <div class="safe"></div>
+          </div>
+          <div id="badge">On the saved move</div>
+          <div id="loading">Loading the scene…</div>
+        </div>
+      </div>
+
+      <div id="transport">
+        <button id="play" title="Play or pause (Space)">Play</button>
+        <div id="scrubWrap">
+          <input id="scrub" type="range" min="0" max="10" step="0.0333" value="0" aria-label="Time" />
+          <div id="marks"></div>
+        </div>
+        <div id="clock">0.00 s · frame 0</div>
+      </div>
+
+      <aside id="panel">
+        <h1>Camera rig</h1>
+        <p class="note" id="project">Frame the shot, set keys, save.</p>
+
+        <h2>Move the camera</h2>
+        <p class="note">
+          <b>Drag</b> to orbit. <b>Right-drag</b> or <kbd>Shift</kbd>+drag to slide the camera. <b>Wheel</b> to push in
+          or pull back.
+        </p>
+        <div class="buttons">
+          <button id="back" title="Drop your framing and follow the keys again">Back to the move</button>
+        </div>
+
+        <h2>Lens</h2>
+        <label class="row">Lens <input id="lens" type="range" min="14" max="200" step="1" /><output id="lensOut"></output></label>
+        <label class="row dof-only">Blur <input id="blur" type="range" min="0" max="14000" step="100" /><output id="blurOut"></output></label>
+        <label class="check dof-only"><input id="auto" type="checkbox" /> Auto focus on the subject</label>
+        <label class="row dof-only">Focus <input id="focus" type="range" min="5" max="400" step="1" /><output id="focusOut"></output></label>
+        <p class="note" id="nodof">This scene has no depth of field: lens and framing only.</p>
+
+        <h2>Keys</h2>
+        <div class="buttons">
+          <button id="add" class="primary" title="Set a key at this time from what you see (K)">Set key here</button>
+          <button id="seed" title="Start with five keys taken from the scene's own move">Start from the scene's move</button>
+        </div>
+        <ul id="keys"></ul>
+        <div id="empty">No keys: the film uses the scene's own move.</div>
+        <label class="check"><input id="easeStart" type="checkbox" /> Ease out of the first key</label>
+        <label class="check"><input id="easeEnd" type="checkbox" /> Ease into the last key</label>
+
+        <h2>Save</h2>
+        <div class="buttons">
+          <button id="save" class="primary">Save to the project</button>
+          <button id="clear" title="Remove every key and save: back to the scene's own move">Use the scene's move</button>
+        </div>
+        <label class="check"><input id="guide" type="checkbox" checked /> Thirds and title-safe guides</label>
+        <div id="status"></div>
+        <p class="note">
+          Saving writes <code>assets/camera.json</code>. The Studio preview picks it up on reload and exports use the same
+          move. <kbd>Space</kbd> plays, <kbd>K</kbd> sets a key, <kbd>←</kbd> <kbd>→</kbd> step one frame.
+        </p>
+      </aside>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        const $ = (id) => document.getElementById(id);
+        // The scene's scripts are read from the project's index.html, in its order, so the rig
+        // runs exactly the code the film runs. ?scene=MenuScene names the scene's global when
+        // more than one script exposes a mount().
+        const ASKED = new URLSearchParams(location.search).get("scene");
+        const FALLBACK = ["assets/lib/three-r170.cf.min.js", "assets/camera-track.js", "assets/physics-playback.js", "assets/scene.js"];
+        async function sceneScripts() {
+          try {
+            const html = await (await fetch("/index.html")).text();
+            const found = [...html.matchAll(/<script[^>]+src="(assets\/[^"]+\.js)"/g)].map((m) => m[1]);
+            return found.length ? found : FALLBACK;
+          } catch (err) {
+            return FALLBACK;
+          }
+        }
+        function findScene() {
+          if (ASKED) return window[ASKED];
+          const names = Object.keys(window).filter((k) => {
+            try {
+              return window[k] && typeof window[k].mount === "function" && window[k].CFG;
+            } catch (err) {
+              return false;
+            }
+          });
+          return names.length ? window[names[0]] : null;
+        }
+
+        function loadScript(src) {
+          return new Promise((resolve) => {
+            const s = document.createElement("script");
+            s.src = src;
+            s.onload = () => resolve(true);
+            s.onerror = () => resolve(false);
+            document.head.append(s);
+          });
+        }
+        function fail(text) {
+          $("loading").textContent = text;
+        }
+
+        (async function boot() {
+          for (const src of await sceneScripts()) await loadScript(src);
+          const S = findScene();
+          if (!S || !S.mount) return fail("No scene with a mount() was found. Open /rig?scene=<the scene's global name>.");
+          start(S);
+        })();
+
+        function start(S) {
+          const FPS = 30;
+          const view = S.mount($("view"), { rig: true });
+          const rig = view.rig;
+          if (!rig || !rig.setFree || !rig.pathCamera) {
+            return fail("This scene has no rig hooks. Give mount() a `rig` from CameraTrack.create() (see cad-motion physics-and-camera.md).");
+          }
+          const CFG = view.config || S.CFG;
+          const DUR = CFG.duration;
+          const DOF = CFG.dof !== false && CFG.aperture > 0;
+          $("scrub").max = DUR;
+          $("frame").style.aspectRatio = CFG.width + " / " + CFG.height;
+          $("frame").style.maxWidth = "calc((100vh - 150px) * " + CFG.width / CFG.height + ")";
+          document.querySelectorAll(".dof-only").forEach((el) => el.classList.toggle("off", !DOF));
+          $("nodof").style.display = DOF ? "none" : "block";
+          $("project").textContent = "Frame the shot, set keys, save. " + DUR + " s film.";
+
+          let doc = { version: 1, autoFocus: true, easeStart: false, easeEnd: false, keys: [] };
+          let t = 0;
+          let free = null; // your framing, when you have left the move
+          let playing = false;
+          let dirty = false;
+          let ready = false;
+
+          const clone = (c) => ({ pos: c.pos.slice(), look: c.look.slice(), lensMm: c.lensMm, aperture: c.aperture, focus: c.focus, autoFocus: c.autoFocus });
+          const now = () => free || rig.pathCamera(t);
+          const focusAt = (c) => (doc.autoFocus ? rig.autoFocus(t, c.pos, c.look) : c.focus);
+
+          function draw() {
+            if (!ready) return;
+            rig.setKeys(doc.keys.length ? doc : null);
+            rig.setFree(free ? Object.assign({}, free, { autoFocus: doc.autoFocus }) : null);
+            view.renderAt(t);
+            if (rig.redraw) rig.redraw();
+            paint();
+          }
+
+          function paint() {
+            const c = now();
+            $("lens").value = c.lensMm;
+            $("lensOut").textContent = Math.round(c.lensMm) + " mm";
+            $("blur").value = c.aperture;
+            $("blurOut").textContent = Math.round(c.aperture);
+            $("auto").checked = doc.autoFocus;
+            const focus = focusAt(c);
+            $("focus").disabled = doc.autoFocus;
+            $("focus").value = focus;
+            $("focusOut").textContent = Math.round(focus) + " cm";
+            $("easeStart").checked = doc.easeStart;
+            $("easeEnd").checked = doc.easeEnd;
+            $("scrub").value = t;
+            $("clock").textContent = t.toFixed(2) + " s · frame " + Math.round(t * FPS);
+            $("badge").textContent = free ? "Your framing (not a key yet)" : doc.keys.length ? "On your keys" : "On the scene's move";
+            $("badge").classList.toggle("free", !!free);
+            $("save").classList.toggle("dirty", dirty);
+            $("save").textContent = dirty ? "Save to the project *" : "Save to the project";
+            $("guides").style.display = $("guide").checked ? "block" : "none";
+            $("play").textContent = playing ? "Pause" : "Play";
+
+            const list = $("keys");
+            list.textContent = "";
+            doc.keys.forEach((k, i) => {
+              const li = document.createElement("li");
+              if (Math.abs(k.t - t) < 0.02) li.className = "current";
+              const when = document.createElement("span");
+              when.className = "when";
+              when.textContent = k.t.toFixed(2) + " s";
+              const what = document.createElement("span");
+              what.className = "what";
+              what.textContent = Math.round(k.lensMm) + " mm";
+              const go = document.createElement("button");
+              go.className = "small";
+              go.textContent = "Go";
+              go.onclick = () => {
+                t = k.t;
+                free = null;
+                playing = false;
+                draw();
+              };
+              const del = document.createElement("button");
+              del.className = "small";
+              del.textContent = "Delete";
+              del.setAttribute("aria-label", "Delete the key at " + k.t.toFixed(2) + " seconds");
+              del.onclick = () => {
+                doc.keys.splice(i, 1);
+                dirty = true;
+                draw();
+              };
+              li.append(when, what, go, del);
+              list.append(li);
+            });
+            $("empty").style.display = doc.keys.length ? "none" : "block";
+
+            const marks = $("marks");
+            marks.textContent = "";
+            doc.keys.forEach((k) => {
+              const m = document.createElement("i");
+              m.style.left = (k.t / DUR) * 100 + "%";
+              marks.append(m);
+            });
+          }
+
+          // ---- moving the camera ---------------------------------------------------------
+          const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+          const len = (a) => Math.hypot(a[0], a[1], a[2]);
+          const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+          const unit = (a) => {
+            const l = len(a) || 1;
+            return [a[0] / l, a[1] / l, a[2] / l];
+          };
+          const FLOOR = CFG.rigFloor != null ? CFG.rigFloor : 0.6; // the camera stays above this height
+
+          function take() {
+            if (!free) free = clone(rig.pathCamera(t));
+            playing = false;
+            return free;
+          }
+          function orbit(dx, dy) {
+            const c = take();
+            const o = sub(c.pos, c.look);
+            const r = len(o);
+            const yaw = Math.atan2(o[0], o[2]) - dx;
+            const pitch = Math.max(-0.25, Math.min(1.45, Math.asin(Math.max(-1, Math.min(1, o[1] / r))) + dy));
+            c.pos = [c.look[0] + r * Math.cos(pitch) * Math.sin(yaw), Math.max(FLOOR, c.look[1] + r * Math.sin(pitch)), c.look[2] + r * Math.cos(pitch) * Math.cos(yaw)];
+          }
+          function slide(dxPx, dyPx) {
+            const c = take();
+            const f = unit(sub(c.look, c.pos));
+            const right = unit(cross(f, [0, 1, 0]));
+            const up = cross(right, f);
+            const vfov = 2 * Math.atan((CFG.sensorMm || 13.9) / 2 / c.lensMm);
+            const perPx = (2 * len(sub(c.look, c.pos)) * Math.tan(vfov / 2)) / $("frame").clientHeight;
+            const mx = -dxPx * perPx;
+            const my = dyPx * perPx;
+            const move = [right[0] * mx + up[0] * my, right[1] * mx + up[1] * my, right[2] * mx + up[2] * my];
+            if (c.pos[1] + move[1] < FLOOR) move[1] = FLOOR - c.pos[1];
+            c.pos = [c.pos[0] + move[0], c.pos[1] + move[1], c.pos[2] + move[2]];
+            c.look = [c.look[0] + move[0], c.look[1] + move[1], c.look[2] + move[2]];
+          }
+          function push(amount) {
+            const c = take();
+            const o = sub(c.pos, c.look);
+            const r = len(o);
+            const next = Math.max(2, Math.min(2000, r * Math.exp(amount)));
+            c.pos = [c.look[0] + (o[0] / r) * next, Math.max(FLOOR, c.look[1] + (o[1] / r) * next), c.look[2] + (o[2] / r) * next];
+          }
+
+          const frame = $("frame");
+          let drag = null;
+          frame.addEventListener("contextmenu", (e) => e.preventDefault());
+          frame.addEventListener("pointerdown", (e) => {
+            if (!ready) return;
+            drag = { x: e.clientX, y: e.clientY, slide: e.button === 2 || e.shiftKey };
+            frame.setPointerCapture(e.pointerId);
+            frame.classList.add("dragging");
+          });
+          frame.addEventListener("pointermove", (e) => {
+            if (!drag) return;
+            const dx = e.clientX - drag.x;
+            const dy = e.clientY - drag.y;
+            drag.x = e.clientX;
+            drag.y = e.clientY;
+            if (drag.slide) slide(dx, dy);
+            else orbit(dx * 0.005, dy * 0.005);
+            draw();
+          });
+          const drop = () => {
+            drag = null;
+            frame.classList.remove("dragging");
+          };
+          frame.addEventListener("pointerup", drop);
+          frame.addEventListener("pointercancel", drop);
+          frame.addEventListener(
+            "wheel",
+            (e) => {
+              if (!ready) return;
+              e.preventDefault();
+              push(e.deltaY * 0.0011);
+              draw();
+            },
+            { passive: false },
+          );
+
+          // ---- lens ----------------------------------------------------------------------
+          $("lens").oninput = (e) => {
+            take().lensMm = Number(e.target.value);
+            draw();
+          };
+          $("blur").oninput = (e) => {
+            take().aperture = Number(e.target.value);
+            draw();
+          };
+          $("focus").oninput = (e) => {
+            take().focus = Number(e.target.value);
+            draw();
+          };
+          $("auto").onchange = (e) => {
+            if (!e.target.checked) {
+              // Start every key from the distance auto focus was holding there.
+              doc.keys.forEach((k) => (k.focus = rig.autoFocus(k.t, k.pos, k.look)));
+              if (free) free.focus = rig.autoFocus(t, free.pos, free.look);
+            }
+            doc.autoFocus = e.target.checked;
+            dirty = true;
+            draw();
+          };
+          $("easeStart").onchange = (e) => {
+            doc.easeStart = e.target.checked;
+            dirty = true;
+            draw();
+          };
+          $("easeEnd").onchange = (e) => {
+            doc.easeEnd = e.target.checked;
+            dirty = true;
+            draw();
+          };
+          $("guide").onchange = paint;
+
+          // ---- keys ----------------------------------------------------------------------
+          function setKey() {
+            const c = clone(now());
+            c.focus = focusAt(c);
+            const key = { t: Math.round(t * 1000) / 1000, pos: c.pos, look: c.look, lensMm: c.lensMm, focus: c.focus, aperture: c.aperture };
+            const at = doc.keys.findIndex((k) => Math.abs(k.t - key.t) < 0.02);
+            if (at >= 0) doc.keys[at] = key;
+            else doc.keys.push(key);
+            doc.keys.sort((a, b) => a.t - b.t);
+            free = null;
+            dirty = true;
+            say("Key set at " + key.t.toFixed(2) + " s. Not saved yet.");
+            draw();
+          }
+          $("add").onclick = setKey;
+          $("seed").onclick = () => {
+            doc.keys = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+              const time = Math.round(f * DUR * 1000) / 1000;
+              const c = rig.builtInCamera(time);
+              return { t: time, pos: c.pos.slice(), look: c.look.slice(), lensMm: c.lensMm, focus: c.focus, aperture: c.aperture };
+            });
+            doc.autoFocus = true;
+            doc.easeStart = false;
+            doc.easeEnd = false;
+            free = null;
+            dirty = true;
+            say("Five keys taken from the scene's move. Not saved yet.");
+            draw();
+          };
+          $("back").onclick = () => {
+            free = null;
+            draw();
+          };
+
+          // ---- save ----------------------------------------------------------------------
+          function say(text) {
+            $("status").textContent = text;
+          }
+          async function save() {
+            say("Saving…");
+            try {
+              const r = await fetch("/api/camera", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(doc) });
+              const out = await r.json();
+              if (!out.ok) throw new Error(out.error || "refused");
+              dirty = false;
+              say(out.keys ? "Saved " + out.keys + " key" + (out.keys === 1 ? "" : "s") + " at " + new Date().toLocaleTimeString() + "." : "Saved: the film uses the scene's move.");
+            } catch (err) {
+              say("Not saved: " + (err.message || err));
+            }
+            paint();
+          }
+          $("save").onclick = save;
+          $("clear").onclick = () => {
+            doc.keys = [];
+            free = null;
+            dirty = true;
+            draw();
+            save();
+          };
+          window.addEventListener("beforeunload", (e) => {
+            if (dirty) e.preventDefault();
+          });
+
+          // ---- time ----------------------------------------------------------------------
+          $("scrub").oninput = (e) => {
+            t = Number(e.target.value);
+            playing = false;
+            draw();
+          };
+          let last = null;
+          $("play").onclick = () => {
+            playing = !playing;
+            if (playing) {
+              free = null;
+              if (t >= DUR - 0.01) t = 0;
+              last = null;
+              requestAnimationFrame(tick);
+            }
+            paint();
+          };
+          function tick(stamp) {
+            if (!playing) return;
+            if (last !== null) t = Math.min(DUR, t + (stamp - last) / 1000);
+            last = stamp;
+            if (t >= DUR) playing = false;
+            draw();
+            if (playing) requestAnimationFrame(tick);
+          }
+          window.addEventListener("keydown", (e) => {
+            if (e.target instanceof HTMLInputElement && e.target.type !== "range" && e.target.type !== "checkbox") return;
+            if (e.code === "Space") {
+              e.preventDefault();
+              $("play").click();
+            } else if (e.key === "k" || e.key === "K") {
+              setKey();
+            } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              t = Math.max(0, Math.min(DUR, t + (e.key === "ArrowRight" ? 1 : -1) / FPS));
+              playing = false;
+              draw();
+            }
+          });
+          window.addEventListener("resize", paint);
+
+          // ---- start ---------------------------------------------------------------------
+          Promise.all([
+            view.ready,
+            fetch("/api/camera")
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null),
+          ]).then(
+            ([, saved]) => {
+              if (saved && Array.isArray(saved.keys)) {
+                doc = {
+                  version: 1,
+                  autoFocus: saved.autoFocus !== false,
+                  easeStart: !!saved.easeStart || !!saved.restAtEnds,
+                  easeEnd: !!saved.easeEnd || !!saved.restAtEnds,
+                  keys: saved.keys,
+                };
+              }
+              ready = true;
+              $("loading").style.display = "none";
+              t = Math.round(DUR * 0.5 * FPS) / FPS;
+              draw();
+            },
+            (err) => fail("The scene did not load: " + (err && err.message ? err.message : err)),
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>

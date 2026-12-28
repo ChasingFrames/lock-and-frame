@@ -1,0 +1,118 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+      /* ink #14181A · teal #2E6B72 · glow #7FB8C0 · amber #D98A2B */
+      --label: #9aa4a7;
+      --index: #7fb8c0;
+      --mark: #d98a2b;
+    }
+    #scene-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+    /* a small label, bottom left, in the title-safe area */
+    #scene-label {
+      position: absolute;
+      left: 192px;
+      top: 916px;
+      width: max-content;
+      height: 44px;
+    }
+    #scene-label-inner {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      height: 44px;
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 44px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--label);
+      white-space: nowrap;
+    }
+    #scene-label-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--mark);
+      flex: none;
+    }
+    #scene-label-index {
+      color: var(--index);
+      flex: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-width="1920" data-height="1080" data-duration="__DURATION__">
+    <!-- The whole picture is drawn into this canvas by assets/scene.js. -->
+    <canvas
+      id="scene-canvas"
+      class="clip"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-track-index="0"
+      width="1920"
+      height="1080"
+      data-layout-ignore
+    ></canvas>
+
+    <div id="scene-label" class="clip" data-start="0.6" data-duration="__LABEL__" data-track-index="1" data-hold>
+      <div id="scene-label-inner">
+        <span id="scene-label-mark"></span>
+        <span id="scene-label-index">01</span>
+        <span id="scene-label-text">LOOK TEST</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const D = __DURATION__;
+      // Set in index.html from the video's variables.
+      const vars = window.__sceneVars || {};
+      const view = window.Scene.mount(document.getElementById("scene-canvas"), { finish: vars.finish, turn: vars.turn });
+
+      // Heavy setup (mesh load, shader compile) holds the first seek until it is done.
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["scene"] = view.ready;
+
+      window.addEventListener("hf-seek", function (e) {
+        view.renderAt(e.detail.time);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.fromTo(
+        clock,
+        { t: 0 },
+        {
+          t: D,
+          duration: D,
+          ease: "none",
+          onUpdate: function () {
+            view.renderAt(clock.t);
+          },
+        },
+        0,
+      );
+      tl.fromTo(
+        "#scene-label-inner",
+        { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.34, ease: "power4.out" },
+        0.65,
+      );
+      window.__timelines["scene"] = tl;
+      view.renderAt(0);
+    })();
+  </script>
+</template>

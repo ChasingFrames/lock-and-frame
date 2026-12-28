@@ -1,0 +1,12 @@
+﻿{
+  "name": "chess-title-open-v5",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.8.190 preview",
+    "check": "npx --yes hyperframes@0.8.190 check",
+    "render": "npx --yes hyperframes@0.8.190 render",
+    "publish": "npx --yes hyperframes@0.8.190 publish",
+    "rig": "node tools/camera-rig/server.mjs"
+  }
+}

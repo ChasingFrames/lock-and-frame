@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #scatter-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+  </style>
+  <div data-hf-id="hf-t9n1" id="root" data-composition-id="scatter" data-width="1920" data-height="1080" data-duration="9.5">
+    <!-- The whole picture is drawn into this canvas by assets/scatter-scene.js. -->
+    <canvas data-hf-id="hf-r7b1"
+      id="scatter-canvas"
+      class="clip"
+      data-start="0"
+      data-duration="9.5"
+      data-track-index="0"
+      width="1920"
+      height="1080"
+      data-layout-ignore
+    ></canvas>
+  </div>
+  <script>
+    (function () {
+      const view = window.CFScatter.mount(document.getElementById("scatter-canvas"));
+
+      // Heavy setup (mesh load, shader compile) holds the first seek until it is done.
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["scatter"] = view.ready;
+
+      // The picture is a pure function of time: draw it on every seek.
+      window.addEventListener("hf-seek", function (e) {
+        view.renderAt(e.detail.time);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.fromTo(
+        clock,
+        { t: 0 },
+        {
+          t: 9.5,
+          duration: 9.5,
+          ease: "none",
+          onUpdate: function () {
+            view.renderAt(clock.t);
+          },
+        },
+        0,
+      );
+      window.__timelines["scatter"] = tl;
+      window.__cfScatterView = view;
+      view.renderAt(0);
+    })();
+  </script>
+</template>

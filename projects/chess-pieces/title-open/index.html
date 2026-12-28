@@ -1,0 +1,78 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"credit","type":"string","label":"Presenting credit","default":"TITLE SEQUENCE"},{"id":"titleTop","type":"string","label":"Title, line one","default":"CHASING"},{"id":"titleBottom","type":"string","label":"Title, line two (teal)","default":"FRAMES."}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Chess title open</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- Three.js r170 + GLTFLoader + area lights, bundled into one local file. -->
+    <script src="assets/lib/three-r170.cf.min.js"></script>
+    <script src="assets/scatter-scene.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-gxr6"
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="9.5"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- The picture: chess pieces scattering in slow motion, one dolly move. -->
+      <div data-hf-id="hf-onq1"
+        id="scatter"
+        data-composition-id="scatter"
+        data-composition-src="compositions/scatter.html"
+        data-start="0"
+        data-duration="9.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <!-- The type: presenting credit, title, and the 2.39 letterbox. -->
+      <div data-hf-id="hf-gb0e"
+        id="titles"
+        data-composition-id="titles"
+        data-composition-src="compositions/titles.html"
+        data-start="0"
+        data-duration="9.5"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

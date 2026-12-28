@@ -1,0 +1,185 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bebas Neue";
+      src: url("assets/fonts/BebasNeue-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      /* ink #14181A · paper #ECEFEF · teal #2E6B72 · glow #7FB8C0 · amber #D98A2B */
+      --paper: #eceff0;
+      --quiet: #9aa4a7;
+      --glow: #7fb8c0;
+      --teal: #2e6b72;
+      --amber: #d98a2b;
+    }
+    /* 2.39 letterbox: 1920 / 2.39 = 803 px of picture */
+    .titles-bar {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      height: 138px;
+      background: #000;
+    }
+    #titles-bar-top {
+      top: 0;
+    }
+    #titles-bar-bottom {
+      bottom: 0;
+    }
+
+    /* presenting credit, top left of the picture */
+    #titles-credit {
+      position: absolute;
+      left: 192px;
+      top: 206px;
+      width: max-content;
+      height: 58px;
+    }
+    #titles-credit-inner {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      height: 40px;
+      font-family: "Lato", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 40px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--quiet);
+      white-space: nowrap;
+    }
+    #titles-credit-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--amber);
+      flex: none;
+    }
+    #titles-credit-index {
+      color: var(--glow);
+      flex: none;
+    }
+    #titles-credit-rule {
+      position: absolute;
+      left: 0;
+      top: 56px;
+      width: 100%;
+      height: 1px;
+      background: rgba(236, 239, 240, 0.34);
+      transform-origin: left center;
+    }
+
+    /* the title, bottom left of the picture */
+    #titles-title {
+      position: absolute;
+      left: 186px;
+      top: 452px;
+      width: 1100px;
+      height: 372px;
+    }
+    .titles-line {
+      height: 186px;
+      overflow: hidden;
+    }
+    .titles-line span {
+      display: block;
+      font-family: "Bebas Neue", sans-serif;
+      font-weight: 400;
+      font-size: 214px;
+      line-height: 196px;
+      letter-spacing: 0.012em;
+      white-space: nowrap;
+    }
+    #titles-top {
+      color: var(--paper);
+    }
+    #titles-bottom {
+      color: var(--glow);
+    }
+  </style>
+
+  <div data-hf-id="hf-unqq" id="root" data-composition-id="titles" data-width="1920" data-height="1080" data-duration="9.5">
+    <div data-hf-id="hf-yt92"
+      id="titles-credit"
+      class="clip"
+      data-start="1.2"
+      data-duration="3"
+      data-track-index="1"
+    >
+      <div data-hf-id="hf-qky5" id="titles-credit-inner">
+        <span data-hf-id="hf-gryb" id="titles-credit-mark"></span>
+        <span data-hf-id="hf-sutz" id="titles-credit-index">01</span>
+        <span data-hf-id="hf-nh0e" id="titles-credit-text" data-var-text="credit">TITLE SEQUENCE</span>
+      </div>
+      <div data-hf-id="hf-m141" id="titles-credit-rule"></div>
+    </div>
+
+    <div data-hf-id="hf-jrgi"
+      id="titles-title"
+      class="clip"
+      data-start="4.5"
+      data-duration="5.0"
+      data-track-index="2"
+      data-layout-allow-overflow
+    >
+      <div data-hf-id="hf-rcw4" class="titles-line"><span data-hf-id="hf-gs1t" id="titles-top" data-var-text="titleTop">CHASING</span></div>
+      <div data-hf-id="hf-tem4" class="titles-line"><span data-hf-id="hf-tbnn" id="titles-bottom" data-var-text="titleBottom">FRAMES.</span></div>
+    </div>
+
+    <div data-hf-id="hf-7ij5" id="titles-bar-top" class="titles-bar" data-layout-ignore></div>
+    <div data-hf-id="hf-8pyx" id="titles-bar-bottom" class="titles-bar" data-layout-ignore></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Presenting credit: the line resolves out of blur, the rule draws, then both leave together.
+      tl.fromTo(
+        "#titles-credit-inner",
+        { opacity: 0, filter: "blur(9px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.34, ease: "power4.out" },
+        1.25,
+      );
+      tl.fromTo(
+        "#titles-credit-rule",
+        { scaleX: 0, opacity: 1 },
+        { scaleX: 1, duration: 0.9, ease: "expo.out" },
+        1.33,
+      );
+      tl.fromTo(
+        "#titles-credit-inner",
+        { opacity: 1, filter: "blur(0px)" },
+        { opacity: 0, filter: "blur(7px)", duration: 0.22, ease: "power2.in", immediateRender: false },
+        3.92,
+      );
+      tl.fromTo(
+        "#titles-credit-rule",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.22, ease: "power2.in", immediateRender: false },
+        3.92,
+      );
+
+      // Title: each line rises out of its own mask and lands dead still.
+      tl.fromTo(
+        "#titles-top",
+        { yPercent: 104 },
+        { yPercent: 0, duration: 0.85, ease: "expo.out" },
+        4.55,
+      );
+      tl.fromTo(
+        "#titles-bottom",
+        { yPercent: 104 },
+        { yPercent: 0, duration: 0.85, ease: "expo.out" },
+        4.69,
+      );
+
+      window.__timelines["titles"] = tl;
+    })();
+  </script>
+</template>

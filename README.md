@@ -1,46 +1,69 @@
 # Lock & Frame
 
 **Lock the physics in Blender. Frame the camera by hand. Let HyperFrames render.**
-No video model draws any frame. This is the project behind a Chasing Frames video, 1920x1080, about 3 min 52 s.
 
-## Preview
+A way to make 3D shots with an AI agent (Claude Code) where no video model draws any frame. The models come from
+code, Blender works out how things move, a person frames the camera in a small web page, and HyperFrames draws every
+frame the same way each time.
 
-Needs Node.js.
+![The map: CAD models go to Blender and HyperFrames, Blender and HyperFrames trade the physics, the camera rig and HyperFrames trade the camera, and HyperFrames exports the film.](projects/chess-pieces/images/workflow.png)
+
+![The Lock & Frame heading in the video](docs/lock-and-frame.jpg)
+
+## How the parts fit together
+
+| Tool | Its job | What it hands on |
+| --- | --- | --- |
+| [text-to-cad](https://github.com/earthtojake/text-to-cad) | Models the pieces from Python | GLB files |
+| Blender 5.3 | Simulates the break and the falling pieces | A bake: every object's position and rotation over time |
+| Camera rig (a local web page) | A person frames the shot and sets camera keys | `camera.json` |
+| Three.js inside [HyperFrames](https://github.com/heygen-com/hyperframes) | Lights and draws each frame, adds the title, exports | The MP4 |
+
+Blender does not render the final picture and does not hold the final camera. That is the point: **lock** the physics
+once, then **frame** it as many times as you like without simulating again.
+
+## The camera rig
+
+![The camera rig, with two keys set](projects/chess-pieces/images/camera-rig.jpg)
+
+Drag to orbit, right-drag to slide, wheel to push in, set the lens and press **K** to set a key. Save, and HyperFrames
+plays the same move.
+
+```
+cd projects/chess-pieces/title-open
+npm run rig
+```
+
+Then open `http://localhost:4175/rig`.
+
+## Make your own
+
+The workflow is packaged as a Claude Code skill in [`skills/cad-motion/`](skills/cad-motion/SKILL.md), with a starter
+project, a general Blender bake script, the camera rig and notes on the looks built so far. To install it:
 
 ```
 git clone https://github.com/Xpertfall/lock-and-frame.git
-cd lock-and-frame
-npx hyperframes preview
 ```
 
-## What is left out
+Copy `skills/cad-motion` into `~/.claude/skills/`, then ask for a shot in plain words. It also reads fine as a guide.
 
-This public copy is **silent**. The narration (a clone of my voice), the music and the two frames from my film are
-not included: silent files of the same length and two plain cards stand in for them, so the timing still works.
+## What is here
 
-## What is in it
+| Where | What |
+| --- | --- |
+| [`projects/chess-pieces/`](projects/chess-pieces/README.md) | The full write-up and working project: a glass ball shatters on a chess board |
+| [`projects/lock-and-frame/`](projects/lock-and-frame/README.md) | The video about the workflow (silent in this public copy) |
+| [`skills/cad-motion/`](skills/cad-motion/SKILL.md) | The skill: how to build the scene, the physics and the rig |
 
-| Part | Where |
-|---|---|
-| Narration, line by line | `SCRIPT.md`, `script.json` |
-| Builds `index.html` and `compositions/` from the script and word times | `build.py`, `timing.py` |
-| Speaks and paces the lines (VoiceStudio) | `capture/vo.py`, `capture/quiet.py` |
-| Records the camera rig footage | `capture/record_rig.py` |
-| The four "how it works" machines, drawn as isometric figures | `map/` |
-| Wireframes of the GLB files and the glass ball breaking | `wire/` |
+![The glass ball as wireframes, broken into 47 shards](docs/shards.jpg)
 
-`index.html` and `compositions/` are generated: change the script or `build.py`, not the HTML.
+## Where an AI agent did the work
 
-## Building it again
-
-- `python build.py` needs FFmpeg.
-- `python wire/render.py` needs Playwright for Python and the headless Chrome HyperFrames downloads.
-- `python map/render.py` also needs the [anatomy](https://github.com/wheresryan22/anatomy) skill
-  (set `ANATOMY_SKILL` if it is not in `~/.claude/skills/anatomy`).
-- `capture/vo.py` has my VoiceStudio paths in it, and `capture/record_rig.py` needs the camera rig project, which is
-  not here.
+Claude Code wrote the CAD scripts, the Blender script, the scenes and the rig from plain-language direction, and
+checked its work by looking at still frames. A person chose the look, judged each version and set the camera keys.
 
 ## Credits
 
-CAD models made with [text-to-cad](https://github.com/earthtojake/text-to-cad). Three.js (MIT) and Bebas Neue (OFL)
-licences are next to their files. Speed figures in the video are ballpark.
+Models made with [text-to-cad](https://github.com/earthtojake/text-to-cad) by earthtojake. The figures in the video
+use the [anatomy](https://github.com/wheresryan22/anatomy) skill. Three.js (MIT) and Bebas Neue (SIL OFL) licences
+are next to their files.
